@@ -1,0 +1,19 @@
+# PDFs
+*.pdf
+
+# Scout folder
+scout/
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.env
+.venv/
+.idea/
+.vscode/
+.DS_Store
+build/
+dist/
+.next/
+*.log
