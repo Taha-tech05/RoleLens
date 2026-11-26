@@ -36,7 +36,7 @@ def ask_json(model: ModelFn, prompt: str, images: list[bytes], schema: type[T],
         try:
             obj = schema.model_validate_json(_extract_json(text))
         except ValidationError as exc:
-            error = f"invalid JSON for the schema ({exc.error_count()} errors)"
+            error = f"invalid JSON for the schema: {str(exc)[:500]}"  # field names let the model correct itself
             continue
         if (problem := extra_check(obj)) is None:
             return obj

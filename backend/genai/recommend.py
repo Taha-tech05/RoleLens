@@ -15,7 +15,7 @@ RUBRIC = {
     "no_invented_features": "Uses only what the page already has or a minimal addition (1 = invents, 3 = none).",
 }
 
-CODE_LIKE = re.compile(r"```|</?[a-z][a-z0-9]*[\s>]|\bfunction\b|=>|\bonclick\b|\bcss\b|\{[^}]*:[^}]*\}", re.I)
+CODE_LIKE = re.compile(r"```|</?[a-z][a-z0-9]*[\s>]|=>|\bonclick\b|\{[^}]*:[^}]*\}", re.I)
 
 
 class Recommendation(BaseModel):

@@ -37,9 +37,16 @@ class Recommend(unittest.TestCase):
         self.assertIn("Copied", write_recommendation(FINDING, model).change)
         self.assertIn("contains code", model.calls[1])
 
+    def test_plain_words_are_not_code(self):
+        reply = json.dumps({"finding_id": "detector-abc", "change": "Show a 'Function unavailable' note beside Share",
+                            "rationale": "Users need to know why nothing happened."})
+        self.assertIn("Function", write_recommendation(FINDING, fake(reply)).change)
+
     def test_two_bad_replies_fail(self):
+        model = fake("not json", "{}")
         with self.assertRaises(StructuredOutputError):
-            write_recommendation(FINDING, fake("not json", "{}"))
+            write_recommendation(FINDING, model)
+        self.assertIn("finding_id", model.calls[1])  # retry names the failing field
 
 
 class Judge(unittest.TestCase):
