@@ -10,7 +10,7 @@ import argparse
 import json
 from urllib.parse import urlparse
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PWError, sync_playwright
 
 from .page_checks import check_axe, check_flow_page
 from .probe import WINDOW_MS, probe_page
@@ -41,9 +41,13 @@ def main():
             page.wait_for_load_state()
             page.close()
         for url in args.urls:
-            findings += check_flow_page(ctx, url, role=args.role)
-            findings += check_axe(ctx, url, role=args.role)
-            results, found = probe_page(ctx, url, window_ms=args.window_ms, role=args.role)
+            try:  # one unreachable page must not lose the other pages' results
+                findings += check_flow_page(ctx, url, role=args.role)
+                findings += check_axe(ctx, url, role=args.role)
+                results, found = probe_page(ctx, url, window_ms=args.window_ms, role=args.role)
+            except PWError as exc:
+                print(f"skipped {url}: {str(exc).splitlines()[0]}")
+                continue
             findings += found
             controls += [{**r, "page": url} for r in results]
         browser.close()

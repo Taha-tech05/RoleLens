@@ -169,7 +169,9 @@ def probe_page(ctx: BrowserContext, url: str, *, window_ms: int = WINDOW_MS, rol
 
     for i in range(count):
         _load(page, url)
-        info = page.evaluate("i => window.__rlDescribe(window.__rlCandidates()[i])", i)
+        info = page.evaluate("i => { const e = window.__rlCandidates()[i]; return e ? window.__rlDescribe(e) : null; }", i)
+        if info is None:  # page rendered fewer controls on this reload
+            continue
         href = info.get("href") or ""
         if DESTRUCTIVE.search(info["text"]):
             results.append({**info, "index": i, "verdict": "skipped_destructive", "signals": []})
