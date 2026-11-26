@@ -1,0 +1,550 @@
+{
+  "dataset": "ux_critique",
+  "version": "0.1.0-synthetic",
+  "is_synthetic": true,
+  "description": "Screens labelled with the Nielsen heuristic violated, or 'none'.",
+  "provenance": "SYNTHETIC: screens generated from HTML templates of fictional apps (not Dashboard A/B, not real public dashboards). Labels are by construction of the template. Replace with real screenshots + independent annotation for the real evaluation.",
+  "annotation_instructions": "eval/datasets/ANNOTATION_INSTRUCTIONS.md",
+  "items": [
+    {
+      "item_id": "ux-001",
+      "screenshot_path": "datasets/ux_critique/screens/ux-001.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 Cable Pack 310 Shelf 4 …",
+      "heuristic": "H1",
+      "annotation_notes": "Visibility of system status: No page title, no highlighted current section, and an unlabelled greyed-out button with no progress or saved/confirmation status.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-002",
+      "screenshot_path": "datasets/ux_critique/screens/ux-002.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory usr_rec_idx FK_ref_07 ST_cd 0x4F2A NULL_PTR ST_07 Select RCRD_TYP for the item entity.",
+      "heuristic": "H2",
+      "annotation_notes": "Match between system and the real world: Interface uses internal/system terminology and codes instead of the user's language.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-003",
+      "screenshot_path": "datasets/ux_critique/screens/ux-003.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Delete all items? Confirm delete (no cancel, close, back or undo available)",
+      "heuristic": "H3",
+      "annotation_notes": "User control and freedom: Destructive dialog offers only Confirm: no cancel, close, back or undo (no user control / freedom).",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-004",
+      "screenshot_path": "datasets/ux_critique/screens/ux-004.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 Cable Pack 310 Shelf 4 Submit Go OK!! Finalise record Add item / Create item / New item entry / Insert item",
+      "heuristic": "H4",
+      "annotation_notes": "Consistency and standards: Same action labelled four different ways with inconsistent styling (inconsistency / standards).",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-005",
+      "screenshot_path": "datasets/ux_critique/screens/ux-005.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Date Delete ALL itemsSave item",
+      "heuristic": "H5",
+      "annotation_notes": "Error prevention: Irreversible bulk-delete sits next to Save with no confirmation and a free-text date with no format hint (error prevention).",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-006",
+      "screenshot_path": "datasets/ux_critique/screens/ux-006.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Enter the item code you saw on the previous screen (you cannot go back to check it): Continue",
+      "heuristic": "H6",
+      "annotation_notes": "Recognition rather than recall: Forces recall of information from a previous screen; no list, autocomplete or visible options (recognition vs recall).",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-007",
+      "screenshot_path": "datasets/ux_critique/screens/ux-007.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Item Quantity Location Edit Widget A 120 Shelf 1 Edit Widget B 75 Shelf 2 Edit Cable Pack 310 Shelf 4 Edit To change several items you must open each record one at a time. No search, bulk edit or shortcuts.",
+      "heuristic": "H7",
+      "annotation_notes": "Flexibility and efficiency of use: Only a one-record-at-a-time Edit link; no search, bulk actions or shortcuts for experienced users (flexibility/efficiency).",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-008",
+      "screenshot_path": "datasets/ux_critique/screens/ux-008.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory SALE 10% OFF! Click here now for special offersSALE 20% OFF! Click here now for special offersSALE 30% OFF! Click here now for special offersSALE 40% OFF! Click here now for special offersSALE 50% OFF! Click here now for special offersSALE 60% OFF! Click here now for special offers Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 Cable Pack 310 Shelf 4",
+      "heuristic": "H8",
+      "annotation_notes": "Aesthetic and minimalist design: Cluttered with promotional boxes and dense irrelevant text competing with the primary content (aesthetic/minimalist).",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-009",
+      "screenshot_path": "datasets/ux_critique/screens/ux-009.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Error 0x80004005: operation failed. Save item",
+      "heuristic": "H9",
+      "annotation_notes": "Help users recognize, diagnose, and recover from errors: Cryptic error code with no plain-language explanation or recovery suggestion (help recognise/diagnose/recover from errors).",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-010",
+      "screenshot_path": "datasets/ux_critique/screens/ux-010.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Advanced routing & retention policy τ‑window: δ‑merge: κ‑policy: R2 R7 Apply",
+      "heuristic": "H10",
+      "annotation_notes": "Help and documentation: Complex, obscure settings with no help link, tooltip, or documentation (help and documentation).",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-011",
+      "screenshot_path": "datasets/ux_critique/screens/ux-011.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory ✔ Saved. Undo Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-012",
+      "screenshot_path": "datasets/ux_critique/screens/ux-012.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory Showing all records. Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 Cable Pack 310 Shelf 4 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-013",
+      "screenshot_path": "datasets/ux_critique/screens/ux-013.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory ✔ Saved. Undo Item Quantity Location Widget A 120 Shelf 1 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-014",
+      "screenshot_path": "datasets/ux_critique/screens/ux-014.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory Showing all records. Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-015",
+      "screenshot_path": "datasets/ux_critique/screens/ux-015.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory ✔ Saved. Undo Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 Cable Pack 310 Shelf 4 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-016",
+      "screenshot_path": "datasets/ux_critique/screens/ux-016.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory Showing all records. Item Quantity Location Widget A 120 Shelf 1 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-017",
+      "screenshot_path": "datasets/ux_critique/screens/ux-017.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory ✔ Saved. Undo Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-018",
+      "screenshot_path": "datasets/ux_critique/screens/ux-018.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory Showing all records. Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 Cable Pack 310 Shelf 4 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-019",
+      "screenshot_path": "datasets/ux_critique/screens/ux-019.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory ✔ Saved. Undo Item Quantity Location Widget A 120 Shelf 1 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-020",
+      "screenshot_path": "datasets/ux_critique/screens/ux-020.png",
+      "visible_page_info": "StockPilot InventoryReportsSettings Inventory Home > Inventory Showing all records. Item Quantity Location Widget A 120 Shelf 1 Widget B 75 Shelf 2 New item name Save itemCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / StockPilot",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-021",
+      "screenshot_path": "datasets/ux_critique/screens/ux-021.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 #1003 Nova Inc $1,020 …",
+      "heuristic": "H1",
+      "annotation_notes": "Visibility of system status: No page title, no highlighted current section, and an unlabelled greyed-out button with no progress or saved/confirmation status.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-022",
+      "screenshot_path": "datasets/ux_critique/screens/ux-022.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders usr_rec_idx FK_ref_07 ST_cd 0x4F2A NULL_PTR ST_07 Select RCRD_TYP for the order entity.",
+      "heuristic": "H2",
+      "annotation_notes": "Match between system and the real world: Interface uses internal/system terminology and codes instead of the user's language.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-023",
+      "screenshot_path": "datasets/ux_critique/screens/ux-023.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Delete all orders? Confirm delete (no cancel, close, back or undo available)",
+      "heuristic": "H3",
+      "annotation_notes": "User control and freedom: Destructive dialog offers only Confirm: no cancel, close, back or undo (no user control / freedom).",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-024",
+      "screenshot_path": "datasets/ux_critique/screens/ux-024.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 #1003 Nova Inc $1,020 Submit Go OK!! Finalise record Add order / Create order / New order entry / Insert order",
+      "heuristic": "H4",
+      "annotation_notes": "Consistency and standards: Same action labelled four different ways with inconsistent styling (inconsistency / standards).",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-025",
+      "screenshot_path": "datasets/ux_critique/screens/ux-025.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Date Delete ALL ordersPlace order",
+      "heuristic": "H5",
+      "annotation_notes": "Error prevention: Irreversible bulk-delete sits next to Save with no confirmation and a free-text date with no format hint (error prevention).",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-026",
+      "screenshot_path": "datasets/ux_critique/screens/ux-026.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Enter the order code you saw on the previous screen (you cannot go back to check it): Continue",
+      "heuristic": "H6",
+      "annotation_notes": "Recognition rather than recall: Forces recall of information from a previous screen; no list, autocomplete or visible options (recognition vs recall).",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-027",
+      "screenshot_path": "datasets/ux_critique/screens/ux-027.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Order Customer Total Edit #1001 Acme Ltd $240 Edit #1002 Bright Co $88 Edit #1003 Nova Inc $1,020 Edit To change several orders you must open each record one at a time. No search, bulk edit or shortcuts.",
+      "heuristic": "H7",
+      "annotation_notes": "Flexibility and efficiency of use: Only a one-record-at-a-time Edit link; no search, bulk actions or shortcuts for experienced users (flexibility/efficiency).",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-028",
+      "screenshot_path": "datasets/ux_critique/screens/ux-028.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders SALE 10% OFF! Click here now for special offersSALE 20% OFF! Click here now for special offersSALE 30% OFF! Click here now for special offersSALE 40% OFF! Click here now for special offersSALE 50% OFF! Click here now for special offersSALE 60% OFF! Click here now for special offers Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 #1003 Nova Inc $1,020",
+      "heuristic": "H8",
+      "annotation_notes": "Aesthetic and minimalist design: Cluttered with promotional boxes and dense irrelevant text competing with the primary content (aesthetic/minimalist).",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-029",
+      "screenshot_path": "datasets/ux_critique/screens/ux-029.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Error 0x80004005: operation failed. Place order",
+      "heuristic": "H9",
+      "annotation_notes": "Help users recognize, diagnose, and recover from errors: Cryptic error code with no plain-language explanation or recovery suggestion (help recognise/diagnose/recover from errors).",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-030",
+      "screenshot_path": "datasets/ux_critique/screens/ux-030.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Advanced routing & retention policy τ‑window: δ‑merge: κ‑policy: R2 R7 Apply",
+      "heuristic": "H10",
+      "annotation_notes": "Help and documentation: Complex, obscure settings with no help link, tooltip, or documentation (help and documentation).",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-031",
+      "screenshot_path": "datasets/ux_critique/screens/ux-031.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders ✔ Saved. Undo Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-032",
+      "screenshot_path": "datasets/ux_critique/screens/ux-032.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders Showing all records. Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 #1003 Nova Inc $1,020 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-033",
+      "screenshot_path": "datasets/ux_critique/screens/ux-033.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders ✔ Saved. Undo Order Customer Total #1001 Acme Ltd $240 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-034",
+      "screenshot_path": "datasets/ux_critique/screens/ux-034.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders Showing all records. Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-035",
+      "screenshot_path": "datasets/ux_critique/screens/ux-035.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders ✔ Saved. Undo Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 #1003 Nova Inc $1,020 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-036",
+      "screenshot_path": "datasets/ux_critique/screens/ux-036.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders Showing all records. Order Customer Total #1001 Acme Ltd $240 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-037",
+      "screenshot_path": "datasets/ux_critique/screens/ux-037.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders ✔ Saved. Undo Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-038",
+      "screenshot_path": "datasets/ux_critique/screens/ux-038.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders Showing all records. Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 #1003 Nova Inc $1,020 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-039",
+      "screenshot_path": "datasets/ux_critique/screens/ux-039.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders ✔ Saved. Undo Order Customer Total #1001 Acme Ltd $240 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-040",
+      "screenshot_path": "datasets/ux_critique/screens/ux-040.png",
+      "visible_page_info": "OrderDesk OrdersReportsSettings Orders Home > Orders Showing all records. Order Customer Total #1001 Acme Ltd $240 #1002 Bright Co $88 New order name Place orderCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / OrderDesk",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-041",
+      "screenshot_path": "datasets/ux_critique/screens/ux-041.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Name Team Desk A. Jones Design D-12 B. Lee Support S-03 C. Wong Finance F-21 …",
+      "heuristic": "H1",
+      "annotation_notes": "Visibility of system status: No page title, no highlighted current section, and an unlabelled greyed-out button with no progress or saved/confirmation status.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-042",
+      "screenshot_path": "datasets/ux_critique/screens/ux-042.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory usr_rec_idx FK_ref_07 ST_cd 0x4F2A NULL_PTR ST_07 Select RCRD_TYP for the person entity.",
+      "heuristic": "H2",
+      "annotation_notes": "Match between system and the real world: Interface uses internal/system terminology and codes instead of the user's language.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-043",
+      "screenshot_path": "datasets/ux_critique/screens/ux-043.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Delete all people? Confirm delete (no cancel, close, back or undo available)",
+      "heuristic": "H3",
+      "annotation_notes": "User control and freedom: Destructive dialog offers only Confirm: no cancel, close, back or undo (no user control / freedom).",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-044",
+      "screenshot_path": "datasets/ux_critique/screens/ux-044.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Name Team Desk A. Jones Design D-12 B. Lee Support S-03 C. Wong Finance F-21 Submit Go OK!! Finalise record Add person / Create person / New person entry / Insert person",
+      "heuristic": "H4",
+      "annotation_notes": "Consistency and standards: Same action labelled four different ways with inconsistent styling (inconsistency / standards).",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-045",
+      "screenshot_path": "datasets/ux_critique/screens/ux-045.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Date Delete ALL peopleAdd person",
+      "heuristic": "H5",
+      "annotation_notes": "Error prevention: Irreversible bulk-delete sits next to Save with no confirmation and a free-text date with no format hint (error prevention).",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-046",
+      "screenshot_path": "datasets/ux_critique/screens/ux-046.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Enter the person code you saw on the previous screen (you cannot go back to check it): Continue",
+      "heuristic": "H6",
+      "annotation_notes": "Recognition rather than recall: Forces recall of information from a previous screen; no list, autocomplete or visible options (recognition vs recall).",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-047",
+      "screenshot_path": "datasets/ux_critique/screens/ux-047.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Name Team Desk Edit A. Jones Design D-12 Edit B. Lee Support S-03 Edit C. Wong Finance F-21 Edit To change several people you must open each record one at a time. No search, bulk edit or shortcuts.",
+      "heuristic": "H7",
+      "annotation_notes": "Flexibility and efficiency of use: Only a one-record-at-a-time Edit link; no search, bulk actions or shortcuts for experienced users (flexibility/efficiency).",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-048",
+      "screenshot_path": "datasets/ux_critique/screens/ux-048.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory SALE 10% OFF! Click here now for special offersSALE 20% OFF! Click here now for special offersSALE 30% OFF! Click here now for special offersSALE 40% OFF! Click here now for special offersSALE 50% OFF! Click here now for special offersSALE 60% OFF! Click here now for special offers Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Lorem ipsum dolor sit amet consectetur. Name Team Desk A. Jones Design D-12 B. Lee Support S-03 C. Wong Finance F-21",
+      "heuristic": "H8",
+      "annotation_notes": "Aesthetic and minimalist design: Cluttered with promotional boxes and dense irrelevant text competing with the primary content (aesthetic/minimalist).",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-049",
+      "screenshot_path": "datasets/ux_critique/screens/ux-049.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Error 0x80004005: operation failed. Add person",
+      "heuristic": "H9",
+      "annotation_notes": "Help users recognize, diagnose, and recover from errors: Cryptic error code with no plain-language explanation or recovery suggestion (help recognise/diagnose/recover from errors).",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-050",
+      "screenshot_path": "datasets/ux_critique/screens/ux-050.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Advanced routing & retention policy τ‑window: δ‑merge: κ‑policy: R2 R7 Apply",
+      "heuristic": "H10",
+      "annotation_notes": "Help and documentation: Complex, obscure settings with no help link, tooltip, or documentation (help and documentation).",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-051",
+      "screenshot_path": "datasets/ux_critique/screens/ux-051.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory ✔ Saved. Undo Name Team Desk A. Jones Design D-12 B. Lee Support S-03 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-052",
+      "screenshot_path": "datasets/ux_critique/screens/ux-052.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory Showing all records. Name Team Desk A. Jones Design D-12 B. Lee Support S-03 C. Wong Finance F-21 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-053",
+      "screenshot_path": "datasets/ux_critique/screens/ux-053.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory ✔ Saved. Undo Name Team Desk A. Jones Design D-12 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-054",
+      "screenshot_path": "datasets/ux_critique/screens/ux-054.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory Showing all records. Name Team Desk A. Jones Design D-12 B. Lee Support S-03 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-055",
+      "screenshot_path": "datasets/ux_critique/screens/ux-055.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory ✔ Saved. Undo Name Team Desk A. Jones Design D-12 B. Lee Support S-03 C. Wong Finance F-21 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-056",
+      "screenshot_path": "datasets/ux_critique/screens/ux-056.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory Showing all records. Name Team Desk A. Jones Design D-12 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-057",
+      "screenshot_path": "datasets/ux_critique/screens/ux-057.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory ✔ Saved. Undo Name Team Desk A. Jones Design D-12 B. Lee Support S-03 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-058",
+      "screenshot_path": "datasets/ux_critique/screens/ux-058.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory Showing all records. Name Team Desk A. Jones Design D-12 B. Lee Support S-03 C. Wong Finance F-21 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-059",
+      "screenshot_path": "datasets/ux_critique/screens/ux-059.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory ✔ Saved. Undo Name Team Desk A. Jones Design D-12 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ux-060",
+      "screenshot_path": "datasets/ux_critique/screens/ux-060.png",
+      "visible_page_info": "TeamBoard Staff directoryReportsSettings Staff directory Home > Staff directory Showing all records. Name Team Desk A. Jones Design D-12 B. Lee Support S-03 New person name Add personCancel Need help? Open the guide · Dates use DD/MM/YYYY",
+      "heuristic": "none",
+      "annotation_notes": "Clean version: title, active nav, consistent labels, status, undo, help, hints.",
+      "source": "synthetic template / TeamBoard",
+      "is_synthetic": true
+    }
+  ]
+}

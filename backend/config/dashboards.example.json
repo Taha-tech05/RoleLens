@@ -1,0 +1,28 @@
+{
+  "_note": "Copy to dashboards.json once the REAL dashboards exist. Nothing here is real data. Dashboard A (Taha) and B (Hasan) supply their own seed/reset scripts.",
+  "dashboards": [
+    {
+      "name": "dashboard_b",
+      "base_url": "http://127.0.0.1:5002",
+      "snapshot_label": "CourseHub fixed seed (seed.py)",
+      "reset_command": "python seed.py",
+      "reset_cwd": "../dashboards/dashboard_b_course",
+      "reset_env": {"COURSEHUB_FLAGS": ""},
+      "db_url": "sqlite:///../dashboards/dashboard_b_course/REPLACE_WITH_REAL_DB_FILE.db",
+      "hash_tables": ["REPLACE_WITH_KEY_TABLES"],
+      "volatile_columns": ["created_at"],
+      "session_tables": [],
+      "logins": {
+        "student": {"url": "/login", "fields": {"username": "s.ahmed", "password": "password123"}, "submit": "button[type=submit]"},
+        "teacher": {"url": "/login", "fields": {"username": "t.khan", "password": "password123"}, "submit": "button[type=submit]"}
+      },
+      "verification_queries": {}
+    },
+    {
+      "name": "dashboard_a",
+      "base_url": "http://127.0.0.1:5001",
+      "snapshot_label": "PENDING: Taha's Dashboard A seed script",
+      "reset_command": "REPLACE_WITH_TAHAS_SEED_COMMAND"
+    }
+  ]
+}
