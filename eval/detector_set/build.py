@@ -90,6 +90,9 @@ page = f"""<!doctype html>
 </body></html>
 """
 (HERE / "controls.html").write_text(page, encoding="utf-8")
+# Same controls on a page with a ticking clock: background noise must not hide real effects.
+clock = '<p>Time: <span id="clock"></span></p><script>setInterval(() => clock.textContent = Date.now(), 500)</script>'
+(HERE / "controls_noisy.html").write_text(page.replace("</body>", clock + "</body>"), encoding="utf-8")
 (HERE / "page2.html").write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Details</title>'
                                  '</head><body><h1>Details</h1><a href="controls.html">Back</a></body></html>',
                                  encoding="utf-8")

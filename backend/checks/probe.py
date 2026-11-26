@@ -52,6 +52,14 @@ def _load(page: Page, url: str) -> None:
         pass
 
 
+def _lines(page: Page) -> list[str]:
+    return page.evaluate("document.body.innerText").splitlines()
+
+
+def _stable(lines: list[str], noisy: set[int]) -> list[str]:
+    return [line for k, line in enumerate(lines) if k not in noisy]
+
+
 def page_noise(page: Page, window_ms: int) -> set[str]:
     """Signals that fire with no click at all (clocks, polling, animations); ignored for this page."""
     page.evaluate("() => { window.__rl.mutations = 0; }")
@@ -163,7 +171,10 @@ def probe_page(ctx: BrowserContext, url: str, *, window_ms: int = WINDOW_MS, rol
     page = ctx.new_page()
     origin = urlparse(url).netloc
     _load(page, url)
+    text_start = _lines(page)
     noisy = page_noise(page, window_ms)
+    # Text lines that change with no click (clocks, counters) are ignored by the reload check.
+    noisy_lines = {k for k, (a, b) in enumerate(zip(text_start, _lines(page))) if a != b}
     count = page.evaluate("() => window.__rlCandidates().length")
     results, findings = [], []
 
@@ -180,14 +191,14 @@ def probe_page(ctx: BrowserContext, url: str, *, window_ms: int = WINDOW_MS, rol
             results.append({**info, "index": i, "verdict": "skipped_external", "signals": []})
             continue
 
-        text_before = page.evaluate("document.body.innerText")
+        text_before = _stable(_lines(page), noisy_lines)
         first = _attempt(page, ctx, i, window_ms)
         attempts, errors = [first], list(first["errors"])
         signals = first["signals"] - noisy
         if not first.get("obstructed") and not errors and not signals:
             # Silent so far: reload to catch persisted state, then try once more.
             _load(page, url)
-            if page.evaluate("document.body.innerText") != text_before:
+            if _stable(_lines(page), noisy_lines) != text_before:
                 signals.add("persisted")
             second = _attempt(page, ctx, i, window_ms)
             attempts.append(second)

@@ -30,18 +30,19 @@ def prf(labels, results, kind, verdict):
     pred = {r["selector"] for r in results if r["verdict"] == verdict}
     gold = {f"#{l['id']}" for l in labels if l["kind"] == kind}
     tp = len(pred & gold)
-    return {"precision": tp / len(pred) if pred else 1.0, "recall": tp / len(gold) if gold else 1.0,
+    return {"precision": tp / len(pred) if pred else None, "recall": tp / len(gold) if gold else 1.0,
             "tp": tp, "predicted": len(pred), "gold": len(gold)}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--window-ms", type=int, default=3000)
+    ap.add_argument("--page", default="controls.html", help="controls_noisy.html adds a ticking clock")
     args = ap.parse_args()
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(HERE)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{server.server_port}/controls.html"
+    url = f"http://127.0.0.1:{server.server_port}/{args.page}"
     labels = json.loads((HERE / "labels.json").read_text())
 
     with sync_playwright() as p:
@@ -63,7 +64,7 @@ def main():
                "dead": prf(labels, results, "dead", "candidate_dead"),
                "broken": prf(labels, results, "broken", "broken"),
                "working_flagged_dead": tricky_flagged_dead, "window_ms": args.window_ms}
-    (HERE / "results.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1))
+    (HERE / f"results{args.page[8:-5]}.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1))
     print(json.dumps(summary, indent=1))
     for r in rows:
         if not r["ok"]:
