@@ -9,14 +9,16 @@ const VERDICTS: [Verdict, string][] = [["valid", "Valid"], ["false_positive", "F
 
 function ReviewInner() {
   const params = useSearchParams();
-  const [fid, setFid] = useState(params.get("finding") ?? findings[0].finding_id);
+  const [fid, setFid] = useState(params.get("finding") ?? findings[0]?.finding_id ?? "");
   const [step, setStep] = useState(0);
   const [reviewer, setReviewer] = useState("");
   const [note, setNote] = useState("");
   const [labels, setLabels] = useState<ReviewLabel[]>([]);
 
   const finding = findings.find(f => f.finding_id === fid) ?? findings[0];
-  const trace = traces[finding.run_id] ?? [];
+  if (!finding) return <><h1>Review and replay</h1><p>No findings to review yet.</p></>;
+  // Page scans (axe, detector) share a run_id with agent runs but have no steps of their own.
+  const trace = finding.source === "agent" || finding.source === "ux_agent" ? traces[finding.run_id] ?? [] : [];
   const current = trace[Math.min(step, trace.length - 1)];
   const existing = labels.find(l => l.finding_id === finding.finding_id);
 
@@ -43,7 +45,7 @@ function ReviewInner() {
           <>
             <label>Step {current.step} of {trace[trace.length - 1].step}
               <input type="range" min={0} max={trace.length - 1} value={step} onChange={e => setStep(Number(e.target.value))} /></label>
-            <div className="shot" aria-label="Screenshot">
+            <div className="shot">
               {current.screenshot_path
                 ? <img src={current.screenshot_path} alt={`Screen at step ${current.step}, target outlined`} />
                 : <span>Screenshot (target outlined) appears here</span>}

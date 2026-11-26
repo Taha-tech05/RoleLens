@@ -32,7 +32,7 @@ export default function Report() {
                 <h3>{String(f.evidence.issue_type)} on {f.page}</h3>
                 <p className="mono">{f.element}</p>
                 {f.recommendation && <p><b>Recommendation:</b> {f.recommendation}</p>}
-                <Link href={`/review?finding=${f.finding_id}`}>Review and replay</Link>
+                <Link href={`/review?finding=${f.finding_id}`} aria-label={`Review and replay ${f.finding_id}`}>Review and replay</Link>
               </article>
             ))}
           </section>
