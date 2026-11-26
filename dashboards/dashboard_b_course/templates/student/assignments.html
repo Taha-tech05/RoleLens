@@ -4,6 +4,6 @@
 <div class="cards">{% for a in assignments %}<article class="card"><h3>{{ a.title }}</h3>
 <p class="muted">{{ a.code }} · due {{ a.due_date }}</p><p>{{ a.description }}</p>
 {% if a.submission_id %}<p><strong>Submitted</strong></p><a class="btn secondary" href="{{ url_for('submit_wizard', aid=a.id) }}">Resubmit</a>
-{% else %}<a class="btn" href="{{ url_for('submit_wizard', aid=a.id) }}">Submit</a>{% endif %}</article>
+{% elif flag('p11') %}<div class="btn" onclick="location.href='{{ url_for('submit_wizard', aid=a.id) }}'">Submit</div>{% else %}<a class="btn" href="{{ url_for('submit_wizard', aid=a.id) }}">Submit</a>{% endif %}{% if flag('p12') %} <button class="btn secondary" type="button">Download brief</button>{% endif %}</article>
 {% else %}<p>No assignments.</p>{% endfor %}</div>
 {% endblock %}

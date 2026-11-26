@@ -3,6 +3,7 @@
 Run: python -m unittest test_app   (from dashboards/dashboard_b_course)
 """
 import hashlib
+import json
 import os
 import sqlite3
 import tempfile
@@ -110,6 +111,33 @@ class CourseHubTasks(unittest.TestCase):
         self.assertEqual(self.c.post("/teacher/announcements",
                                      data={"course_id": 3, "title": "x", "body": "y"}).status_code, 404)
         self.assertEqual(self.c.post("/teacher/submissions/2", data={"grade": 1}).status_code, 404)
+
+
+class PlantedVersion(unittest.TestCase):
+    """With every flag on, all pages still render and the site differs from the clean version."""
+    PAGES = {"s.ahmed": ["/student", "/student/courses", "/student/assignments", "/student/assignments/2/submit?step=1",
+                         "/student/grades", "/student/announcements"],
+             "t.khan": ["/teacher", "/teacher/assignments", "/teacher/submissions", "/teacher/submissions/3",
+                        "/teacher/announcements", "/teacher/roster"]}
+
+    def setUp(self):
+        seed()
+        path = Path(tempfile.mkdtemp()) / "flags.json"
+        path.write_text(json.dumps({f"p{n:02d}": True for n in range(1, 28)}))
+        coursehub.FLAGS_FILE = str(path)
+        self.addCleanup(setattr, coursehub, "FLAGS_FILE", None)
+
+    def test_pages_render_with_all_flags(self):
+        for user, pages in self.PAGES.items():
+            c = coursehub.app.test_client()
+            c.post("/login", data={"username": user, "password": "password123"})
+            for page in pages:
+                planted = c.get(page)
+                self.assertEqual(planted.status_code, 200, page)
+                coursehub.FLAGS_FILE = None
+                self.assertNotEqual(planted.data, c.get(page).data, f"{page} has no planted issue")
+                self.setUp()
+                c.post("/login", data={"username": user, "password": "password123"})
 
 
 if __name__ == "__main__":

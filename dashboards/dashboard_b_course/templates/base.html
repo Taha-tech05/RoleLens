@@ -31,6 +31,9 @@
   ol.steps { display:flex; gap:8px; list-style:none; padding:0; margin:0 0 20px; flex-wrap:wrap; }
   ol.steps li { padding:6px 12px; border-radius:20px; background:#e7ebf3; }
   ol.steps li[aria-current="step"] { background:var(--brand); color:#fff; }
+  .more { position:relative; padding:8px 14px; cursor:default; } .more .menu { display:none; position:absolute; top:100%; left:0; background:var(--card); border:1px solid var(--line); }
+  .more:hover .menu { display:block; } .tip .tiptext { display:none; } .tip:hover .tiptext { display:inline; }
+  .faint { color:#c8ccd4; } .plain { background:none; border:0; color:#8a93a5; font:inherit; padding:0; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -43,10 +46,12 @@
     {% else %}
       {% set tabs = [('teacher_home','Home'),('teacher_assignments','Assignments'),('teacher_submissions','Submissions'),('teacher_announcements','Announcements'),('teacher_roster','Roster')] %}
     {% endif %}
-    {% for ep, label in tabs %}<a href="{{ url_for(ep) }}" {% if request.endpoint == ep %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    {% if flag('p01') and user.role == 'student' %}{% set tabs = [('student_home','Home'),('student_courses_page','Modules'),('student_assignments','Deliverables'),('student_grades','Attainment'),('student_announcements','Announcements')] %}{% endif %}
+    {% for ep, label in (tabs[:-1] if flag('p03') else tabs) %}<a href="{{ url_for(ep) }}" {% if request.endpoint == ep %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    {% if flag('p03') %}<span class="more">More ▾<span class="menu"><a href="{{ url_for(tabs[-1][0]) }}">{{ tabs[-1][1] }}</a></span></span>{% endif %}
   </nav>
   <div class="who"><span>{{ user.name }} ({{ user.role }})</span>
-    <form method="post" action="{{ url_for('logout') }}"><button class="btn secondary" type="submit">Log out</button></form></div>
+    <form method="post" action="{{ url_for('logout') }}"><button class="btn secondary" type="submit">{% if flag('p02') %}⏻{% else %}Log out{% endif %}</button></form></div>
   {% endif %}
 </div></header>
 <main>

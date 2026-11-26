@@ -7,6 +7,6 @@
 <form class="stack card" method="post">
   <label>Grade (0–100) <input name="grade" type="number" min="0" max="100" value="{{ s.grade if s.grade is not none else '' }}" required></label>
   <label>Feedback <textarea name="feedback" rows="3">{{ s.feedback or '' }}</textarea></label>
-  <button class="btn" type="submit">Save grade</button>
+  <button class="btn" type="submit">{% if flag('p26') %}Persist evaluation{% else %}Save grade{% endif %}</button>
 </form>
 {% endblock %}

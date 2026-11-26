@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Home{% endblock %}
 {% block content %}
 <h1>Welcome, {{ user.name }}</h1>
-<p>{{ ungraded }} submission(s) waiting for a grade. <a href="{{ url_for('teacher_submissions') }}">Go to submissions</a></p>
+{% if flag('p21') %}<p>{{ ungraded }} item(s) pending adjudication. <a href="{{ url_for('teacher_submissions') }}">Click here</a></p>{% else %}<p>{{ ungraded }} submission(s) waiting for a grade. <a href="{{ url_for('teacher_submissions') }}">Go to submissions</a></p>{% endif %}
 <h2>My courses</h2>
 <div class="cards">{% for c in courses %}<article class="card"><h3>{{ c.code }} – {{ c.title }}</h3><p class="muted">{{ c.taken }} of {{ c.seats }} seats taken</p></article>{% endfor %}</div>
 {% endblock %}

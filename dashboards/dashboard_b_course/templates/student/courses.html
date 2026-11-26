@@ -6,7 +6,7 @@
 {% else %}<p>None yet.</p>{% endfor %}</div>
 <h2>Available to register</h2>
 <div class="cards">{% for c in available %}<article class="card"><h3>{{ c.code }} – {{ c.title }}</h3>
-<p class="muted">Teacher: {{ c.teacher }} · {{ c.seats - c.taken }} seats left</p>
-<form method="post" action="{{ url_for('register_course', course_id=c.id) }}"><button class="btn" type="submit">Register for {{ c.code }}</button></form></article>
+<p class="{{ 'faint' if flag('p09') else 'muted' }}">Teacher: {{ c.teacher }} · {{ c.seats - c.taken }} seats left</p>
+<form method="post" action="{{ url_for('register_course', course_id=c.id) }}"><button class="btn" type="submit">{% if flag('p08') %}Matriculate{% else %}Register for {{ c.code }}{% endif %}</button></form></article>
 {% else %}<p>You are registered for every course.</p>{% endfor %}</div>
 {% endblock %}

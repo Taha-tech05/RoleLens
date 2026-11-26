@@ -15,7 +15,7 @@ Layout follows section 1.3 of the team task guide.
 
 Test accounts (password `password123`): teachers `t.khan`, `t.malik`; students `s.ahmed`, `s.raza`, `s.iqbal`.
 Planted issues are switched by a JSON flags file at the path in `COURSEHUB_FLAGS`; with no file, the site is the clean version.
-Keep the flags file and labels outside this repo (blinding rule).
+Planted version: `COURSEHUB_FLAGS=private/flags_all.json`. The `private/` folder (flags and labels) is gitignored; share it only after the Persona Engine parameters are frozen (blinding rule).
 
 ## Frontend
     cd frontend && npm run dev              # http://localhost:3000

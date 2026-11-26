@@ -89,7 +89,7 @@ def login():
             session["user_id"] = user["id"]
             nxt = request.args.get("next", "")
             return redirect(nxt if nxt.startswith("/") and not nxt.startswith("//") else url_for("index"))
-        flash("Wrong username or password. Please try again.", "error")
+        flash("Error 401: authentication failure." if flags().get("p05") else "Wrong username or password. Please try again.", "error")
     return render_template("login.html")
 
 
@@ -141,7 +141,8 @@ def register_course(course_id):
             flash(f"{course['code']} is full. Please choose another course.", "error")
             return redirect(url_for("student_courses_page"))
         db().execute("INSERT OR IGNORE INTO enrollments VALUES (?, ?)", (session["user_id"], course_id))
-    flash(f"You are now registered for {course['code']} {course['title']}.", "success")
+    if not flags().get("p10"):
+        flash(f"You are now registered for {course['code']} {course['title']}.", "success")
     return redirect(url_for("student_courses_page"))
 
 
@@ -269,7 +270,8 @@ def extend_due(aid):
     else:
         with db():
             db().execute("UPDATE assignments SET due_date = ? WHERE id = ?", (due, aid))
-        flash(f"Due date for “{a['title']}” changed to {due}.", "success")
+        if not flags().get("p23"):
+            flash(f"Due date for “{a['title']}” changed to {due}.", "success")
     return redirect(url_for("teacher_assignments"))
 
 

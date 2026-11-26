@@ -24,3 +24,5 @@ __pycache__/
 flags*.json
 node_modules/
 .next/
+# planted-issue labels (Dashboard B) stay private until Persona Engine params are frozen
+dashboards/dashboard_b_course/private/

@@ -9,16 +9,16 @@
   <p><strong>Course:</strong> {{ a.code }} – {{ a.course_title }}</p>
   <p><strong>Due:</strong> {{ a.due_date }}</p>
   <p>{{ a.description }}</p>
-  <a class="btn" href="{{ url_for('submit_wizard', aid=a.id, step=2) }}">Next</a>
+  <a class="btn" href="{{ url_for('submit_wizard', aid=a.id, step=2) }}">{% if flag('p13') %}→{% else %}Next{% endif %}</a>
 {% elif step == 2 %}
   <form class="stack" method="post" action="{{ url_for('submit_wizard', aid=a.id, step=2) }}">
-    <label>Your answer <textarea name="answer" rows="8" required>{{ draft }}</textarea></label>
-    <div><a class="btn secondary" href="{{ url_for('submit_wizard', aid=a.id, step=1) }}">Back</a> <button class="btn" type="submit">Next</button></div>
+    <label>{% if flag('p14') %}Response payload{% else %}Your answer{% endif %} <textarea name="answer" rows="8" required>{{ draft }}</textarea></label>
+    <div><a class="btn secondary" href="{{ '/student/wizard/back' if flag('p15') else url_for('submit_wizard', aid=a.id, step=1) }}">Back</a> <button class="btn" type="submit">Next</button></div>
   </form>
 {% else %}
   <p><strong>Your answer:</strong></p><pre>{{ draft }}</pre>
   <form method="post" action="{{ url_for('submit_wizard', aid=a.id, step=3) }}">
-    <a class="btn secondary" href="{{ url_for('submit_wizard', aid=a.id, step=2) }}">Back</a> <button class="btn" type="submit">Submit assignment</button>
+    <a class="btn secondary" href="{{ url_for('submit_wizard', aid=a.id, step=2) }}">Back</a> <button class="{{ 'plain' if flag('p16') else 'btn' }}" type="submit">Submit assignment</button>
   </form>
 {% endif %}
 </div>

@@ -6,7 +6,7 @@
   <label>Course <select name="course_id" required>{% for c in courses %}<option value="{{ c.id }}">{{ c.code }} – {{ c.title }}</option>{% endfor %}</select></label>
   <label>Title <input name="title" required></label>
   <label>Instructions <textarea name="description" rows="3"></textarea></label>
-  <label>Due date <input name="due_date" type="date" required></label>
+  <label>{% if flag('p22') %}Deadline (ISO 8601){% else %}Due date{% endif %} <input name="due_date" type="date" required></label>
   <button class="btn" type="submit">Create assignment</button>
 </form>
 <h2>Existing assignments</h2>

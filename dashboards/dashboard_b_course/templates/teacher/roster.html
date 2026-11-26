@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Roster{% endblock %}
 {% block content %}
 <h1>Roster</h1>
-<table><thead><tr><th>Course</th><th>Student</th><th>Username</th></tr></thead><tbody>
+<table><thead><tr><th>Course</th><th>Student{% if flag('p27') %} <button class="plain" type="button">⇅</button>{% endif %}</th><th>Username</th></tr></thead><tbody>
 {% for r in rows %}<tr><td>{{ r.code }} – {{ r.title }}</td><td>{{ r.name }}</td><td>{{ r.username }}</td></tr>
 {% else %}<tr><td colspan="3">No students yet.</td></tr>{% endfor %}
 </tbody></table>
