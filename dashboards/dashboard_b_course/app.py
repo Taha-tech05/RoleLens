@@ -136,6 +136,10 @@ def student_courses_page():
 def register_course(course_id):
     course = db().execute("SELECT * FROM courses WHERE id = ?", (course_id,)).fetchone() or abort(404)
     with db():
+        taken = db().execute("SELECT COUNT(*) FROM enrollments WHERE course_id = ?", (course_id,)).fetchone()[0]
+        if taken >= course["seats"]:
+            flash(f"{course['code']} is full. Please choose another course.", "error")
+            return redirect(url_for("student_courses_page"))
         db().execute("INSERT OR IGNORE INTO enrollments VALUES (?, ?)", (session["user_id"], course_id))
     flash(f"You are now registered for {course['code']} {course['title']}.", "success")
     return redirect(url_for("student_courses_page"))

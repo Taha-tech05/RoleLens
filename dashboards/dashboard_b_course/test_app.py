@@ -72,6 +72,16 @@ class CourseHubTasks(unittest.TestCase):
         r = self.c.post("/student/assignments/2/submit?step=2", data={"answer": "  "}, follow_redirects=True)
         self.assertIn(b"Please write your answer", r.data)
 
+    def test_full_course_refuses_registration(self):
+        con = sqlite3.connect(DB_PATH)
+        con.execute("UPDATE courses SET seats = (SELECT COUNT(*) FROM enrollments WHERE course_id = 4) WHERE id = 4")
+        con.commit()
+        con.close()
+        self.login("s.ahmed")
+        r = self.c.post("/student/courses/4/register", follow_redirects=True)
+        self.assertIn(b"is full", r.data)
+        self.assertIsNone(q("SELECT 1 FROM enrollments WHERE student_id=3 AND course_id=4"))
+
     def test_student_cannot_open_unenrolled_assignment(self):
         self.login("s.iqbal")  # enrolled only in MA110
         self.assertEqual(self.c.get("/student/assignments/1/submit").status_code, 404)
