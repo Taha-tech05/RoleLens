@@ -16,4 +16,11 @@ __pycache__/
 build/
 dist/
 .next/
-*.log
+*.log.venv/
+__pycache__/
+*.db
+.env*
+# planted-issue flags and labels stay out of the repo (blinding rule 1.1)
+flags*.json
+node_modules/
+.next/
