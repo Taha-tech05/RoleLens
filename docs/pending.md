@@ -40,9 +40,12 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 | # | Task | Weeks | Notes | Status |
 |---|------|-------|-------|--------|
-| H1 | Dashboard B – course portal | weeks 1–3 | **Keep issues private from Ali.** Second site, different structure; student + teacher logins; top navigation tabs, card layout, multi-step submission wizard; synthetic seed data; ≥25 problems + ≥25 clean screens; 5 tasks per role with expected outcomes | [ ] |
-| H2 | Deterministic checks | weeks 2–3 | **Hard part.** Dead-control probe, broken flows, axe-core automation (map results to rule IDs, partial WCAG coverage), detector set (≥50 controls); measure precision/recall | [ ] |
-| H3 | Recommendation writer | week 4 | GenAI component; prompt with finding + evidence + screenshot → one concrete interface change; rubric 1–3 each; recommendation set (≥50) pairs; Ali second-annotates | [ ] |
+| H1 | Dashboard B – course portal | weeks 1–3 | **Keep issues private from Ali.** Second site, different structure; student + teacher logins; top navigation tabs, card layout, multi-step submission wizard; synthetic seed data; ≥25 problems + ≥25 clean screens; 5 tasks per role with expected outcomes | [x] `dashboards/dashboard_b_course`; 27 planted issues behind flags (labels private) |
+| H2 | Deterministic checks | weeks 2–3 | **Hard part.** Dead-control probe, broken flows, axe-core automation (map results to rule IDs, partial WCAG coverage), detector set (≥50 controls); measure precision/recall | [x] `backend/checks`, detector set in `eval/detector_set` (56 controls, clean + noisy page) |
+| H3 | Recommendation writer | week 4 | GenAI component; prompt with finding + evidence + screenshot → one concrete interface change; rubric 1–3 each; recommendation set (≥50) pairs; Ali second-annotates | [~] writer in `backend/genai/recommend.py`; needs shared LLM client (A1) and the ≥50 set |
+| H4 | LLM judge fallback | week 4 | Task-success judge with accuracy and Cohen's κ vs end-state checks | [~] `backend/genai/judge.py`; needs shared LLM client and Ali's judge set |
+| H5 | Frontend (Next.js) | weeks 1–4 | Setup, run status, report, review/replay, before/after pages | [~] `frontend/`; all pages on mock data until the FastAPI endpoints exist |
+| H6 | Deployment | week 4 | Deploy frontend, backend and dashboards | [ ] |
 
 ---
 
