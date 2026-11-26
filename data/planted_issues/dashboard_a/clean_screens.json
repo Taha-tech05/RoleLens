@@ -1,0 +1,212 @@
+[
+  {
+    "clean_id": "DA-C-001",
+    "page": "/patient/records",
+    "element": "Diagnosis column values in Medical Records table",
+    "description": "Clean control: diagnosis is shown in plain language (e.g. 'Contact dermatitis', 'Mild vitamin D deficiency') with no ICD codes or clinical shorthand, so a low-literacy patient understands the condition.",
+    "matched_issue_id": "DA-P-001"
+  },
+  {
+    "clean_id": "DA-C-002",
+    "page": "/patient",
+    "element": "Total records stat card label",
+    "description": "Clean control: the stat card is labeled 'Total records' in full, so the number's meaning is unambiguous.",
+    "matched_issue_id": "DA-P-002"
+  },
+  {
+    "clean_id": "DA-C-003",
+    "page": "/patient/records",
+    "element": "Print/download icon in Medical Records table toolbar",
+    "description": "Clean control: the toolbar action is a button with visible text 'Print records' and an accessible name, so its purpose is clear.",
+    "matched_issue_id": "DA-P-003"
+  },
+  {
+    "clean_id": "DA-C-004",
+    "page": "/patient",
+    "element": "Primary navigation links in patient sidebar",
+    "description": "Clean control: all patient navigation links (Overview, Medical Records, Book Appointment) are visible by default with no collapsed hamburger.",
+    "matched_issue_id": "DA-P-004"
+  },
+  {
+    "clean_id": "DA-C-005",
+    "page": "/patient",
+    "element": "Account/user menu in patient sidebar footer",
+    "description": "Clean control: the account/sign-out controls are always visible and operable by click, touch, and keyboard, with no hover-only reveal.",
+    "matched_issue_id": "DA-P-005"
+  },
+  {
+    "clean_id": "DA-C-006",
+    "page": "/patient/book",
+    "element": "'Book appointment' submit button",
+    "description": "Clean control: the submit button posts to /api/bookings, creates the appointment, and returns a 201 that the form reports.",
+    "matched_issue_id": "DA-P-006"
+  },
+  {
+    "clean_id": "DA-C-007",
+    "page": "/patient/book",
+    "element": "'Back to dashboard' link on booking form",
+    "description": "Clean control: the back link resolves to the existing /patient overview route, returning the patient to a valid page.",
+    "matched_issue_id": "DA-P-007"
+  },
+  {
+    "clean_id": "DA-C-008",
+    "page": "/patient/book",
+    "element": "'Reason for visit' field label",
+    "description": "Clean control: the field is labeled 'Reason for visit' with a clear placeholder/hint describing what to enter.",
+    "matched_issue_id": "DA-P-008"
+  },
+  {
+    "clean_id": "DA-C-009",
+    "page": "/patient/book",
+    "element": "Booking form success/error message area",
+    "description": "Clean control: after submit the form shows an inline success message ('Appointment booked for ...') or a specific error, so the outcome is clear.",
+    "matched_issue_id": "DA-P-009"
+  },
+  {
+    "clean_id": "DA-C-010",
+    "page": "/patient/records",
+    "element": "Sidebar navigation label for the records page",
+    "description": "Clean control: the sidebar uses the same 'Medical Records' label and the same link order on every patient page, so navigation is stable.",
+    "matched_issue_id": "DA-P-010"
+  },
+  {
+    "clean_id": "DA-C-011",
+    "page": "/patient/records",
+    "element": "'Export records' button in records toolbar",
+    "description": "Clean control: the export button is either wired to a working download or hidden/disabled with an explanatory tooltip; it never renders as a silent no-op.",
+    "matched_issue_id": "DA-P-011"
+  },
+  {
+    "clean_id": "DA-C-012",
+    "page": "/patient",
+    "element": "'View' action link on recent records",
+    "description": "Clean control: the action link has descriptive text ('View record details') that names what it opens.",
+    "matched_issue_id": "DA-P-012"
+  },
+  {
+    "clean_id": "DA-C-013",
+    "page": "/patient",
+    "element": "Upcoming appointments card after booking",
+    "description": "Clean control: a newly booked appointment appears in the upcoming appointments list and a confirmation banner is shown on return to the overview.",
+    "matched_issue_id": "DA-P-013"
+  },
+  {
+    "clean_id": "DA-C-014",
+    "page": "/patient/book",
+    "element": "Date field calendar/stepper icon on booking form",
+    "description": "Clean control: the date input is a labeled ('Date') native date field, so the control and its purpose are obvious without decoding an icon.",
+    "matched_issue_id": "DA-P-014"
+  },
+  {
+    "clean_id": "DA-C-015",
+    "page": "/login",
+    "element": "Login page branding and heading",
+    "description": "Clean control: the login page uses the same 'Clinic Portal' branding and 'Sign in' heading as the rest of the portal, with consistent identity.",
+    "matched_issue_id": "DA-P-015"
+  },
+  {
+    "clean_id": "DA-C-016",
+    "page": "/doctor/appointments",
+    "element": "Reason column values in Appointments table",
+    "description": "Clean control: reason values are written in plain language (e.g. 'Follow-up on lab results', 'Blood pressure check') with no clinical shorthand.",
+    "matched_issue_id": "DA-P-016"
+  },
+  {
+    "clean_id": "DA-C-017",
+    "page": "/doctor/patients",
+    "element": "'Last Visit' column header in Patients table",
+    "description": "Clean control: the column header reads 'Last Visit' in full so the date's meaning is clear.",
+    "matched_issue_id": "DA-P-017"
+  },
+  {
+    "clean_id": "DA-C-018",
+    "page": "/doctor/patients",
+    "element": "Row 'open patient' icon button in Patients table",
+    "description": "Clean control: the row action has visible text 'Open' (or an aria-label) so the clinician knows it opens the patient record.",
+    "matched_issue_id": "DA-P-018"
+  },
+  {
+    "clean_id": "DA-C-019",
+    "page": "/doctor",
+    "element": "Primary navigation links in doctor sidebar",
+    "description": "Clean control: all doctor navigation links (Overview, Patients, Appointments) are visible by default with no collapsed menu.",
+    "matched_issue_id": "DA-P-019"
+  },
+  {
+    "clean_id": "DA-C-020",
+    "page": "/doctor/appointments",
+    "element": "Per-row actions menu in Appointments table",
+    "description": "Clean control: row actions are available on focus and click (not hover only), so keyboard and touch users can act on appointments.",
+    "matched_issue_id": "DA-P-020"
+  },
+  {
+    "clean_id": "DA-C-021",
+    "page": "/doctor/appointments",
+    "element": "'Mark complete' button on appointment rows",
+    "description": "Clean control: 'Mark complete' updates the appointment status and reflects the new state in the table.",
+    "matched_issue_id": "DA-P-021"
+  },
+  {
+    "clean_id": "DA-C-022",
+    "page": "/doctor/patients",
+    "element": "Patient row link to patient detail",
+    "description": "Clean control: patient rows either link to a real, working detail view or are rendered as non-interactive rows, never a 404.",
+    "matched_issue_id": "DA-P-022"
+  },
+  {
+    "clean_id": "DA-C-023",
+    "page": "/doctor",
+    "element": "Scheduled appointments stat card label",
+    "description": "Clean control: the stat card label reads 'Scheduled appointments' in full, clearly distinguishing it from all appointments.",
+    "matched_issue_id": "DA-P-023"
+  },
+  {
+    "clean_id": "DA-C-024",
+    "page": "/doctor/appointments",
+    "element": "Appointment action feedback region",
+    "description": "Clean control: after an action the row updates and a visible confirmation (or error) message appears, so the clinician knows the result.",
+    "matched_issue_id": "DA-P-024"
+  },
+  {
+    "clean_id": "DA-C-025",
+    "page": "/doctor/patients",
+    "element": "Sidebar navigation order and labels",
+    "description": "Clean control: the sidebar keeps the same labels and order across all doctor pages, preserving orientation.",
+    "matched_issue_id": "DA-P-025"
+  },
+  {
+    "clean_id": "DA-C-026",
+    "page": "/doctor",
+    "element": "'View all' button on Upcoming Appointments card",
+    "description": "Clean control: the 'View all' button navigates to /doctor/appointments and shows the full schedule.",
+    "matched_issue_id": "DA-P-026"
+  },
+  {
+    "clean_id": "DA-C-027",
+    "page": "/doctor/patients",
+    "element": "'Records' column header in Patients table",
+    "description": "Clean control: the column header reads 'Record count' so it is clear the cell is a number, not a link or list.",
+    "matched_issue_id": "DA-P-027"
+  },
+  {
+    "clean_id": "DA-C-028",
+    "page": "/doctor/patients",
+    "element": "Patients table empty state",
+    "description": "Clean control: when the list is empty an explicit 'No patients found.' message is shown instead of a blank table.",
+    "matched_issue_id": "DA-P-028"
+  },
+  {
+    "clean_id": "DA-C-029",
+    "page": "/doctor/appointments",
+    "element": "Filter icon button above Appointments table",
+    "description": "Clean control: the filter control has visible text 'Filter appointments' (or an accessible label), so its purpose is discoverable.",
+    "matched_issue_id": "DA-P-029"
+  },
+  {
+    "clean_id": "DA-C-030",
+    "page": "/doctor/appointments",
+    "element": "Active navigation highlight on Appointments page",
+    "description": "Clean control: the Appointments link is correctly highlighted as active and the breadcrumb/heading matches the page across the doctor section.",
+    "matched_issue_id": "DA-P-030"
+  }
+]
