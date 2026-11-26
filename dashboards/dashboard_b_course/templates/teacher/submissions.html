@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Submissions{% endblock %}
+{% block content %}
+<h1>Submissions</h1>
+<table><thead><tr><th>Student</th><th>Course</th><th>Assignment</th><th>Submitted</th><th>Grade</th><th>Action</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.student }}</td><td>{{ r.code }}</td><td>{{ r.title }}</td><td>{{ r.submitted_at }}</td>
+<td>{{ r.grade if r.grade is not none else 'Not graded' }}</td>
+<td>{% if r.grade is not none %}<a class="btn secondary" href="{{ url_for('grade_submission', sid=r.id) }}">Edit grade</a>{% else %}<a class="btn" href="{{ url_for('grade_submission', sid=r.id) }}">Grade</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No submissions yet.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

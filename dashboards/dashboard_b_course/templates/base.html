@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CourseHub{% endblock %} · CourseHub</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5a6375; --line:#d9dee8; --bg:#f5f7fb; --card:#fff; --brand:#1f5fbf; --ok:#17663a; --err:#a4161a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--card); border-bottom:1px solid var(--line); }
+  .bar { max-width:1040px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .logo { font-weight:700; font-size:20px; color:var(--brand); text-decoration:none; }
+  nav[aria-label="Main"] { display:flex; gap:4px; flex-wrap:wrap; }
+  nav a { padding:8px 14px; color:var(--ink); text-decoration:none; border-bottom:3px solid transparent; }
+  nav a[aria-current="page"] { border-bottom-color:var(--brand); font-weight:600; }
+  .who { margin-left:auto; color:var(--muted); display:flex; gap:10px; align-items:center; }
+  main { max-width:1040px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:28px; margin:0 0 16px; } h2 { font-size:20px; margin:24px 0 12px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .muted { color:var(--muted); }
+  .btn { display:inline-block; background:var(--brand); color:#fff; border:0; border-radius:6px; padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; }
+  .btn.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  form.stack { display:grid; gap:12px; max-width:520px; }
+  label { font-weight:600; display:grid; gap:4px; }
+  input, select, textarea { font:inherit; padding:8px; border:1px solid #8a93a5; border-radius:6px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); }
+  th, td { text-align:left; padding:10px; border-bottom:1px solid var(--line); }
+  .flash { padding:10px 14px; border-radius:6px; margin-bottom:16px; }
+  .flash.success { background:#e3f4ea; color:var(--ok); } .flash.error { background:#fbe5e6; color:var(--err); }
+  ol.steps { display:flex; gap:8px; list-style:none; padding:0; margin:0 0 20px; flex-wrap:wrap; }
+  ol.steps li { padding:6px 12px; border-radius:20px; background:#e7ebf3; }
+  ol.steps li[aria-current="step"] { background:var(--brand); color:#fff; }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="{{ url_for('index') }}">CourseHub</a>
+  {% if user %}
+  <nav aria-label="Main">
+    {% if user.role == 'student' %}
+      {% set tabs = [('student_home','Home'),('student_courses_page','Courses'),('student_assignments','Assignments'),('student_grades','Grades'),('student_announcements','Announcements')] %}
+    {% else %}
+      {% set tabs = [('teacher_home','Home'),('teacher_assignments','Assignments'),('teacher_submissions','Submissions'),('teacher_announcements','Announcements'),('teacher_roster','Roster')] %}
+    {% endif %}
+    {% for ep, label in tabs %}<a href="{{ url_for(ep) }}" {% if request.endpoint == ep %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  <div class="who"><span>{{ user.name }} ({{ user.role }})</span>
+    <form method="post" action="{{ url_for('logout') }}"><button class="btn secondary" type="submit">Log out</button></form></div>
+  {% endif %}
+</div></header>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}" role="{{ 'alert' if cat == 'error' else 'status' }}">{{ msg }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

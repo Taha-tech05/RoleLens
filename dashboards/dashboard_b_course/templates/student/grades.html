@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Grades{% endblock %}
+{% block content %}
+<h1>Grades</h1>
+<table><thead><tr><th>Course</th><th>Assignment</th><th>Submitted</th><th>Grade</th><th>Feedback</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.code }}</td><td>{{ r.title }}</td><td>{{ r.submitted_at }}</td><td>{{ r.grade if r.grade is not none else 'Not graded yet' }}</td><td>{{ r.feedback or '' }}</td></tr>
+{% else %}<tr><td colspan="5">No submissions yet.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Grade submission{% endblock %}
+{% block content %}
+<h1>Grade: {{ s.title }}</h1>
+<p class="muted">{{ s.student }} · {{ s.code }} · submitted {{ s.submitted_at }}</p>
+<div class="card"><pre>{{ s.answer }}</pre></div>
+<h2>Your grade</h2>
+<form class="stack card" method="post">
+  <label>Grade (0–100) <input name="grade" type="number" min="0" max="100" value="{{ s.grade if s.grade is not none else '' }}" required></label>
+  <label>Feedback <textarea name="feedback" rows="3">{{ s.feedback or '' }}</textarea></label>
+  <button class="btn" type="submit">Save grade</button>
+</form>
+{% endblock %}
