@@ -1,0 +1,688 @@
+{
+ "summary": {
+  "controls": 56,
+  "exact_match": 1.0,
+  "dead": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 14,
+   "predicted": 14,
+   "gold": 14
+  },
+  "broken": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 8,
+   "predicted": 8,
+   "gold": 8
+  },
+  "working_flagged_dead": [],
+  "window_ms": 3000
+ },
+ "rows": [
+  {
+   "id": "c01",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "history",
+    "screenshot",
+    "scroll",
+    "url"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c02",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "history",
+    "screenshot",
+    "scroll",
+    "url"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c03",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "history",
+    "screenshot",
+    "scroll",
+    "url"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c04",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "history",
+    "screenshot",
+    "scroll",
+    "url"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c05",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "history",
+    "network",
+    "screenshot",
+    "url"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c06",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "history",
+    "network",
+    "screenshot",
+    "url"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c07",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "history",
+    "network",
+    "screenshot",
+    "url"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c08",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c09",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c10",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c11",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c12",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c13",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c14",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c15",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c16",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c17",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot",
+    "state"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c18",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot",
+    "state"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c19",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "dialog"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c20",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "dialog"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c21",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "popup"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c22",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "download"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c23",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "focus",
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c24",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "focus",
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c25",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c26",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c27",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c28",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "network",
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c29",
+   "kind": "working",
+   "expected": [
+    "working"
+   ],
+   "verdict": "working",
+   "signals": [
+    "network",
+    "screenshot"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c30",
+   "kind": "silent",
+   "expected": [
+    "missing_feedback",
+    "working"
+   ],
+   "verdict": "missing_feedback",
+   "signals": [
+    "clipboard"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c31",
+   "kind": "silent",
+   "expected": [
+    "missing_feedback",
+    "working"
+   ],
+   "verdict": "missing_feedback",
+   "signals": [
+    "clipboard"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c32",
+   "kind": "silent",
+   "expected": [
+    "missing_feedback",
+    "working"
+   ],
+   "verdict": "missing_feedback",
+   "signals": [
+    "network"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c33",
+   "kind": "silent",
+   "expected": [
+    "missing_feedback",
+    "working"
+   ],
+   "verdict": "missing_feedback",
+   "signals": [
+    "network"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c34",
+   "kind": "silent",
+   "expected": [
+    "missing_feedback",
+    "working"
+   ],
+   "verdict": "missing_feedback",
+   "signals": [
+    "persisted"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c35",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c36",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c37",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c38",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c39",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c40",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c41",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c42",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c43",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c44",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c45",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c46",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c47",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c48",
+   "kind": "dead",
+   "expected": [
+    "candidate_dead"
+   ],
+   "verdict": "candidate_dead",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c49",
+   "kind": "broken",
+   "expected": [
+    "broken"
+   ],
+   "verdict": "broken",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c50",
+   "kind": "broken",
+   "expected": [
+    "broken"
+   ],
+   "verdict": "broken",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c51",
+   "kind": "broken",
+   "expected": [
+    "broken"
+   ],
+   "verdict": "broken",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c52",
+   "kind": "broken",
+   "expected": [
+    "broken"
+   ],
+   "verdict": "broken",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c53",
+   "kind": "broken",
+   "expected": [
+    "broken"
+   ],
+   "verdict": "broken",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c54",
+   "kind": "broken",
+   "expected": [
+    "broken"
+   ],
+   "verdict": "broken",
+   "signals": [],
+   "ok": true
+  },
+  {
+   "id": "c55",
+   "kind": "broken",
+   "expected": [
+    "broken"
+   ],
+   "verdict": "broken",
+   "signals": [
+    "network"
+   ],
+   "ok": true
+  },
+  {
+   "id": "c56",
+   "kind": "broken",
+   "expected": [
+    "broken"
+   ],
+   "verdict": "broken",
+   "signals": [
+    "network"
+   ],
+   "ok": true
+  }
+ ]
+}
