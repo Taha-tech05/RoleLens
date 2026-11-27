@@ -37,6 +37,125 @@ The command prints all nodes and edges, then the shortest paths from the
 logged-in start page to any page whose URL matches an `--outcome-url`
 (prefix match by default).
 
+## Analyzer format (`--analysis-out`)
+
+`NavigationGraph.to_dict()` emits:
+
+```json
+{
+  "nodes": [{"node_id": "patient-abc", "url": "http://localhost:3001/patient", "role": "patient", "depth": 0, "title": "Dashboard"}],
+  "edges": [{"source_id": "patient-abc", "target_id": "patient-def", "action_type": "navigate", "selector": "a", "label": "Records"}]
+}
+```
+
+The A8 analyzer (`app.services.evaluation.metrics.NavigationGraph`, loaded via
+`scripts/analyze_results.py --nav-graph`) expects:
+
+```json
+{
+  "edges": [{"from": "patient-abc", "to": "patient-def"}],
+  "tasks": {"DA-PAT-01": {"start": "patient-abc", "targets": ["patient-def"]}}
+}
+```
+
+`crawler.analysis_format.to_analysis_dict(graph, tasks)` converts crawler node
+IDs/URLs into that format:
+
+- Edges are deduplicated and sorted by `(from, to)`.
+- Task starts/targets may be node IDs, full URLs, or paths. Resolution is
+  deterministic: exact node ID, exact URL, normalized exact path, then path
+  prefix (shortest path first, ties by node ID).
+- Duplicate targets are removed; task keys and targets are sorted.
+- Unresolvable references are dropped and reported under a top-level
+  `"unresolved"` map, e.g. `{"DA-PAT-05": {"targets": ["/login"]}}`.
+
+CLI flags (all optional; without `--analysis-out` the CLI behaves exactly as
+before):
+
+- `--analysis-out PATH` — also write the analyzer-format JSON to `PATH`.
+- `--tasks PATH` — task-list JSON (a list, or `{"tasks": [...]}`). Only tasks
+  with `expected_outcome.type == "url"` become analyzer tasks; the start is the
+  role landing page (`/<role>`) and the target is `expected_outcome.value`.
+- `--start-url URL` — override the role landing page for every task.
+
+With no `--tasks`, tasks are built from `--outcome-url` values (start defaults
+to `/<role>`). With neither, `"tasks"` is empty.
+
+## Live crawl: Dashboard A
+
+Prerequisites in an environment where installing browsers is allowed. Terminal
+1, from the repository root, starts the dashboard:
+
+```bash
+cd dashboards/dashboard_a_clinic
+npm install
+npm run dev
+```
+
+Terminal 2, from the repository root, installs the crawler dependency and
+browser:
+
+```bash
+python -m pip install -r backend/app/services/crawler/requirements.txt
+python -m playwright install chromium
+```
+
+Then, in terminal 2 (the dashboard must be serving on `http://localhost:3001`):
+
+```bash
+python backend/app/services/crawler/cli.py \
+  --base-url http://localhost:3001 \
+  --role patient \
+  --email sara@example.com \
+  --password patient123 \
+  --start-path /login \
+  --outcome-url /patient/records \
+  --max-pages 25 \
+  --max-depth 3 \
+  --output-dir crawl_output/dashboard_a/patient \
+  --tasks data/planted_issues/dashboard_a/tasks.json \
+  --start-url http://localhost:3001/patient \
+  --analysis-out crawl_output/dashboard_a/patient/analysis_graph.json
+```
+
+```bash
+python backend/app/services/crawler/cli.py \
+  --base-url http://localhost:3001 \
+  --role doctor \
+  --email lina@clinic.example \
+  --password doctor123 \
+  --start-path /login \
+  --outcome-url /doctor/patients \
+  --max-pages 25 \
+  --max-depth 3 \
+  --output-dir crawl_output/dashboard_a/doctor \
+  --tasks data/planted_issues/dashboard_a/tasks.json \
+  --start-url http://localhost:3001/doctor \
+  --analysis-out crawl_output/dashboard_a/doctor/analysis_graph.json
+```
+
+Omit `--start-url` to use the `/<role>` default. Crawls are role-specific:
+tasks for the other role (and sign-out targets such as `/login` when the login
+page is not in the graph) appear under `"unresolved"`.
+
+Feed the exported file to the analyzer:
+
+```bash
+python scripts/analyze_results.py \
+  --results experiments/<run>/results.csv \
+  --out experiments/<run>/analysis \
+  --nav-graph crawl_output/dashboard_a/patient/analysis_graph.json
+```
+
+### T4a live-run status (2026-11-27)
+
+`python -c "import playwright"` fails in this worktree with
+`ModuleNotFoundError: No module named 'playwright'`, so the live crawl was **not
+executed** and no browser was downloaded. The commands above are the exact
+commands to run in an environment with Playwright/Chromium installed; the
+conversion and analyzer compatibility are covered by unit tests that need no
+Playwright.
+
 ## Artifacts
 
 ```
