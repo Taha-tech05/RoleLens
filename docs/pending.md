@@ -4,6 +4,8 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 **Rule:** after every feature is implemented, update this file (see `CLAUDE.md`).
 
+**Merge status (2026-11-27):** T1 (#1), T4 (#2), T7 (#3), T2 (#5) merged to `main`; Ali's A1–A8 via #4. Reviewers were unavailable, so Taha self-verified (T1 typecheck/lint/build; T4 15 tests; T7 17 tests; T2 validator) before merging.
+
 ---
 
 ## Muhammad Ali — Research core (Persona Engine, agents, experiment)
@@ -28,8 +30,8 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 | T1 | Dashboard A – clinic portal | weeks 1–2 | Next.js app at `dashboards/dashboard_a_clinic`; patient + doctor logins, left sidebar navigation, record tables, booking form; synthetic seed data only. Demo accounts in its README. | [x] |
 | T1a | Dashboard A – automated tests | follow-up | Add automated tests for auth guards + booking API (currently smoke-tested manually). | [ ] |
 | T1b | Dashboard A – backend integration | follow-up | Wire dashboard seed data/auth to backend task models once T3/A1 land. | [ ] |
-| T2 | Planted issues for Dashboard A | weeks 1–3 | **Keep private from Ali.** ≥25 problems + ≥25 matched clean screens; medical jargon, icon-only buttons, hidden/hover-only menus, dead buttons, broken flows; fill planted-issue label format; write 5 tasks with expected outcomes | [ ] |
-| T3 | Task and expected-outcome setup | week 2 | Pydantic models and API endpoints for tasks/expected outcomes (URL, text, database type); validate outcomes are checkable | [ ] |
+| T2 | Planted issues for Dashboard A | weeks 1–3 | **Keep private from Ali.** ≥25 problems + ≥25 matched clean screens; medical jargon, icon-only buttons, hidden/hover-only menus, dead buttons, broken flows; fill planted-issue label format; write 5 tasks with expected outcomes. In `data/planted_issues/dashboard_a/`: 30 planted (15 patient / 15 doctor), 30 clean screens, 10 tasks; `validate.py` passes. | [x] merged (#5) |
+| T3 | Task and expected-outcome setup | week 2 | Pydantic models and API endpoints for tasks/expected outcomes (URL, text, database type); validate outcomes are checkable. Ali's backend already provides a stand-in `Task`/`ExpectedOutcome` schema + `/tasks` routes (`backend/app/schemas/task.py`, `backend/app/api/routes/tasks.py`); remaining Taha work: own/validate the contract, load T2's 10 tasks, and wire Dashboard A (T1b). | [~] stand-in on `main`; wiring pending |
 | T4 | Crawler and navigation graph | week 2 | Playwright per role; BFS clickable elements; store pages as nodes, actions as edges, DOM + screenshot; compute all shortest paths to outcome page. Implemented in `backend/app/services/crawler` (graph + crawler + CLI, 15 tests). | [x] |
 | T4a | Crawler – live run + format alignment | follow-up | Install Playwright, crawl Dashboard A live, and match `graph.json` to Ali's `analyze_results.py --nav-graph` format. | [ ] |
 | T5 | Persona spec builder | week 3 | GenAI component; LLM prompt from owner form + crawl summary → persona spec (Pydantic); 10 synthetic owner forms; Ali second-annotates | [ ] |
@@ -63,8 +65,27 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 ## Follow-ups from Ali's backend (branch `ali`)
 
-- [ ] Taha: Dashboard A + seed/reset command, confirmed persona specs, task API, unmarked jargon list, navigation graph (see `docs/integration_guide.md`).
+- [ ] Taha: Dashboard A seed/reset command, confirmed persona specs, unmarked jargon list; navigation graph code is merged (T4) but live crawl/format alignment still pending (T4a); task API stand-in exists (T3). See `docs/integration_guide.md`.
 - [ ] Hasan: Dashboard B tasks/personas for the clean version, real LLM judge (`judge_task`), review labels via `POST /labels`.
 - [ ] Ali: freeze Persona Engine parameters (`scripts/freeze_persona_config.py`), then request planted labels; real pilot on Dashboard B/A; paid/higher-limit LLM tier for the 300-run experiment.
 - [ ] Second annotation: Ali for Taha's persona-spec set and Hasan's recommendation set (`scripts/annotate.py`); Hasan/Taha for Ali's judge and UX sets.
 - Report: `docs/RoleLens_Ali_Implementation_Report.pdf`.
+
+---
+
+## Next up (Taha) — post-merge
+
+Ordered by dependency. T5/T6 are now unblocked because A1 (shared LLM client + pgvector) is on `main`.
+
+| Order | Task | Branch | Depends on | Done when |
+|---|---|---|---|---|
+| 1 | T8 run diff | `feat/t8-run-diff` | T7 fingerprint | `report_diff` matches findings by fingerprint; classifies resolved/still-present/new; API + unit tests |
+| 2 | T1a Dashboard A tests | `feat/t1a-dashboard-a-tests` | T1 | Automated auth-guard + booking-API tests |
+| 3 | T3/T1b wiring | `feat/t3-task-outcome-wiring` | T2, T3 stand-in | Validate outcomes are checkable; load T2's 10 tasks via `/tasks`; wire Dashboard A seed/auth |
+| 4 | T4a live crawl | `feat/t4a-live-crawl` | T4, Dashboard A | Playwright installed; Dashboard A crawled per role; `graph.json` matches `analyze_results.py --nav-graph` |
+| 5 | T7a synthesis wiring | `feat/t7a-synthesis-wiring` | T7, `schemas/finding.py` | Local `Finding` mapped to shared schema; synthesis wired into API/pipeline |
+| 6 | T5 persona spec builder | `feat/t5-persona-spec-builder` | A1, T4 | Owner form + crawl summary → Pydantic persona spec; 10 synthetic forms; Ali second-annotates |
+| 7 | T6 UX agent + RAG | `feat/t6-ux-agent-rag` | A1, T4, T7 | 100+ KB chunks; pgvector embed; VLM critique with citations; groundedness check. Start KB content in parallel |
+
+**Blinding guard:** T2 is merged but its labels must not be used until Ali freezes Persona Engine parameters.
+
