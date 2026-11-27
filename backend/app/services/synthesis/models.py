@@ -26,6 +26,7 @@ class Finding:
     frequency: Optional[int] = None
     role_blocking: bool = False
     run_ids: list[str] = field(default_factory=list)
+    trace_step_number: Optional[int] = None
 
 
 @dataclass
