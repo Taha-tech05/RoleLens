@@ -16,6 +16,7 @@ __pycache__/
 build/
 dist/
 .next/
+*.tsbuildinfo
 *.log
 # --- RoleLens backend (Ali) ---
 *.db

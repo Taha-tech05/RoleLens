@@ -25,7 +25,9 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 | # | Task | Weeks | Notes | Status |
 |---|------|-------|-------|--------|
-| T1 | Dashboard A – clinic portal | weeks 1–2 | Small web app (Next.js/Flask); patient + doctor logins; left sidebar navigation, record tables, booking form; synthetic seed data only | [ ] |
+| T1 | Dashboard A – clinic portal | weeks 1–2 | Next.js app at `dashboards/dashboard_a_clinic`; patient + doctor logins, left sidebar navigation, record tables, booking form; synthetic seed data only. Demo accounts in its README. | [x] |
+| T1a | Dashboard A – automated tests | follow-up | Add automated tests for auth guards + booking API (currently smoke-tested manually). | [ ] |
+| T1b | Dashboard A – backend integration | follow-up | Wire dashboard seed data/auth to backend task models once T3/A1 land. | [ ] |
 | T2 | Planted issues for Dashboard A | weeks 1–3 | **Keep private from Ali.** ≥25 problems + ≥25 matched clean screens; medical jargon, icon-only buttons, hidden/hover-only menus, dead buttons, broken flows; fill planted-issue label format; write 5 tasks with expected outcomes | [ ] |
 | T3 | Task and expected-outcome setup | week 2 | Pydantic models and API endpoints for tasks/expected outcomes (URL, text, database type); validate outcomes are checkable | [ ] |
 | T4 | Crawler and navigation graph | week 2 | Playwright per role; BFS clickable elements; store pages as nodes, actions as edges, DOM + screenshot; compute all shortest paths to outcome page | [ ] |
