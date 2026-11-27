@@ -1,0 +1,4 @@
+{
+  "_note": "Prices are USD per 1M tokens and MUST be confirmed against the provider's current price list before a real experiment. Unknown models => cost is recorded as NULL (never guessed). The mock provider is free.",
+  "mock-model": {"input_per_mtok": 0.0, "output_per_mtok": 0.0}
+}

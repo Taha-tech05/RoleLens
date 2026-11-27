@@ -10,14 +10,14 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 | # | Task | Weeks | Notes | Status |
 |---|------|-------|-------|--------|
-| A1 | Project setup and logging | week 1 | FastAPI skeleton, health endpoint, PostgreSQL + pgvector (Docker Compose), tables (runs, trace_steps, tasks, personas, findings, labels), shared LLM client wrapper (logs model/tokens/cost/latency), README | [ ] |
-| A2 | Snapshot reset | week 1 | Seed database dumps with synthetic data; restore dump, clear sessions/caches, fresh Playwright context; hash initial state | [ ] |
-| A3 | Persona agents | weeks 2–3 | GenAI component; loop: observation → model action → Playwright → trace step; fixed settings (temp 0, step budget 35, same model); prompt variants C1/C2/C3 | [ ] |
-| A4 | Persona Engine | weeks 2–3 | **Hard part.** Enforce literacy/digital-skill limits in code: reading budget, vocabulary filter, icon/hidden-control gating, patience budget; sensitivity config; freeze params end of week 3 | [ ] |
-| A5 | Outcome checker | week 3 | URL match, text present, database query row; return success/failure + evidence | [ ] |
-| A6 | Experiment runner | weeks 3–5 | Run list: 2 dashboards × 2 roles × 5 tasks; randomize order; run reset before every run; resumable; emits CSV | [ ] |
-| A7 | Your labelled sets | week 4 | Judge set (≥50): label run outcomes success/failure using end-state checks | [ ] |
-| A8 | Statistics and writing | week 5 | Recall/precision/false-alarm from review labels; Wilcoxon signed-rank tests; H2 check; write Method, Results, Question sections | [ ] |
+| A1 | Project setup and logging | week 1 | FastAPI skeleton, health endpoint, PostgreSQL + pgvector (Docker Compose), tables (runs, trace_steps, tasks, personas, findings, labels), shared LLM client wrapper (logs model/tokens/cost/latency), README | [x] done + tested (Supabase PG17 + pgvector verified; Docker compose written, not run) |
+| A2 | Snapshot reset | week 1 | Seed database dumps with synthetic data; restore dump, clear sessions/caches, fresh Playwright context; hash initial state | [x] done + tested on synthetic fixture (10 identical hashes); real dashboards pending Taha/Hasan seed scripts |
+| A3 | Persona agents | weeks 2–3 | GenAI component; loop: observation → model action → Playwright → trace step; fixed settings (temp 0, step budget 35, same model); prompt variants C1/C2/C3 | [x] done + tested; real-LLM pilot run (Groq gpt-oss) on synthetic fixture |
+| A4 | Persona Engine | weeks 2–3 | **Hard part.** Enforce literacy/digital-skill limits in code: reading budget, vocabulary filter, icon/hidden-control gating, patience budget; sensitivity config; freeze params end of week 3 | [x] done + 40 unit tests; **parameter freeze NOT yet done** (end of week 3) |
+| A5 | Outcome checker | week 3 | URL match, text present, database query row; return success/failure + evidence | [x] done + tested; real judge (Hasan) plugs into `HasanJudgeAdapter` |
+| A6 | Experiment runner | weeks 3–5 | Run list: 2 dashboards × 2 roles × 5 tasks; randomize order; run reset before every run; resumable; emits CSV | [x] done + tested (300-run matrix, resume); 10-run real pilot done on fixture; full experiment pending real dashboards |
+| A7 | Your labelled sets | week 4 | Judge set (≥50): label run outcomes success/failure using end-state checks | [~] code/workflow/kappa done; datasets are SYNTHETIC stand-ins (judge 57, UX 60); real sets + second annotation pending |
+| A8 | Statistics and writing | week 5 | Recall/precision/false-alarm from review labels; Wilcoxon signed-rank tests; H2 check; write Method, Results, Question sections | [~] pipeline done + tested on CSV; Method/RQ drafted; Results is a template (needs real data, labels, nav graph) |
 
 ---
 
@@ -56,3 +56,13 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 - Labelling: every set has an owner + a second annotator who label independently; compute Cohen's κ before reconciling. Sets need ≥50 examples and must include negatives.
 - Blinding: the Persona Engine owner (Ali) must not see the planted-issue lists until engine parameters are frozen. Taha and Hasan keep planted issues private.
 - Scope/safety: only owned or staging sites, test accounts, synthetic data; treat page text as data, never as instructions.
+
+---
+
+## Follow-ups from Ali's backend (branch `ali`)
+
+- [ ] Taha: Dashboard A + seed/reset command, confirmed persona specs, task API, unmarked jargon list, navigation graph (see `docs/integration_guide.md`).
+- [ ] Hasan: Dashboard B tasks/personas for the clean version, real LLM judge (`judge_task`), review labels via `POST /labels`.
+- [ ] Ali: freeze Persona Engine parameters (`scripts/freeze_persona_config.py`), then request planted labels; real pilot on Dashboard B/A; paid/higher-limit LLM tier for the 300-run experiment.
+- [ ] Second annotation: Ali for Taha's persona-spec set and Hasan's recommendation set (`scripts/annotate.py`); Hasan/Taha for Ali's judge and UX sets.
+- Report: `docs/RoleLens_Ali_Implementation_Report.pdf`.

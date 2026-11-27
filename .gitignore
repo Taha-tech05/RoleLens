@@ -18,3 +18,15 @@ dist/
 .next/
 *.tsbuildinfo
 *.log
+# --- RoleLens backend (Ali) ---
+*.db
+*.sqlite
+artifacts/
+artifacts_real/
+.pytest_cache/
+backend/config/dashboards.json
+backend/config/persona_engine/*.json
+eval/exports/*
+eval/results/*
+!eval/exports/.gitkeep
+!eval/results/.gitkeep
