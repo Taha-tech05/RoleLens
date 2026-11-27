@@ -1,0 +1,112 @@
+[
+  {
+    "task_id": "DA-PAT-01",
+    "dashboard": "dashboard-a",
+    "role": "patient",
+    "description": "Open the full medical records page to review your visit history.",
+    "expected_outcome": {
+      "type": "url",
+      "value": "/patient/records"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-PAT-02",
+    "dashboard": "dashboard-a",
+    "role": "patient",
+    "description": "Find the diagnosis recorded for your lab results review on 2026-11-05.",
+    "expected_outcome": {
+      "type": "text",
+      "value": "Mild vitamin D deficiency"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-PAT-03",
+    "dashboard": "dashboard-a",
+    "role": "patient",
+    "description": "Check whether your lab results review record is still pending or already completed.",
+    "expected_outcome": {
+      "type": "text",
+      "value": "pending"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-PAT-04",
+    "dashboard": "dashboard-a",
+    "role": "patient",
+    "description": "Book a new appointment with Dr. Yusuf Mansour for a future date and time, giving a reason for the visit.",
+    "expected_outcome": {
+      "type": "db",
+      "value": "appointments:patient_id=pat-001,doctor_id=doc-002,status=scheduled"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-PAT-05",
+    "dashboard": "dashboard-a",
+    "role": "patient",
+    "description": "Sign out of the patient portal.",
+    "expected_outcome": {
+      "type": "url",
+      "value": "/login"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-DOC-01",
+    "dashboard": "dashboard-a",
+    "role": "doctor",
+    "description": "Open the patient roster to see everyone registered at the clinic.",
+    "expected_outcome": {
+      "type": "url",
+      "value": "/doctor/patients"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-DOC-02",
+    "dashboard": "dashboard-a",
+    "role": "doctor",
+    "description": "Look up the specific patient named Omar Khalid in the patient roster.",
+    "expected_outcome": {
+      "type": "text",
+      "value": "Omar Khalid"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-DOC-03",
+    "dashboard": "dashboard-a",
+    "role": "doctor",
+    "description": "Find how many medical records are on file for the patient Sara Ahmed.",
+    "expected_outcome": {
+      "type": "db",
+      "value": "records:patient_id=pat-001,count=3"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-DOC-04",
+    "dashboard": "dashboard-a",
+    "role": "doctor",
+    "description": "Open your appointments page to review all visits assigned to you.",
+    "expected_outcome": {
+      "type": "url",
+      "value": "/doctor/appointments"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DA-DOC-05",
+    "dashboard": "dashboard-a",
+    "role": "doctor",
+    "description": "Sign out of the doctor portal.",
+    "expected_outcome": {
+      "type": "url",
+      "value": "/login"
+    },
+    "max_steps": 35
+  }
+]
