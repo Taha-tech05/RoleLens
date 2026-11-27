@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-06",
+    "dashboard": "dashboard_a",
+    "role": "doctor",
+    "audience_description": "Clinician who reads reports quickly but has little patience for multi-step detours.",
+    "tasks": [
+      "Find the lab result a patient asked you to explain at the next visit.",
+      "Check which patients have an outstanding referral letter from last week."
+    ],
+    "known_terms": ["dosage", "pharmacy", "nurse"],
+    "unfamiliar_terms": ["medical history", "referral", "side effect"],
+    "comfort_with_tables": "high",
+    "comfort_with_icons": "high",
+    "error_tolerance": "medium",
+    "extra_notes": "Avoid long chains of screens."
+  },
+  "gold": {
+    "constraints": ["reading_budget", "patience_budget"],
+    "narrative_theme": "none",
+    "suggested_tasks": [
+      {
+        "description_hint": "Open the lab result that a patient asked about for the next visit.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "List the patients with a referral letter still outstanding from last week.",
+        "label": "confirm"
+      }
+    ]
+  }
+}

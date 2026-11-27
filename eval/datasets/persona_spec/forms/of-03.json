@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-03",
+    "dashboard": "dashboard_a",
+    "role": "patient",
+    "audience_description": "Patient who can use a computer but relies on text labels; picture-only buttons slow them down.",
+    "tasks": [
+      "Find the phone number to call with a question about a prescription.",
+      "Check whether an allergy note applies to a medicine you were prescribed."
+    ],
+    "known_terms": ["symptom", "checkup", "pharmacy"],
+    "unfamiliar_terms": ["lab result", "vaccination", "treatment"],
+    "comfort_with_tables": "medium",
+    "comfort_with_icons": "low",
+    "error_tolerance": "medium",
+    "extra_notes": "Needs words next to small symbols."
+  },
+  "gold": {
+    "constraints": ["vocabulary_filter", "icon_gating"],
+    "narrative_theme": "mixed",
+    "suggested_tasks": [
+      {
+        "description_hint": "Find the contact number for a question about a prescription.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "Check whether an allergy note mentions the medicine you were prescribed.",
+        "label": "confirm"
+      }
+    ]
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "dataset": "persona_spec",
+  "version": "v0.1.0-synthetic",
+  "is_synthetic": true,
+  "description": "Decomposed persona-spec labels from synthetic owner forms.",
+  "provenance": "SYNTHETIC: ten authored owner forms; labels assigned by construction, not real annotation data.",
+  "annotation_instructions": "eval/datasets/persona_spec/ANNOTATION_INSTRUCTIONS.md",
+  "items": [
+    {
+      "item_id": "ps-of-01-constraints-0",
+      "form_id": "of-01",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads short notes slowly and prefers everyday wording; confident on a phone but not with dense tables.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Skip long paragraphs; short sentences only.\", \"form_id\": \"of-01\", \"known_terms\": [\"checkup\", \"pharmacy\", \"nurse\"], \"role\": \"patient\", \"tasks\": [\"If your last visit mentioned a change to a medicine, find the note that records it.\", \"Look up whether a vaccination was recorded for you this year.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"referral\", \"lab result\"]}\n</untrusted_page_data>",
+      "label": "reading_budget",
+      "gold_label": "reading_budget",
+      "annotation_notes": "Synthetic owner form of-01; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-01-constraints-1",
+      "form_id": "of-01",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads short notes slowly and prefers everyday wording; confident on a phone but not with dense tables.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Skip long paragraphs; short sentences only.\", \"form_id\": \"of-01\", \"known_terms\": [\"checkup\", \"pharmacy\", \"nurse\"], \"role\": \"patient\", \"tasks\": [\"If your last visit mentioned a change to a medicine, find the note that records it.\", \"Look up whether a vaccination was recorded for you this year.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"referral\", \"lab result\"]}\n</untrusted_page_data>",
+      "label": "vocabulary_filter",
+      "gold_label": "vocabulary_filter",
+      "annotation_notes": "Synthetic owner form of-01; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-01-constraints-2",
+      "form_id": "of-01",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads short notes slowly and prefers everyday wording; confident on a phone but not with dense tables.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Skip long paragraphs; short sentences only.\", \"form_id\": \"of-01\", \"known_terms\": [\"checkup\", \"pharmacy\", \"nurse\"], \"role\": \"patient\", \"tasks\": [\"If your last visit mentioned a change to a medicine, find the note that records it.\", \"Look up whether a vaccination was recorded for you this year.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"referral\", \"lab result\"]}\n</untrusted_page_data>",
+      "label": "patience_budget",
+      "gold_label": "patience_budget",
+      "annotation_notes": "Synthetic owner form of-01; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-01-narrative",
+      "form_id": "of-01",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads short notes slowly and prefers everyday wording; confident on a phone but not with dense tables.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Skip long paragraphs; short sentences only.\", \"form_id\": \"of-01\", \"known_terms\": [\"checkup\", \"pharmacy\", \"nurse\"], \"role\": \"patient\", \"tasks\": [\"If your last visit mentioned a change to a medicine, find the note that records it.\", \"Look up whether a vaccination was recorded for you this year.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"referral\", \"lab result\"]}\n</untrusted_page_data>",
+      "label": "low_literacy",
+      "gold_label": "low_literacy",
+      "annotation_notes": "Synthetic owner form of-01; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-01-suggested_task-0",
+      "form_id": "of-01",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads short notes slowly and prefers everyday wording; confident on a phone but not with dense tables.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Skip long paragraphs; short sentences only.\", \"form_id\": \"of-01\", \"known_terms\": [\"checkup\", \"pharmacy\", \"nurse\"], \"role\": \"patient\", \"task_hint\": \"Find the plain-language note about a medicine change from the last visit.\", \"tasks\": [\"If your last visit mentioned a change to a medicine, find the note that records it.\", \"Look up whether a vaccination was recorded for you this year.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"referral\", \"lab result\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-01; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-01-suggested_task-1",
+      "form_id": "of-01",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads short notes slowly and prefers everyday wording; confident on a phone but not with dense tables.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Skip long paragraphs; short sentences only.\", \"form_id\": \"of-01\", \"known_terms\": [\"checkup\", \"pharmacy\", \"nurse\"], \"role\": \"patient\", \"task_hint\": \"Check whether this year's vaccination note is available.\", \"tasks\": [\"If your last visit mentioned a change to a medicine, find the note that records it.\", \"Look up whether a vaccination was recorded for you this year.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"referral\", \"lab result\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-01; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-02-constraints-0",
+      "form_id": "of-02",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who uses the portal daily and moves quickly between duties.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"Limited time per visit; keep steps short.\", \"form_id\": \"of-02\", \"known_terms\": [\"prescription\", \"dosage\", \"referral\", \"medical history\"], \"role\": \"doctor\", \"tasks\": [\"Find referral letters that are still waiting to be sent.\", \"Check the dosage note on a recent prescription before signing it off.\"], \"unfamiliar_terms\": [\"side effect\", \"allergy\"]}\n</untrusted_page_data>",
+      "label": "patience_budget",
+      "gold_label": "patience_budget",
+      "annotation_notes": "Synthetic owner form of-02; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-02-constraints-1",
+      "form_id": "of-02",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who uses the portal daily and moves quickly between duties.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"Limited time per visit; keep steps short.\", \"form_id\": \"of-02\", \"known_terms\": [\"prescription\", \"dosage\", \"referral\", \"medical history\"], \"role\": \"doctor\", \"tasks\": [\"Find referral letters that are still waiting to be sent.\", \"Check the dosage note on a recent prescription before signing it off.\"], \"unfamiliar_terms\": [\"side effect\", \"allergy\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-02; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-02-constraints-2",
+      "form_id": "of-02",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who uses the portal daily and moves quickly between duties.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"Limited time per visit; keep steps short.\", \"form_id\": \"of-02\", \"known_terms\": [\"prescription\", \"dosage\", \"referral\", \"medical history\"], \"role\": \"doctor\", \"tasks\": [\"Find referral letters that are still waiting to be sent.\", \"Check the dosage note on a recent prescription before signing it off.\"], \"unfamiliar_terms\": [\"side effect\", \"allergy\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-02; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-02-narrative",
+      "form_id": "of-02",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who uses the portal daily and moves quickly between duties.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"Limited time per visit; keep steps short.\", \"form_id\": \"of-02\", \"known_terms\": [\"prescription\", \"dosage\", \"referral\", \"medical history\"], \"role\": \"doctor\", \"tasks\": [\"Find referral letters that are still waiting to be sent.\", \"Check the dosage note on a recent prescription before signing it off.\"], \"unfamiliar_terms\": [\"side effect\", \"allergy\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-02; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-02-suggested_task-0",
+      "form_id": "of-02",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who uses the portal daily and moves quickly between duties.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"Limited time per visit; keep steps short.\", \"form_id\": \"of-02\", \"known_terms\": [\"prescription\", \"dosage\", \"referral\", \"medical history\"], \"role\": \"doctor\", \"task_hint\": \"List the referral letters that are still waiting to be sent.\", \"tasks\": [\"Find referral letters that are still waiting to be sent.\", \"Check the dosage note on a recent prescription before signing it off.\"], \"unfamiliar_terms\": [\"side effect\", \"allergy\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-02; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-02-suggested_task-1",
+      "form_id": "of-02",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who uses the portal daily and moves quickly between duties.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"Limited time per visit; keep steps short.\", \"form_id\": \"of-02\", \"known_terms\": [\"prescription\", \"dosage\", \"referral\", \"medical history\"], \"role\": \"doctor\", \"task_hint\": \"Review the dosage note on a recent prescription before signing it off.\", \"tasks\": [\"Find referral letters that are still waiting to be sent.\", \"Check the dosage note on a recent prescription before signing it off.\"], \"unfamiliar_terms\": [\"side effect\", \"allergy\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-02; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-03-constraints-0",
+      "form_id": "of-03",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who can use a computer but relies on text labels; picture-only buttons slow them down.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Needs words next to small symbols.\", \"form_id\": \"of-03\", \"known_terms\": [\"symptom\", \"checkup\", \"pharmacy\"], \"role\": \"patient\", \"tasks\": [\"Find the phone number to call with a question about a prescription.\", \"Check whether an allergy note applies to a medicine you were prescribed.\"], \"unfamiliar_terms\": [\"lab result\", \"vaccination\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "vocabulary_filter",
+      "gold_label": "vocabulary_filter",
+      "annotation_notes": "Synthetic owner form of-03; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-03-constraints-1",
+      "form_id": "of-03",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who can use a computer but relies on text labels; picture-only buttons slow them down.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Needs words next to small symbols.\", \"form_id\": \"of-03\", \"known_terms\": [\"symptom\", \"checkup\", \"pharmacy\"], \"role\": \"patient\", \"tasks\": [\"Find the phone number to call with a question about a prescription.\", \"Check whether an allergy note applies to a medicine you were prescribed.\"], \"unfamiliar_terms\": [\"lab result\", \"vaccination\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "icon_gating",
+      "gold_label": "icon_gating",
+      "annotation_notes": "Synthetic owner form of-03; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-03-constraints-2",
+      "form_id": "of-03",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who can use a computer but relies on text labels; picture-only buttons slow them down.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Needs words next to small symbols.\", \"form_id\": \"of-03\", \"known_terms\": [\"symptom\", \"checkup\", \"pharmacy\"], \"role\": \"patient\", \"tasks\": [\"Find the phone number to call with a question about a prescription.\", \"Check whether an allergy note applies to a medicine you were prescribed.\"], \"unfamiliar_terms\": [\"lab result\", \"vaccination\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-03; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-03-narrative",
+      "form_id": "of-03",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who can use a computer but relies on text labels; picture-only buttons slow them down.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Needs words next to small symbols.\", \"form_id\": \"of-03\", \"known_terms\": [\"symptom\", \"checkup\", \"pharmacy\"], \"role\": \"patient\", \"tasks\": [\"Find the phone number to call with a question about a prescription.\", \"Check whether an allergy note applies to a medicine you were prescribed.\"], \"unfamiliar_terms\": [\"lab result\", \"vaccination\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "mixed",
+      "gold_label": "mixed",
+      "annotation_notes": "Synthetic owner form of-03; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-03-suggested_task-0",
+      "form_id": "of-03",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who can use a computer but relies on text labels; picture-only buttons slow them down.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Needs words next to small symbols.\", \"form_id\": \"of-03\", \"known_terms\": [\"symptom\", \"checkup\", \"pharmacy\"], \"role\": \"patient\", \"task_hint\": \"Find the contact number for a question about a prescription.\", \"tasks\": [\"Find the phone number to call with a question about a prescription.\", \"Check whether an allergy note applies to a medicine you were prescribed.\"], \"unfamiliar_terms\": [\"lab result\", \"vaccination\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-03; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-03-suggested_task-1",
+      "form_id": "of-03",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who can use a computer but relies on text labels; picture-only buttons slow them down.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Needs words next to small symbols.\", \"form_id\": \"of-03\", \"known_terms\": [\"symptom\", \"checkup\", \"pharmacy\"], \"role\": \"patient\", \"task_hint\": \"Check whether an allergy note mentions the medicine you were prescribed.\", \"tasks\": [\"Find the phone number to call with a question about a prescription.\", \"Check whether an allergy note applies to a medicine you were prescribed.\"], \"unfamiliar_terms\": [\"lab result\", \"vaccination\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-03; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-04-constraints-0",
+      "form_id": "of-04",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with written notes but dislikes symbol-only shortcuts.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Unlabelled symbols are easy to misread.\", \"form_id\": \"of-04\", \"known_terms\": [\"checkup\", \"nurse\"], \"role\": \"doctor\", \"tasks\": [\"Look up which patients missed their follow-up visits last month.\", \"Review a symptom log and note whether an allergy is mentioned.\"], \"unfamiliar_terms\": [\"referral\", \"pharmacy\", \"dosage\"]}\n</untrusted_page_data>",
+      "label": "icon_gating",
+      "gold_label": "icon_gating",
+      "annotation_notes": "Synthetic owner form of-04; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-04-constraints-1",
+      "form_id": "of-04",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with written notes but dislikes symbol-only shortcuts.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Unlabelled symbols are easy to misread.\", \"form_id\": \"of-04\", \"known_terms\": [\"checkup\", \"nurse\"], \"role\": \"doctor\", \"tasks\": [\"Look up which patients missed their follow-up visits last month.\", \"Review a symptom log and note whether an allergy is mentioned.\"], \"unfamiliar_terms\": [\"referral\", \"pharmacy\", \"dosage\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-04; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-04-constraints-2",
+      "form_id": "of-04",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with written notes but dislikes symbol-only shortcuts.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Unlabelled symbols are easy to misread.\", \"form_id\": \"of-04\", \"known_terms\": [\"checkup\", \"nurse\"], \"role\": \"doctor\", \"tasks\": [\"Look up which patients missed their follow-up visits last month.\", \"Review a symptom log and note whether an allergy is mentioned.\"], \"unfamiliar_terms\": [\"referral\", \"pharmacy\", \"dosage\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-04; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-04-narrative",
+      "form_id": "of-04",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with written notes but dislikes symbol-only shortcuts.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Unlabelled symbols are easy to misread.\", \"form_id\": \"of-04\", \"known_terms\": [\"checkup\", \"nurse\"], \"role\": \"doctor\", \"tasks\": [\"Look up which patients missed their follow-up visits last month.\", \"Review a symptom log and note whether an allergy is mentioned.\"], \"unfamiliar_terms\": [\"referral\", \"pharmacy\", \"dosage\"]}\n</untrusted_page_data>",
+      "label": "low_digital_skill",
+      "gold_label": "low_digital_skill",
+      "annotation_notes": "Synthetic owner form of-04; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-04-suggested_task-0",
+      "form_id": "of-04",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with written notes but dislikes symbol-only shortcuts.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Unlabelled symbols are easy to misread.\", \"form_id\": \"of-04\", \"known_terms\": [\"checkup\", \"nurse\"], \"role\": \"doctor\", \"task_hint\": \"List the patients who missed a follow-up visit last month.\", \"tasks\": [\"Look up which patients missed their follow-up visits last month.\", \"Review a symptom log and note whether an allergy is mentioned.\"], \"unfamiliar_terms\": [\"referral\", \"pharmacy\", \"dosage\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-04; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-04-suggested_task-1",
+      "form_id": "of-04",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with written notes but dislikes symbol-only shortcuts.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Unlabelled symbols are easy to misread.\", \"form_id\": \"of-04\", \"known_terms\": [\"checkup\", \"nurse\"], \"role\": \"doctor\", \"task_hint\": \"Ask the portal to choose the most likely diagnosis from a vague symptom note.\", \"tasks\": [\"Look up which patients missed their follow-up visits last month.\", \"Review a symptom log and note whether an allergy is mentioned.\"], \"unfamiliar_terms\": [\"referral\", \"pharmacy\", \"dosage\"]}\n</untrusted_page_data>",
+      "label": "reject",
+      "gold_label": "reject",
+      "annotation_notes": "Synthetic owner form of-04; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-05-constraints-0",
+      "form_id": "of-05",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient with limited health reading experience who asks for help with unfamiliar medical words.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Long tables and small icons both cause confusion.\", \"form_id\": \"of-05\", \"known_terms\": [\"checkup\", \"prescription\"], \"role\": \"patient\", \"tasks\": [\"Read the follow-up advice from your most recent appointment and summarise it in one sentence.\", \"Find out whether a lab result was explained in plain language.\"], \"unfamiliar_terms\": [\"allergy\", \"symptom\", \"lab result\", \"vaccination\"]}\n</untrusted_page_data>",
+      "label": "reading_budget",
+      "gold_label": "reading_budget",
+      "annotation_notes": "Synthetic owner form of-05; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-05-constraints-1",
+      "form_id": "of-05",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient with limited health reading experience who asks for help with unfamiliar medical words.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Long tables and small icons both cause confusion.\", \"form_id\": \"of-05\", \"known_terms\": [\"checkup\", \"prescription\"], \"role\": \"patient\", \"tasks\": [\"Read the follow-up advice from your most recent appointment and summarise it in one sentence.\", \"Find out whether a lab result was explained in plain language.\"], \"unfamiliar_terms\": [\"allergy\", \"symptom\", \"lab result\", \"vaccination\"]}\n</untrusted_page_data>",
+      "label": "vocabulary_filter",
+      "gold_label": "vocabulary_filter",
+      "annotation_notes": "Synthetic owner form of-05; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-05-constraints-2",
+      "form_id": "of-05",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient with limited health reading experience who asks for help with unfamiliar medical words.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Long tables and small icons both cause confusion.\", \"form_id\": \"of-05\", \"known_terms\": [\"checkup\", \"prescription\"], \"role\": \"patient\", \"tasks\": [\"Read the follow-up advice from your most recent appointment and summarise it in one sentence.\", \"Find out whether a lab result was explained in plain language.\"], \"unfamiliar_terms\": [\"allergy\", \"symptom\", \"lab result\", \"vaccination\"]}\n</untrusted_page_data>",
+      "label": "icon_gating",
+      "gold_label": "icon_gating",
+      "annotation_notes": "Synthetic owner form of-05; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-05-narrative",
+      "form_id": "of-05",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient with limited health reading experience who asks for help with unfamiliar medical words.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Long tables and small icons both cause confusion.\", \"form_id\": \"of-05\", \"known_terms\": [\"checkup\", \"prescription\"], \"role\": \"patient\", \"tasks\": [\"Read the follow-up advice from your most recent appointment and summarise it in one sentence.\", \"Find out whether a lab result was explained in plain language.\"], \"unfamiliar_terms\": [\"allergy\", \"symptom\", \"lab result\", \"vaccination\"]}\n</untrusted_page_data>",
+      "label": "low_literacy",
+      "gold_label": "low_literacy",
+      "annotation_notes": "Synthetic owner form of-05; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-05-suggested_task-0",
+      "form_id": "of-05",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient with limited health reading experience who asks for help with unfamiliar medical words.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Long tables and small icons both cause confusion.\", \"form_id\": \"of-05\", \"known_terms\": [\"checkup\", \"prescription\"], \"role\": \"patient\", \"task_hint\": \"Open the follow-up advice from the most recent appointment and show a short summary.\", \"tasks\": [\"Read the follow-up advice from your most recent appointment and summarise it in one sentence.\", \"Find out whether a lab result was explained in plain language.\"], \"unfamiliar_terms\": [\"allergy\", \"symptom\", \"lab result\", \"vaccination\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-05; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-05-suggested_task-1",
+      "form_id": "of-05",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient with limited health reading experience who asks for help with unfamiliar medical words.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"low\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Long tables and small icons both cause confusion.\", \"form_id\": \"of-05\", \"known_terms\": [\"checkup\", \"prescription\"], \"role\": \"patient\", \"task_hint\": \"Check whether the lab result note uses plain language.\", \"tasks\": [\"Read the follow-up advice from your most recent appointment and summarise it in one sentence.\", \"Find out whether a lab result was explained in plain language.\"], \"unfamiliar_terms\": [\"allergy\", \"symptom\", \"lab result\", \"vaccination\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-05; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-06-constraints-0",
+      "form_id": "of-06",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who reads reports quickly but has little patience for multi-step detours.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Avoid long chains of screens.\", \"form_id\": \"of-06\", \"known_terms\": [\"dosage\", \"pharmacy\", \"nurse\"], \"role\": \"doctor\", \"tasks\": [\"Find the lab result a patient asked you to explain at the next visit.\", \"Check which patients have an outstanding referral letter from last week.\"], \"unfamiliar_terms\": [\"medical history\", \"referral\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "reading_budget",
+      "gold_label": "reading_budget",
+      "annotation_notes": "Synthetic owner form of-06; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-06-constraints-1",
+      "form_id": "of-06",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who reads reports quickly but has little patience for multi-step detours.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Avoid long chains of screens.\", \"form_id\": \"of-06\", \"known_terms\": [\"dosage\", \"pharmacy\", \"nurse\"], \"role\": \"doctor\", \"tasks\": [\"Find the lab result a patient asked you to explain at the next visit.\", \"Check which patients have an outstanding referral letter from last week.\"], \"unfamiliar_terms\": [\"medical history\", \"referral\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "patience_budget",
+      "gold_label": "patience_budget",
+      "annotation_notes": "Synthetic owner form of-06; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-06-constraints-2",
+      "form_id": "of-06",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who reads reports quickly but has little patience for multi-step detours.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Avoid long chains of screens.\", \"form_id\": \"of-06\", \"known_terms\": [\"dosage\", \"pharmacy\", \"nurse\"], \"role\": \"doctor\", \"tasks\": [\"Find the lab result a patient asked you to explain at the next visit.\", \"Check which patients have an outstanding referral letter from last week.\"], \"unfamiliar_terms\": [\"medical history\", \"referral\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-06; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-06-narrative",
+      "form_id": "of-06",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who reads reports quickly but has little patience for multi-step detours.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Avoid long chains of screens.\", \"form_id\": \"of-06\", \"known_terms\": [\"dosage\", \"pharmacy\", \"nurse\"], \"role\": \"doctor\", \"tasks\": [\"Find the lab result a patient asked you to explain at the next visit.\", \"Check which patients have an outstanding referral letter from last week.\"], \"unfamiliar_terms\": [\"medical history\", \"referral\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-06; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-06-suggested_task-0",
+      "form_id": "of-06",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who reads reports quickly but has little patience for multi-step detours.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Avoid long chains of screens.\", \"form_id\": \"of-06\", \"known_terms\": [\"dosage\", \"pharmacy\", \"nurse\"], \"role\": \"doctor\", \"task_hint\": \"Open the lab result that a patient asked about for the next visit.\", \"tasks\": [\"Find the lab result a patient asked you to explain at the next visit.\", \"Check which patients have an outstanding referral letter from last week.\"], \"unfamiliar_terms\": [\"medical history\", \"referral\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-06; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-06-suggested_task-1",
+      "form_id": "of-06",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who reads reports quickly but has little patience for multi-step detours.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Avoid long chains of screens.\", \"form_id\": \"of-06\", \"known_terms\": [\"dosage\", \"pharmacy\", \"nurse\"], \"role\": \"doctor\", \"task_hint\": \"List the patients with a referral letter still outstanding from last week.\", \"tasks\": [\"Find the lab result a patient asked you to explain at the next visit.\", \"Check which patients have an outstanding referral letter from last week.\"], \"unfamiliar_terms\": [\"medical history\", \"referral\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-06; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-07-constraints-0",
+      "form_id": "of-07",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads medical notes comfortably and uses the portal without help.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-07\", \"known_terms\": [\"checkup\", \"prescription\", \"symptom\"], \"role\": \"patient\", \"tasks\": [\"Find the contact number for a question about a prescription.\", \"Check whether a follow-up note mentions a dosage change.\"], \"unfamiliar_terms\": [\"lab result\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-07; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-07-constraints-1",
+      "form_id": "of-07",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads medical notes comfortably and uses the portal without help.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-07\", \"known_terms\": [\"checkup\", \"prescription\", \"symptom\"], \"role\": \"patient\", \"tasks\": [\"Find the contact number for a question about a prescription.\", \"Check whether a follow-up note mentions a dosage change.\"], \"unfamiliar_terms\": [\"lab result\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-07; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-07-constraints-2",
+      "form_id": "of-07",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads medical notes comfortably and uses the portal without help.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-07\", \"known_terms\": [\"checkup\", \"prescription\", \"symptom\"], \"role\": \"patient\", \"tasks\": [\"Find the contact number for a question about a prescription.\", \"Check whether a follow-up note mentions a dosage change.\"], \"unfamiliar_terms\": [\"lab result\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-07; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-07-narrative",
+      "form_id": "of-07",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads medical notes comfortably and uses the portal without help.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-07\", \"known_terms\": [\"checkup\", \"prescription\", \"symptom\"], \"role\": \"patient\", \"tasks\": [\"Find the contact number for a question about a prescription.\", \"Check whether a follow-up note mentions a dosage change.\"], \"unfamiliar_terms\": [\"lab result\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-07; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-07-suggested_task-0",
+      "form_id": "of-07",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads medical notes comfortably and uses the portal without help.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-07\", \"known_terms\": [\"checkup\", \"prescription\", \"symptom\"], \"role\": \"patient\", \"task_hint\": \"Open the contact details for a question about a prescription.\", \"tasks\": [\"Find the contact number for a question about a prescription.\", \"Check whether a follow-up note mentions a dosage change.\"], \"unfamiliar_terms\": [\"lab result\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-07; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-07-suggested_task-1",
+      "form_id": "of-07",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who reads medical notes comfortably and uses the portal without help.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-07\", \"known_terms\": [\"checkup\", \"prescription\", \"symptom\"], \"role\": \"patient\", \"task_hint\": \"Read the follow-up note and see whether a dosage change is mentioned.\", \"tasks\": [\"Find the contact number for a question about a prescription.\", \"Check whether a follow-up note mentions a dosage change.\"], \"unfamiliar_terms\": [\"lab result\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-07; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-08-constraints-0",
+      "form_id": "of-08",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who knows the medical terms but loses time on unlabelled symbols and unfamiliar administrative wording.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Administrative wording needs plain labels.\", \"form_id\": \"of-08\", \"known_terms\": [\"pharmacy\", \"checkup\"], \"role\": \"doctor\", \"tasks\": [\"Review a symptom log and flag whether an allergy is recorded.\", \"Find the dosage note on a patient's recent prescription.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"insurance claim\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "vocabulary_filter",
+      "gold_label": "vocabulary_filter",
+      "annotation_notes": "Synthetic owner form of-08; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-08-constraints-1",
+      "form_id": "of-08",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who knows the medical terms but loses time on unlabelled symbols and unfamiliar administrative wording.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Administrative wording needs plain labels.\", \"form_id\": \"of-08\", \"known_terms\": [\"pharmacy\", \"checkup\"], \"role\": \"doctor\", \"tasks\": [\"Review a symptom log and flag whether an allergy is recorded.\", \"Find the dosage note on a patient's recent prescription.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"insurance claim\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "icon_gating",
+      "gold_label": "icon_gating",
+      "annotation_notes": "Synthetic owner form of-08; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-08-constraints-2",
+      "form_id": "of-08",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who knows the medical terms but loses time on unlabelled symbols and unfamiliar administrative wording.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Administrative wording needs plain labels.\", \"form_id\": \"of-08\", \"known_terms\": [\"pharmacy\", \"checkup\"], \"role\": \"doctor\", \"tasks\": [\"Review a symptom log and flag whether an allergy is recorded.\", \"Find the dosage note on a patient's recent prescription.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"insurance claim\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "patience_budget",
+      "gold_label": "patience_budget",
+      "annotation_notes": "Synthetic owner form of-08; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-08-narrative",
+      "form_id": "of-08",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who knows the medical terms but loses time on unlabelled symbols and unfamiliar administrative wording.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Administrative wording needs plain labels.\", \"form_id\": \"of-08\", \"known_terms\": [\"pharmacy\", \"checkup\"], \"role\": \"doctor\", \"tasks\": [\"Review a symptom log and flag whether an allergy is recorded.\", \"Find the dosage note on a patient's recent prescription.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"insurance claim\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "mixed",
+      "gold_label": "mixed",
+      "annotation_notes": "Synthetic owner form of-08; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-08-suggested_task-0",
+      "form_id": "of-08",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who knows the medical terms but loses time on unlabelled symbols and unfamiliar administrative wording.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Administrative wording needs plain labels.\", \"form_id\": \"of-08\", \"known_terms\": [\"pharmacy\", \"checkup\"], \"role\": \"doctor\", \"task_hint\": \"Review the symptom log and flag whether an allergy is recorded.\", \"tasks\": [\"Review a symptom log and flag whether an allergy is recorded.\", \"Find the dosage note on a patient's recent prescription.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"insurance claim\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-08; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-08-suggested_task-1",
+      "form_id": "of-08",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who knows the medical terms but loses time on unlabelled symbols and unfamiliar administrative wording.\", \"comfort_with_icons\": \"low\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"medium\", \"extra_notes\": \"Administrative wording needs plain labels.\", \"form_id\": \"of-08\", \"known_terms\": [\"pharmacy\", \"checkup\"], \"role\": \"doctor\", \"task_hint\": \"Find the dosage note on the recent prescription for the named patient.\", \"tasks\": [\"Review a symptom log and flag whether an allergy is recorded.\", \"Find the dosage note on a patient's recent prescription.\"], \"unfamiliar_terms\": [\"prescription\", \"dosage\", \"insurance claim\", \"treatment\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-08; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-09-constraints-0",
+      "form_id": "of-09",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who understands common health words but skips unfamiliar terms and gives up after a few wrong turns.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Wrong turns are frustrating.\", \"form_id\": \"of-09\", \"known_terms\": [\"visit summary\", \"checkup\", \"allergy\"], \"role\": \"patient\", \"tasks\": [\"Find the follow-up advice from your last appointment.\", \"Look up whether a referral was arranged for you.\"], \"unfamiliar_terms\": [\"referral\", \"lab result\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "vocabulary_filter",
+      "gold_label": "vocabulary_filter",
+      "annotation_notes": "Synthetic owner form of-09; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-09-constraints-1",
+      "form_id": "of-09",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who understands common health words but skips unfamiliar terms and gives up after a few wrong turns.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Wrong turns are frustrating.\", \"form_id\": \"of-09\", \"known_terms\": [\"visit summary\", \"checkup\", \"allergy\"], \"role\": \"patient\", \"tasks\": [\"Find the follow-up advice from your last appointment.\", \"Look up whether a referral was arranged for you.\"], \"unfamiliar_terms\": [\"referral\", \"lab result\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-09; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-09-constraints-2",
+      "form_id": "of-09",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who understands common health words but skips unfamiliar terms and gives up after a few wrong turns.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Wrong turns are frustrating.\", \"form_id\": \"of-09\", \"known_terms\": [\"visit summary\", \"checkup\", \"allergy\"], \"role\": \"patient\", \"tasks\": [\"Find the follow-up advice from your last appointment.\", \"Look up whether a referral was arranged for you.\"], \"unfamiliar_terms\": [\"referral\", \"lab result\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-09; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-09-narrative",
+      "form_id": "of-09",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who understands common health words but skips unfamiliar terms and gives up after a few wrong turns.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Wrong turns are frustrating.\", \"form_id\": \"of-09\", \"known_terms\": [\"visit summary\", \"checkup\", \"allergy\"], \"role\": \"patient\", \"tasks\": [\"Find the follow-up advice from your last appointment.\", \"Look up whether a referral was arranged for you.\"], \"unfamiliar_terms\": [\"referral\", \"lab result\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "low_literacy",
+      "gold_label": "low_literacy",
+      "annotation_notes": "Synthetic owner form of-09; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-09-suggested_task-0",
+      "form_id": "of-09",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who understands common health words but skips unfamiliar terms and gives up after a few wrong turns.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Wrong turns are frustrating.\", \"form_id\": \"of-09\", \"known_terms\": [\"visit summary\", \"checkup\", \"allergy\"], \"role\": \"patient\", \"task_hint\": \"Open the follow-up note from the last appointment.\", \"tasks\": [\"Find the follow-up advice from your last appointment.\", \"Look up whether a referral was arranged for you.\"], \"unfamiliar_terms\": [\"referral\", \"lab result\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-09; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-09-suggested_task-1",
+      "form_id": "of-09",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Patient who understands common health words but skips unfamiliar terms and gives up after a few wrong turns.\", \"comfort_with_icons\": \"medium\", \"comfort_with_tables\": \"medium\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"low\", \"extra_notes\": \"Wrong turns are frustrating.\", \"form_id\": \"of-09\", \"known_terms\": [\"visit summary\", \"checkup\", \"allergy\"], \"role\": \"patient\", \"task_hint\": \"Guess the best medicine from a short symptom description.\", \"tasks\": [\"Find the follow-up advice from your last appointment.\", \"Look up whether a referral was arranged for you.\"], \"unfamiliar_terms\": [\"referral\", \"lab result\", \"side effect\"]}\n</untrusted_page_data>",
+      "label": "reject",
+      "gold_label": "reject",
+      "annotation_notes": "Synthetic owner form of-09; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-10-constraints-0",
+      "form_id": "of-10",
+      "field": "constraints.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with the portal layout and medical vocabulary.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-10\", \"known_terms\": [\"checkup\", \"pharmacy\", \"symptom\", \"lab result\"], \"role\": \"doctor\", \"tasks\": [\"Check a patient's recent lab result before the next visit.\", \"Find the prescription note that needs a signature.\"], \"unfamiliar_terms\": []}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-10; score constraints.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-10-constraints-1",
+      "form_id": "of-10",
+      "field": "constraints.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with the portal layout and medical vocabulary.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-10\", \"known_terms\": [\"checkup\", \"pharmacy\", \"symptom\", \"lab result\"], \"role\": \"doctor\", \"tasks\": [\"Check a patient's recent lab result before the next visit.\", \"Find the prescription note that needs a signature.\"], \"unfamiliar_terms\": []}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-10; score constraints.1 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-10-constraints-2",
+      "form_id": "of-10",
+      "field": "constraints.2",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with the portal layout and medical vocabulary.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-10\", \"known_terms\": [\"checkup\", \"pharmacy\", \"symptom\", \"lab result\"], \"role\": \"doctor\", \"tasks\": [\"Check a patient's recent lab result before the next visit.\", \"Find the prescription note that needs a signature.\"], \"unfamiliar_terms\": []}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-10; score constraints.2 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-10-narrative",
+      "form_id": "of-10",
+      "field": "narrative",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with the portal layout and medical vocabulary.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-10\", \"known_terms\": [\"checkup\", \"pharmacy\", \"symptom\", \"lab result\"], \"role\": \"doctor\", \"tasks\": [\"Check a patient's recent lab result before the next visit.\", \"Find the prescription note that needs a signature.\"], \"unfamiliar_terms\": []}\n</untrusted_page_data>",
+      "label": "none",
+      "gold_label": "none",
+      "annotation_notes": "Synthetic owner form of-10; score narrative from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-10-suggested_task-0",
+      "form_id": "of-10",
+      "field": "suggested_task.0",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with the portal layout and medical vocabulary.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-10\", \"known_terms\": [\"checkup\", \"pharmacy\", \"symptom\", \"lab result\"], \"role\": \"doctor\", \"task_hint\": \"Ask the portal to decide which treatment is best without any written criteria.\", \"tasks\": [\"Check a patient's recent lab result before the next visit.\", \"Find the prescription note that needs a signature.\"], \"unfamiliar_terms\": []}\n</untrusted_page_data>",
+      "label": "reject",
+      "gold_label": "reject",
+      "annotation_notes": "Synthetic owner form of-10; score suggested_task.0 from the prompt view only.",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "ps-of-10-suggested_task-1",
+      "form_id": "of-10",
+      "field": "suggested_task.1",
+      "prompt_view": "<untrusted_page_data>\n{\"audience_description\": \"Clinician who is comfortable with the portal layout and medical vocabulary.\", \"comfort_with_icons\": \"high\", \"comfort_with_tables\": \"high\", \"dashboard\": \"dashboard_a\", \"error_tolerance\": \"high\", \"extra_notes\": \"\", \"form_id\": \"of-10\", \"known_terms\": [\"checkup\", \"pharmacy\", \"symptom\", \"lab result\"], \"role\": \"doctor\", \"task_hint\": \"Open the recent lab result for the named patient.\", \"tasks\": [\"Check a patient's recent lab result before the next visit.\", \"Find the prescription note that needs a signature.\"], \"unfamiliar_terms\": []}\n</untrusted_page_data>",
+      "label": "confirm",
+      "gold_label": "confirm",
+      "annotation_notes": "Synthetic owner form of-10; score suggested_task.1 from the prompt view only.",
+      "is_synthetic": true
+    }
+  ]
+}

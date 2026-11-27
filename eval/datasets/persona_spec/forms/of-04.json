@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-04",
+    "dashboard": "dashboard_a",
+    "role": "doctor",
+    "audience_description": "Clinician who is comfortable with written notes but dislikes symbol-only shortcuts.",
+    "tasks": [
+      "Look up which patients missed their follow-up visits last month.",
+      "Review a symptom log and note whether an allergy is mentioned."
+    ],
+    "known_terms": ["checkup", "nurse"],
+    "unfamiliar_terms": ["referral", "pharmacy", "dosage"],
+    "comfort_with_tables": "high",
+    "comfort_with_icons": "low",
+    "error_tolerance": "medium",
+    "extra_notes": "Unlabelled symbols are easy to misread."
+  },
+  "gold": {
+    "constraints": ["icon_gating"],
+    "narrative_theme": "low_digital_skill",
+    "suggested_tasks": [
+      {
+        "description_hint": "List the patients who missed a follow-up visit last month.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "Ask the portal to choose the most likely diagnosis from a vague symptom note.",
+        "label": "reject"
+      }
+    ]
+  }
+}

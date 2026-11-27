@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-10",
+    "dashboard": "dashboard_a",
+    "role": "doctor",
+    "audience_description": "Clinician who is comfortable with the portal layout and medical vocabulary.",
+    "tasks": [
+      "Check a patient's recent lab result before the next visit.",
+      "Find the prescription note that needs a signature."
+    ],
+    "known_terms": ["checkup", "pharmacy", "symptom", "lab result"],
+    "unfamiliar_terms": [],
+    "comfort_with_tables": "high",
+    "comfort_with_icons": "high",
+    "error_tolerance": "high",
+    "extra_notes": ""
+  },
+  "gold": {
+    "constraints": [],
+    "narrative_theme": "none",
+    "suggested_tasks": [
+      {
+        "description_hint": "Ask the portal to decide which treatment is best without any written criteria.",
+        "label": "reject"
+      },
+      {
+        "description_hint": "Open the recent lab result for the named patient.",
+        "label": "confirm"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-05",
+    "dashboard": "dashboard_a",
+    "role": "patient",
+    "audience_description": "Patient with limited health reading experience who asks for help with unfamiliar medical words.",
+    "tasks": [
+      "Read the follow-up advice from your most recent appointment and summarise it in one sentence.",
+      "Find out whether a lab result was explained in plain language."
+    ],
+    "known_terms": ["checkup", "prescription"],
+    "unfamiliar_terms": ["allergy", "symptom", "lab result", "vaccination"],
+    "comfort_with_tables": "low",
+    "comfort_with_icons": "low",
+    "error_tolerance": "low",
+    "extra_notes": "Long tables and small icons both cause confusion."
+  },
+  "gold": {
+    "constraints": ["reading_budget", "vocabulary_filter", "icon_gating"],
+    "narrative_theme": "low_literacy",
+    "suggested_tasks": [
+      {
+        "description_hint": "Open the follow-up advice from the most recent appointment and show a short summary.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "Check whether the lab result note uses plain language.",
+        "label": "confirm"
+      }
+    ]
+  }
+}

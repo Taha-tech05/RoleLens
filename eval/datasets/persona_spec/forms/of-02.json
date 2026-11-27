@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-02",
+    "dashboard": "dashboard_a",
+    "role": "doctor",
+    "audience_description": "Clinician who uses the portal daily and moves quickly between duties.",
+    "tasks": [
+      "Find referral letters that are still waiting to be sent.",
+      "Check the dosage note on a recent prescription before signing it off."
+    ],
+    "known_terms": ["prescription", "dosage", "referral", "medical history"],
+    "unfamiliar_terms": ["side effect", "allergy"],
+    "comfort_with_tables": "high",
+    "comfort_with_icons": "high",
+    "error_tolerance": "high",
+    "extra_notes": "Limited time per visit; keep steps short."
+  },
+  "gold": {
+    "constraints": ["patience_budget"],
+    "narrative_theme": "none",
+    "suggested_tasks": [
+      {
+        "description_hint": "List the referral letters that are still waiting to be sent.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "Review the dosage note on a recent prescription before signing it off.",
+        "label": "confirm"
+      }
+    ]
+  }
+}

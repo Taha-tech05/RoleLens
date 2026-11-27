@@ -34,7 +34,7 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 | T3 | Task and expected-outcome setup | week 2 | `app/services/tasks/validation.py` normalizes/validates url/text/db/judge outcomes (incl. legacy `table:col=val` db shorthand); wired into `ExpectedOutcome` + `POST /tasks` (422 on bad outcomes); `scripts/load_tasks.py` loads T2's 10 tasks (dry-run verified). | [x] |
 | T4 | Crawler and navigation graph | week 2 | Playwright per role; BFS clickable elements; store pages as nodes, actions as edges, DOM + screenshot; compute all shortest paths to outcome page. Implemented in `backend/app/services/crawler` (graph + crawler + CLI). | [x] |
 | T4a | Crawler – nav-graph format alignment | follow-up | `analysis_format.py` converts crawler nodes/edges to `analyze_results.py --nav-graph` shape (`from`/`to`, `tasks{start,targets}`), resolves URL→node ID, reports unresolved; CLI `--analysis-out/--tasks/--start-url`; 30 tests pass. Live crawl not run (Playwright not installed) — commands documented in crawler README. | [x] format; [ ] live crawl |
-| T5 | Persona spec builder | week 3 | GenAI component; LLM prompt from owner form + crawl summary → persona spec (Pydantic); 10 synthetic owner forms; Ali second-annotates | [ ] |
+| T5 | Persona spec builder | week 3 | `app/services/persona_spec_builder`: owner form + crawl summary → unconfirmed Pydantic `PersonaSpec` drafts via shared LLM client (one repair retry); `POST /persona-specs/draft`; 10 synthetic forms, 60 field-level labelled items (constraints/narrative/suggested tasks only, no `judge`/`db` outcomes). Generic medical terms checked privately against planted list (0 overlaps). Ali's independent annotation + κ remains his work. | [x] |
 | T6 | UX agent with RAG | weeks 3–4 | **Hard part.** Usability critique grounded in Nielsen + Shneiderman heuristics; write 100+ short knowledge-base chunks; embed into pgvector; VLM critique with citations; code check for groundedness | [ ] |
 | T7 | Synthesis: source tagging, dedup, severity, ranking | week 4 | Fingerprint = role + task + page + element + issue type; merge duplicates across runs; keep source tag separate; severity formula; group into usability/accessibility/functional. Implemented in `backend/app/services/synthesis`. | [x] |
 | T7a | Synthesis – schema alignment | follow-up | `adapters.py`: `to_schema`/`from_schema`/`synthesize_schemas`; `Finding` gains optional `trace_step_number`; source separation preserved. 40 synthesis tests pass. Pipeline-level wiring (no API route yet) done. | [x] |
@@ -65,7 +65,8 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 ## Follow-ups from Ali's backend (branch `ali`)
 
-- [ ] Taha: confirmed persona specs (T5), unmarked jargon list, live crawler run (T4a), and API routes for synthesis/diff (T7a/T8). Dashboard A reset command + task validation/loading are done (T1b/T3). See `docs/integration_guide.md`.
+- [x] Taha: T5 draft endpoint + owner-form/crawl-summary service; `scripts/build_persona_specs.py confirm` filters confirmed low/high specs and url/text-only task suggestions. See `docs/integration_guide.md`.
+- [ ] Taha: unmarked jargon list, live crawler run (T4a), and API routes for synthesis/diff (T7a/T8). Dashboard A reset command + task validation/loading are done (T1b/T3).
 - [ ] Hasan: Dashboard B tasks/personas for the clean version, real LLM judge (`judge_task`), review labels via `POST /labels`.
 - [ ] Ali: freeze Persona Engine parameters (`scripts/freeze_persona_config.py`), then request planted labels; real pilot on Dashboard B/A; paid/higher-limit LLM tier for the 300-run experiment.
 - [ ] Second annotation: Ali for Taha's persona-spec set and Hasan's recommendation set (`scripts/annotate.py`); Hasan/Taha for Ali's judge and UX sets.
@@ -75,15 +76,15 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 ## Next up (Taha) — after T8/T1a/T3/T1b/T4a/T7a
 
-All six follow-up tasks were completed in parallel on isolated branches and merged to `main` with zero conflicts (verification: 157 backend tests, 22 dashboard tests, typecheck/lint, task dry-run). Remaining work:
+All six follow-up tasks plus T5 were completed on isolated branches with zero file conflicts (verification: 159 backend tests in `tests/`, 25 T5 service tests, 22 dashboard tests, typecheck/lint, task dry-run, 60-item dataset validation). T5 produced `POST /persona-specs/draft`, 10 synthetic owner forms, and 60 field-level labelled items; the forms' generic medical terms were privately checked against the planted list (0 overlaps). Remaining work:
 
 | Order | Task | Branch | Depends on | Done when |
 |---|---|---|---|---|
-| 1 | T5 persona spec builder | `feat/t5-persona-spec-builder` | A1, T4 | Owner form + crawl summary → Pydantic persona spec; 10 synthetic forms; Ali second-annotates |
-| 2 | T6 UX agent + RAG | `feat/t6-ux-agent-rag` | A1, T4, T7 | 100+ KB chunks; pgvector embed; VLM critique with citations; groundedness check. Start KB content in parallel |
-| 3 | T4a live crawl (remainder) | `feat/t4a-live-crawl` | Playwright + Chromium | Install Playwright, crawl Dashboard A as patient/doctor, commit `graph.json`/`analysis.json` artifacts |
-| 4 | T7a/T8 API exposure | `feat/synthesis-diff-api` | T7a, T8 | `POST /synthesis` + `POST /diff` routes registered in `main.py` (deliberately left out of parallel branches to avoid conflicts) |
-| 5 | Unmarked domain-jargon list | `feat/domain-jargon` | A4 | One word per line for `PersonaEngineConfig.domain_jargon_file`, reviewed by owner |
+| 1 | T6 UX agent + RAG | `feat/t6-ux-agent-rag` | A1, T4, T7 | 100+ KB chunks; pgvector embed; VLM critique with citations; groundedness check. Start KB content in parallel |
+| 2 | T4a live crawl (remainder) | `feat/t4a-live-crawl` | Playwright + Chromium | Install Playwright, crawl Dashboard A as patient/doctor, commit `graph.json`/`analysis.json` artifacts |
+| 3 | T7a/T8 API exposure | `feat/synthesis-diff-api` | T7a, T8 | `POST /synthesis` + `POST /diff` routes registered in `main.py` (deliberately left out of parallel branches to avoid conflicts) |
+| 4 | Unmarked domain-jargon list | `feat/domain-jargon` | A4 | One word per line for `PersonaEngineConfig.domain_jargon_file`, reviewed by owner |
+| 5 | Ali's persona-spec annotation + κ | `eval/datasets/persona_spec` | Ali availability | Blank sheet in `eval/results/persona_spec/`; Ali returns independent CSV; compute κ before reconciliation |
 
 **Blinding guard:** T2 is merged but its labels must not be used until Ali freezes Persona Engine parameters.
 

@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-01",
+    "dashboard": "dashboard_a",
+    "role": "patient",
+    "audience_description": "Patient who reads short notes slowly and prefers everyday wording; confident on a phone but not with dense tables.",
+    "tasks": [
+      "If your last visit mentioned a change to a medicine, find the note that records it.",
+      "Look up whether a vaccination was recorded for you this year."
+    ],
+    "known_terms": ["checkup", "pharmacy", "nurse"],
+    "unfamiliar_terms": ["prescription", "dosage", "referral", "lab result"],
+    "comfort_with_tables": "low",
+    "comfort_with_icons": "medium",
+    "error_tolerance": "low",
+    "extra_notes": "Skip long paragraphs; short sentences only."
+  },
+  "gold": {
+    "constraints": ["reading_budget", "vocabulary_filter", "patience_budget"],
+    "narrative_theme": "low_literacy",
+    "suggested_tasks": [
+      {
+        "description_hint": "Find the plain-language note about a medicine change from the last visit.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "Check whether this year's vaccination note is available.",
+        "label": "confirm"
+      }
+    ]
+  }
+}

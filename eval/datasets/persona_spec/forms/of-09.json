@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-09",
+    "dashboard": "dashboard_a",
+    "role": "patient",
+    "audience_description": "Patient who understands common health words but skips unfamiliar terms and gives up after a few wrong turns.",
+    "tasks": [
+      "Find the follow-up advice from your last appointment.",
+      "Look up whether a referral was arranged for you."
+    ],
+    "known_terms": ["visit summary", "checkup", "allergy"],
+    "unfamiliar_terms": ["referral", "lab result", "side effect"],
+    "comfort_with_tables": "medium",
+    "comfort_with_icons": "medium",
+    "error_tolerance": "low",
+    "extra_notes": "Wrong turns are frustrating."
+  },
+  "gold": {
+    "constraints": ["vocabulary_filter"],
+    "narrative_theme": "low_literacy",
+    "suggested_tasks": [
+      {
+        "description_hint": "Open the follow-up note from the last appointment.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "Guess the best medicine from a short symptom description.",
+        "label": "reject"
+      }
+    ]
+  }
+}

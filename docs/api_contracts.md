@@ -28,6 +28,7 @@ backward-compatible (teammates may ignore them). Nothing owned by a teammate was
 | GET | /health | status, database, version, environment |
 | POST/GET | /tasks, /tasks/{id} | store/list tasks (stand-in for Taha's T3 API) |
 | POST/GET | /personas | store/list persona specs |
+| POST | /persona-specs/draft | draft low/high unconfirmed persona specs + checkable task suggestions from an owner form and optional crawl summary; no DB writes |
 | POST | /personas/engine-preview | run the Persona Engine on supplied HTML at chosen levels |
 | GET | /runs, /runs/{id}, /runs/{id}/llm-calls | run records, model-call log |
 | GET | /traces/{run_id} | trace steps (Hasan's replay) |
@@ -36,5 +37,7 @@ backward-compatible (teammates may ignore them). Nothing owned by a teammate was
 | GET | /experiments, /experiments/{id}, /experiments/{id}/results.csv | status/progress/cost, CSV |
 | POST | /experiments/{id}/start | start/resume in a background thread |
 | POST/GET | /labels | review labels (Hasan's review UI writes; precision metric reads) |
+
+Persona-spec drafts are always `confirmed_by_owner=false`; owner confirmation goes through `POST /personas`. Generated task suggestions use only `url`/`text` outcomes grounded in the crawl summary; anything else is flagged with `needs_owner_outcome=true` for Taha to fill before a run.
 
 Errors: validation -> 422 `{"error":"validation_error","detail":[...]}`; unexpected -> 500 `{"error":"internal_error"}`; not found -> 404.

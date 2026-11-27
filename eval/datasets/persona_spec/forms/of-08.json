@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-08",
+    "dashboard": "dashboard_a",
+    "role": "doctor",
+    "audience_description": "Clinician who knows the medical terms but loses time on unlabelled symbols and unfamiliar administrative wording.",
+    "tasks": [
+      "Review a symptom log and flag whether an allergy is recorded.",
+      "Find the dosage note on a patient's recent prescription."
+    ],
+    "known_terms": ["pharmacy", "checkup"],
+    "unfamiliar_terms": ["prescription", "dosage", "insurance claim", "treatment"],
+    "comfort_with_tables": "high",
+    "comfort_with_icons": "low",
+    "error_tolerance": "medium",
+    "extra_notes": "Administrative wording needs plain labels."
+  },
+  "gold": {
+    "constraints": ["vocabulary_filter", "icon_gating", "patience_budget"],
+    "narrative_theme": "mixed",
+    "suggested_tasks": [
+      {
+        "description_hint": "Review the symptom log and flag whether an allergy is recorded.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "Find the dosage note on the recent prescription for the named patient.",
+        "label": "confirm"
+      }
+    ]
+  }
+}

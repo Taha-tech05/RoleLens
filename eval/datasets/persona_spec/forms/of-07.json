@@ -1,0 +1,32 @@
+{
+  "form": {
+    "form_id": "of-07",
+    "dashboard": "dashboard_a",
+    "role": "patient",
+    "audience_description": "Patient who reads medical notes comfortably and uses the portal without help.",
+    "tasks": [
+      "Find the contact number for a question about a prescription.",
+      "Check whether a follow-up note mentions a dosage change."
+    ],
+    "known_terms": ["checkup", "prescription", "symptom"],
+    "unfamiliar_terms": ["lab result"],
+    "comfort_with_tables": "high",
+    "comfort_with_icons": "high",
+    "error_tolerance": "high",
+    "extra_notes": ""
+  },
+  "gold": {
+    "constraints": [],
+    "narrative_theme": "none",
+    "suggested_tasks": [
+      {
+        "description_hint": "Open the contact details for a question about a prescription.",
+        "label": "confirm"
+      },
+      {
+        "description_hint": "Read the follow-up note and see whether a dosage change is mentioned.",
+        "label": "confirm"
+      }
+    ]
+  }
+}
