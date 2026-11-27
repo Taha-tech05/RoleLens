@@ -20,9 +20,19 @@
     },
     {
       "name": "dashboard_a",
-      "base_url": "http://127.0.0.1:5001",
-      "snapshot_label": "PENDING: Taha's Dashboard A seed script",
-      "reset_command": "REPLACE_WITH_TAHAS_SEED_COMMAND"
+      "base_url": "http://127.0.0.1:3001",
+      "snapshot_label": "Clinic Portal seed data (lib/data.ts)",
+      "reset_command": "node scripts/reset.mjs",
+      "reset_cwd": "../dashboards/dashboard_a_clinic",
+      "logins": {
+        "patient": {"url": "/login", "fields": {"email": "sara@example.com", "password": "patient123"}, "submit": "button[type=submit]"},
+        "doctor": {"url": "/login", "fields": {"email": "lina@clinic.example", "password": "doctor123"}, "submit": "button[type=submit]"}
+      },
+      "start_paths": {"patient": "/patient", "doctor": "/doctor"},
+      "verification_queries": {
+        "appointments": "SELECT id FROM appointments WHERE patient_id = :patient_id AND doctor_id = :doctor_id AND status = :status",
+        "records": "SELECT patient_id FROM records WHERE patient_id = :patient_id GROUP BY patient_id HAVING COUNT(*) = :count"
+      }
     }
   ]
 }

@@ -20,6 +20,13 @@ App runs on http://localhost:3001.
 | Doctor | `lina@clinic.example` | `doctor123` |
 | Doctor | `yusuf@clinic.example` | `doctor123` |
 
+## Reset & task loading
+
+`POST /api/reset` restores the in-memory appointments to their seed state. The backend's
+`dashboard_a` config calls it via `node scripts/reset.mjs` (set `BASE_URL` to override
+`http://localhost:3001`). From the repo root, validate/load the T2 task set with
+`python scripts/load_tasks.py --dry-run`; omit `--dry-run` to upsert the tasks into the backend DB.
+
 ## Structure
 
 - `app/login` — login screen

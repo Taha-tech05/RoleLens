@@ -135,6 +135,10 @@ export function getAppointments(): Appointment[] {
   return globalStore.__clinicStore!.appointments;
 }
 
+export function resetClinicStore(): void {
+  globalStore.__clinicStore!.appointments = seedAppointments.map((appointment) => ({ ...appointment }));
+}
+
 export function getUserById(id: string): User | undefined {
   return users.find((user) => user.id === id);
 }
