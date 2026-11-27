@@ -1,0 +1,22 @@
+# DEV PLACEHOLDER jargon list for local testing only.
+# The real list is supplied (unmarked: planted and non-planted terms mixed) by Taha and Hasan.
+# Do not read planted-issue meaning into any of these words.
+anticoagulant
+hypertension
+contraindication
+prophylaxis
+pharmacokinetics
+consent
+informed
+dosage
+titration
+prognosis
+adjudication
+enrollment
+prerequisite
+syllabus
+rubric
+plagiarism
+extension
+cohort
+audit

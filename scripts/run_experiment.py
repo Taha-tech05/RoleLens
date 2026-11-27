@@ -1,0 +1,55 @@
+"""Run / resume an experiment, then export results.
+
+  python scripts/run_experiment.py --fixture --pilot 10        # pilot on the SYNTHETIC fixture (dev mock LLM)
+  python scripts/run_experiment.py --fixture --pilot 10 --max-runs 4   # stop early (simulate a crash point)
+  python scripts/run_experiment.py --fixture --pilot 10 --resume <experiment_id>   # resume
+Full experiment on real dashboards requires a FROZEN persona-engine config and the dashboards in dashboards.json.
+"""
+import argparse
+import tempfile
+from pathlib import Path
+
+from _boot import boot
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--fixture", action="store_true", help="use the synthetic fixture dashboard/tasks/personas")
+ap.add_argument("--pilot", type=int, default=0, help="run only the first N runs of the randomised order")
+ap.add_argument("--seed", type=int, default=1234)
+ap.add_argument("--name", default="fixture", help="experiment name (use a new name per model, e.g. fixture-gpt-oss-20b)")
+ap.add_argument("--resume", default=None, help="experiment_id to resume")
+ap.add_argument("--persona-config", default=None, help="frozen persona-engine config version")
+ap.add_argument("--allow-unfrozen", action="store_true", help="development/pilot only")
+ap.add_argument("--max-runs", type=int, default=None, help="stop after N executed runs")
+ap.add_argument("--out", default=None, help="export directory")
+ap.add_argument("--database-url", default=None)
+a = ap.parse_args()
+ROOT = boot(a.database_url)
+
+from app.core.config import get_settings  # noqa: E402
+from app.services.browser.playwright_manager import PlaywrightManager  # noqa: E402
+from app.services.dashboards.fixture_loader import fixture_matrix, load_fixture, make_mock_llm  # noqa: E402
+from app.services.experiments import scheduler  # noqa: E402
+from app.services.experiments.exporter import write_findings_csv, write_results_csv, write_traces_jsonl  # noqa: E402
+from app.services.experiments.runner import ExperimentRunner  # noqa: E402
+from app.services.llm.client import LLMClient  # noqa: E402
+
+llm = make_mock_llm() if (a.fixture and get_settings().llm_provider == "mock") else LLMClient()
+adapter = load_fixture(Path(tempfile.mkdtemp(prefix="clinic_"))) if a.fixture else None
+runner = ExperimentRunner(PlaywrightManager().start(), llm, allow_unfrozen_config=a.allow_unfrozen or a.fixture,
+                          persona_config_version=a.persona_config)
+if not a.fixture and not a.resume:
+    ap.error("without --fixture, create the experiment from your real dashboards' RunMatrixConfig (docs/experiment_protocol.md)")
+cfg = fixture_matrix(seed=a.seed, name=a.name)
+eid = scheduler.create_experiment(cfg, pilot=bool(a.pilot), limit=a.pilot or None, llm_provider=llm.provider.name,
+                                  llm_model=llm.model) if not a.resume else a.resume
+print(f"experiment_id={eid}  llm={llm.provider.name}" + ("  (DEV MOCK - not research data)" if llm.provider.name == "mock" else ""))
+summary = runner.run(eid, limit=a.max_runs)
+print(summary)
+out = Path(a.out) if a.out else ROOT / "eval" / "exports" / eid
+print("results :", write_results_csv(eid, out / "results.csv"))
+print("traces  :", write_traces_jsonl(eid, out / "traces.jsonl"))
+print("findings:", write_findings_csv(eid, out / "findings.csv"))
+runner.reset_manager.close()
+runner.pw.close()
+if adapter:
+    adapter.stop()

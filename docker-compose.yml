@@ -1,0 +1,39 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16          # PostgreSQL 16 with the pgvector extension
+    environment:
+      POSTGRES_USER: rolelens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rolelens_dev_password}
+      POSTGRES_DB: rolelens
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rolelens -d rolelens"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://rolelens:${POSTGRES_PASSWORD:-rolelens_dev_password}@db:5432/rolelens
+      ARTIFACTS_DIR: /data/artifacts
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - artifacts:/data/artifacts
+      - ./eval:/app/eval
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  pgdata:
+  artifacts:

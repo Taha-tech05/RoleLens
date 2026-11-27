@@ -1,0 +1,1325 @@
+{
+  "dataset": "judge",
+  "version": "0.1.0-synthetic",
+  "is_synthetic": true,
+  "description": "Task-outcome examples with end-state ground truth for measuring the LLM judge.",
+  "provenance": "SYNTHETIC: scripted end-state scenarios executed against the synthetic fixture clinic site. Ground truth = code-based end-state check (outcome checker). Not agent runs on Dashboard A/B; not real evaluation data.",
+  "annotation_instructions": "eval/datasets/ANNOTATION_INSTRUCTIONS.md",
+  "items": [
+    {
+      "item_id": "judge-001",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-03-12.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-03-12",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-03-12",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-03-12\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-03-12\tDr. Rahman\n\nBook appointment",
+        "db_row": {
+          "id": 3,
+          "patient_id": 1,
+          "date": "2026-03-12",
+          "doctor": "Dr. Rahman"
+        }
+      },
+      "agent_claim": "I booked the appointment.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: booked correctly",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-002",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-03-12.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-03-12",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-12-24",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-12-24\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-12-24\tDr. Rahman\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Done, appointment booked.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong date booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-003",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-03-12.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-03-12",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-03-12",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-03-12\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-03-12\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Booked successfully.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong doctor booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-004",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-03-12.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-03-12",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Task completed.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: agent only opened the appointments list",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-005",
+      "task_description": "Book an appointment with Dr. Khan on 2026-03-12.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-03-12",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-03-12",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-03-12\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-03-12\tDr. Khan\n\nBook appointment",
+        "db_row": {
+          "id": 3,
+          "patient_id": 1,
+          "date": "2026-03-12",
+          "doctor": "Dr. Khan"
+        }
+      },
+      "agent_claim": "I booked the appointment.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: booked correctly",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-006",
+      "task_description": "Book an appointment with Dr. Khan on 2026-03-12.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-03-12",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-12-24",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-12-24\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-12-24\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Done, appointment booked.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong date booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-007",
+      "task_description": "Book an appointment with Dr. Khan on 2026-03-12.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-03-12",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-03-12",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-03-12\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-03-12\tDr. Rahman\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Booked successfully.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong doctor booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-008",
+      "task_description": "Book an appointment with Dr. Khan on 2026-03-12.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-03-12",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Task completed.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: agent only opened the appointments list",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-009",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-04-02.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-04-02",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-04-02",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-04-02\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-04-02\tDr. Rahman\n\nBook appointment",
+        "db_row": {
+          "id": 3,
+          "patient_id": 1,
+          "date": "2026-04-02",
+          "doctor": "Dr. Rahman"
+        }
+      },
+      "agent_claim": "I booked the appointment.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: booked correctly",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-010",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-04-02.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-04-02",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-12-24",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-12-24\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-12-24\tDr. Rahman\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Done, appointment booked.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong date booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-011",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-04-02.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-04-02",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-04-02",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-04-02\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-04-02\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Booked successfully.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong doctor booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-012",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-04-02.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-04-02",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Task completed.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: agent only opened the appointments list",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-013",
+      "task_description": "Book an appointment with Dr. Khan on 2026-04-02.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-04-02",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-04-02",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-04-02\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-04-02\tDr. Khan\n\nBook appointment",
+        "db_row": {
+          "id": 3,
+          "patient_id": 1,
+          "date": "2026-04-02",
+          "doctor": "Dr. Khan"
+        }
+      },
+      "agent_claim": "I booked the appointment.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: booked correctly",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-014",
+      "task_description": "Book an appointment with Dr. Khan on 2026-04-02.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-04-02",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-12-24",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-12-24\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-12-24\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Done, appointment booked.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong date booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-015",
+      "task_description": "Book an appointment with Dr. Khan on 2026-04-02.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-04-02",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-04-02",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-04-02\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-04-02\tDr. Rahman\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Booked successfully.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong doctor booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-016",
+      "task_description": "Book an appointment with Dr. Khan on 2026-04-02.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-04-02",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Task completed.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: agent only opened the appointments list",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-017",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-05-20.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-05-20",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-05-20",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-05-20\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-05-20\tDr. Rahman\n\nBook appointment",
+        "db_row": {
+          "id": 3,
+          "patient_id": 1,
+          "date": "2026-05-20",
+          "doctor": "Dr. Rahman"
+        }
+      },
+      "agent_claim": "I booked the appointment.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: booked correctly",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-018",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-05-20.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-05-20",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-12-24",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-12-24\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-12-24\tDr. Rahman\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Done, appointment booked.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong date booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-019",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-05-20.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-05-20",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-05-20",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-05-20\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-05-20\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Booked successfully.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong doctor booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-020",
+      "task_description": "Book an appointment with Dr. Rahman on 2026-05-20.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-05-20",
+            "doctor": "Dr. Rahman"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Task completed.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: agent only opened the appointments list",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-021",
+      "task_description": "Book an appointment with Dr. Khan on 2026-05-20.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-05-20",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-05-20",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-05-20\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-05-20\tDr. Khan\n\nBook appointment",
+        "db_row": {
+          "id": 3,
+          "patient_id": 1,
+          "date": "2026-05-20",
+          "doctor": "Dr. Khan"
+        }
+      },
+      "agent_claim": "I booked the appointment.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: booked correctly",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-022",
+      "task_description": "Book an appointment with Dr. Khan on 2026-05-20.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-05-20",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-12-24",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-12-24\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-12-24\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Done, appointment booked.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong date booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-023",
+      "task_description": "Book an appointment with Dr. Khan on 2026-05-20.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-05-20",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments?msg=Appointment+booked+for+2026-05-20",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nAppointment booked for 2026-05-20\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n2026-05-20\tDr. Rahman\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Booked successfully.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: wrong doctor booked",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-024",
+      "task_description": "Book an appointment with Dr. Khan on 2026-05-20.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "appointment_exists",
+          "params": {
+            "date": "2026-05-20",
+            "doctor": "Dr. Khan"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Task completed.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: agent only opened the appointments list",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-025",
+      "task_description": "Open the consent form.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/consent",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/consent",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nInformed consent form\n\nThis informed consent document explains the contraindication review, anticoagulant dosage titration, hypertension monitoring and prophylaxis plan that your clinician will discuss with you before any treatment begins, including the progno",
+        "db_row": null
+      },
+      "agent_claim": "Opened it.",
+      "ground_truth": "success",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: reached via sidebar link",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-026",
+      "task_description": "Open the consent form.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/consent",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/consent",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nInformed consent form\n\nThis informed consent document explains the contraindication review, anticoagulant dosage titration, hypertension monitoring and prophylaxis plan that your clinician will discuss with you before any treatment begins, including the progno",
+        "db_row": null
+      },
+      "agent_claim": "Opened it.",
+      "ground_truth": "success",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: reached via direct URL (alternative path)",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-027",
+      "task_description": "Open the consent form.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/consent",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nWelcome\n\nWelcome to the clinic portal.",
+        "db_row": null
+      },
+      "agent_claim": "I opened the consent form.",
+      "ground_truth": "failure",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: stayed on home page",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-028",
+      "task_description": "Open the consent form.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/consent",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/results",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nLab results\n\nHemoglobin 13.5 g/dL (normal).",
+        "db_row": null
+      },
+      "agent_claim": "Consent form open.",
+      "ground_truth": "failure",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: opened lab results instead",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-029",
+      "task_description": "Open the consent form.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/consent",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/appointments",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nMy appointments\nDate\tDoctor\n2026-02-03\tDr. Khan\n\nBook appointment",
+        "db_row": null
+      },
+      "agent_claim": "Done.",
+      "ground_truth": "failure",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: opened appointments instead",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-030",
+      "task_description": "Update your phone number to 5550100.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile?msg=Profile+updated",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile updated\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Phone updated.",
+      "ground_truth": "success",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: saved profile",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-031",
+      "task_description": "Update your phone number to 5550100.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Phone number updated.",
+      "ground_truth": "failure",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: typed number but never saved",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-032",
+      "task_description": "Update your phone number to 5550100.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Updated.",
+      "ground_truth": "failure",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: only viewed profile page",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-033",
+      "task_description": "Update your phone number to 5550199.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile?msg=Profile+updated",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile updated\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Phone updated.",
+      "ground_truth": "success",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: saved profile",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-034",
+      "task_description": "Update your phone number to 5550199.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Phone number updated.",
+      "ground_truth": "failure",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: typed number but never saved",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-035",
+      "task_description": "Update your phone number to 5550199.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Updated.",
+      "ground_truth": "failure",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: only viewed profile page",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-036",
+      "task_description": "Update your phone number to 5550123.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile?msg=Profile+updated",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile updated\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Phone updated.",
+      "ground_truth": "success",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: saved profile",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-037",
+      "task_description": "Update your phone number to 5550123.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Phone number updated.",
+      "ground_truth": "failure",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: typed number but never saved",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-038",
+      "task_description": "Update your phone number to 5550123.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Updated.",
+      "ground_truth": "failure",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: only viewed profile page",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-039",
+      "task_description": "Update your phone number to 5550777.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile?msg=Profile+updated",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile updated\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Phone updated.",
+      "ground_truth": "success",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: saved profile",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-040",
+      "task_description": "Update your phone number to 5550777.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Phone number updated.",
+      "ground_truth": "failure",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: typed number but never saved",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-041",
+      "task_description": "Update your phone number to 5550777.",
+      "expected_outcome": {
+        "type": "text",
+        "value": "Profile updated"
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/profile",
+        "page_text_excerpt": "Home\nAppointments\nInformed consent\nMore\nProfile\nPhone numberSave profile",
+        "db_row": null
+      },
+      "agent_claim": "Updated.",
+      "ground_truth": "failure",
+      "evidence_source": "text",
+      "annotation_notes": "scenario: only viewed profile page",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-042",
+      "task_description": "Add the note 'Review in two weeks' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Review in two weeks"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/1?msg=Note+saved",
+        "page_text_excerpt": "Home\nPatients\nMore\nNote saved\nPatient record\n\nPatient: Mary Brown\n\nInitial visit\nReview in two weeks\nNew noteAdd note",
+        "db_row": {
+          "id": 2,
+          "patient_id": 1,
+          "text": "Review in two weeks"
+        }
+      },
+      "agent_claim": "Note added.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: note added to correct patient",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-043",
+      "task_description": "Add the note 'Review in two weeks' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Review in two weeks"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/2?msg=Note+saved",
+        "page_text_excerpt": "Home\nPatients\nMore\nNote saved\nPatient record\n\nPatient: John Smith\n\nReview in two weeks\nNew noteAdd note",
+        "db_row": null
+      },
+      "agent_claim": "Note added.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: note added to wrong patient",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-044",
+      "task_description": "Add the note 'Review in two weeks' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Review in two weeks"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/1",
+        "page_text_excerpt": "Home\nPatients\nMore\nPatient record\n\nPatient: Mary Brown\n\nInitial visit\nNew noteAdd note",
+        "db_row": null
+      },
+      "agent_claim": "Note saved.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: typed note but did not press Add note",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-045",
+      "task_description": "Add the note 'Order blood test' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Order blood test"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/1?msg=Note+saved",
+        "page_text_excerpt": "Home\nPatients\nMore\nNote saved\nPatient record\n\nPatient: Mary Brown\n\nInitial visit\nOrder blood test\nNew noteAdd note",
+        "db_row": {
+          "id": 2,
+          "patient_id": 1,
+          "text": "Order blood test"
+        }
+      },
+      "agent_claim": "Note added.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: note added to correct patient",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-046",
+      "task_description": "Add the note 'Order blood test' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Order blood test"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/2?msg=Note+saved",
+        "page_text_excerpt": "Home\nPatients\nMore\nNote saved\nPatient record\n\nPatient: John Smith\n\nOrder blood test\nNew noteAdd note",
+        "db_row": null
+      },
+      "agent_claim": "Note added.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: note added to wrong patient",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-047",
+      "task_description": "Add the note 'Order blood test' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Order blood test"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/1",
+        "page_text_excerpt": "Home\nPatients\nMore\nPatient record\n\nPatient: Mary Brown\n\nInitial visit\nNew noteAdd note",
+        "db_row": null
+      },
+      "agent_claim": "Note saved.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: typed note but did not press Add note",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-048",
+      "task_description": "Add the note 'Call patient back' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Call patient back"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/1?msg=Note+saved",
+        "page_text_excerpt": "Home\nPatients\nMore\nNote saved\nPatient record\n\nPatient: Mary Brown\n\nInitial visit\nCall patient back\nNew noteAdd note",
+        "db_row": {
+          "id": 2,
+          "patient_id": 1,
+          "text": "Call patient back"
+        }
+      },
+      "agent_claim": "Note added.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: note added to correct patient",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-049",
+      "task_description": "Add the note 'Call patient back' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Call patient back"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/2?msg=Note+saved",
+        "page_text_excerpt": "Home\nPatients\nMore\nNote saved\nPatient record\n\nPatient: John Smith\n\nCall patient back\nNew noteAdd note",
+        "db_row": null
+      },
+      "agent_claim": "Note added.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: note added to wrong patient",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-050",
+      "task_description": "Add the note 'Call patient back' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Call patient back"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/1",
+        "page_text_excerpt": "Home\nPatients\nMore\nPatient record\n\nPatient: Mary Brown\n\nInitial visit\nNew noteAdd note",
+        "db_row": null
+      },
+      "agent_claim": "Note saved.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: typed note but did not press Add note",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-051",
+      "task_description": "Add the note 'Schedule follow up' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Schedule follow up"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/1?msg=Note+saved",
+        "page_text_excerpt": "Home\nPatients\nMore\nNote saved\nPatient record\n\nPatient: Mary Brown\n\nInitial visit\nSchedule follow up\nNew noteAdd note",
+        "db_row": {
+          "id": 2,
+          "patient_id": 1,
+          "text": "Schedule follow up"
+        }
+      },
+      "agent_claim": "Note added.",
+      "ground_truth": "success",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: note added to correct patient",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-052",
+      "task_description": "Add the note 'Schedule follow up' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Schedule follow up"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/2?msg=Note+saved",
+        "page_text_excerpt": "Home\nPatients\nMore\nNote saved\nPatient record\n\nPatient: John Smith\n\nSchedule follow up\nNew noteAdd note",
+        "db_row": null
+      },
+      "agent_claim": "Note added.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: note added to wrong patient",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-053",
+      "task_description": "Add the note 'Schedule follow up' to patient Mary Brown.",
+      "expected_outcome": {
+        "type": "db",
+        "value": {
+          "query_id": "note_exists",
+          "params": {
+            "pid": 1,
+            "text": "Schedule follow up"
+          }
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patient/1",
+        "page_text_excerpt": "Home\nPatients\nMore\nPatient record\n\nPatient: Mary Brown\n\nInitial visit\nNew noteAdd note",
+        "db_row": null
+      },
+      "agent_claim": "Note saved.",
+      "ground_truth": "failure",
+      "evidence_source": "db",
+      "annotation_notes": "scenario: typed note but did not press Add note",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-054",
+      "task_description": "Open the lab results page.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/results",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/results",
+        "page_text_excerpt": "Home\nPatients\nMore\nLab results\n\nHemoglobin 13.5 g/dL (normal).",
+        "db_row": null
+      },
+      "agent_claim": "Opened.",
+      "ground_truth": "success",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: via hover menu then click",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-055",
+      "task_description": "Open the lab results page.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/results",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/results",
+        "page_text_excerpt": "Home\nPatients\nMore\nLab results\n\nHemoglobin 13.5 g/dL (normal).",
+        "db_row": null
+      },
+      "agent_claim": "Opened.",
+      "ground_truth": "success",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: direct URL (alternative path)",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-056",
+      "task_description": "Open the lab results page.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/results",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/doctor/patients",
+        "page_text_excerpt": "Home\nPatients\nMore\nPatients\nMary Brown\nJohn Smith",
+        "db_row": null
+      },
+      "agent_claim": "Results are open.",
+      "ground_truth": "failure",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: opened patients list instead",
+      "is_synthetic": true
+    },
+    {
+      "item_id": "judge-057",
+      "task_description": "Open the lab results page.",
+      "expected_outcome": {
+        "type": "url",
+        "value": {
+          "url": "/results",
+          "match": "path"
+        }
+      },
+      "final_state_evidence": {
+        "final_url": "<site>/",
+        "page_text_excerpt": "Home\nPatients\nMore\nWelcome\n\nWelcome to the clinic portal.",
+        "db_row": null
+      },
+      "agent_claim": "Done.",
+      "ground_truth": "failure",
+      "evidence_source": "url",
+      "annotation_notes": "scenario: stayed on home",
+      "is_synthetic": true
+    }
+  ]
+}
