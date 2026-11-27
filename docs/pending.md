@@ -34,7 +34,8 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 | T4a | Crawler – live run + format alignment | follow-up | Install Playwright, crawl Dashboard A live, and match `graph.json` to Ali's `analyze_results.py --nav-graph` format. | [ ] |
 | T5 | Persona spec builder | week 3 | GenAI component; LLM prompt from owner form + crawl summary → persona spec (Pydantic); 10 synthetic owner forms; Ali second-annotates | [ ] |
 | T6 | UX agent with RAG | weeks 3–4 | **Hard part.** Usability critique grounded in Nielsen + Shneiderman heuristics; write 100+ short knowledge-base chunks; embed into pgvector; VLM critique with citations; code check for groundedness | [ ] |
-| T7 | Synthesis: source tagging, dedup, severity, ranking | week 4 | Fingerprint = role + task + page + element + issue type; merge duplicates across runs; keep source tag separate; severity formula; group into usability/accessibility/functional | [ ] |
+| T7 | Synthesis: source tagging, dedup, severity, ranking | week 4 | Fingerprint = role + task + page + element + issue type; merge duplicates across runs; keep source tag separate; severity formula; group into usability/accessibility/functional. Implemented in `backend/app/services/synthesis` (17 tests). | [x] |
+| T7a | Synthesis – schema alignment | follow-up | Map the local `Finding` model to `backend/app/schemas/finding.py` and wire synthesis into the API/pipeline. | [ ] |
 | T8 | Run diff for before/after | week 4 | Re-run tasks/personas on changed site; match findings by fingerprint; classify resolved/still present/new; expose via API for before/after page | [ ] |
 
 ---
