@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.database.models import Task as TaskRow
 from app.schemas.task import ExpectedOutcome, Task
+from app.services.tasks.validation import validate_task
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
@@ -26,6 +27,10 @@ def upsert_task(db: Session, t: Task) -> None:
 
 @router.post("", response_model=Task)
 def create_task(t: Task, db: Session = Depends(get_db)):
+    try:
+        t = validate_task(t)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     upsert_task(db, t)
     return t
 

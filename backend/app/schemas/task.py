@@ -7,7 +7,10 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+from pydantic_core import PydanticCustomError
+
+from app.services.tasks.validation import normalize_expected_outcome
 
 
 class ExpectedOutcome(BaseModel):
@@ -26,3 +29,11 @@ class Task(BaseModel):
     description: str
     expected_outcome: ExpectedOutcome
     max_steps: int = Field(default=35, ge=1, le=35)  # experiment-wide cap is 35
+
+    @field_validator("expected_outcome", mode="before")
+    @classmethod
+    def _check_outcome(cls, value):
+        try:
+            return normalize_expected_outcome(value)
+        except ValueError as exc:
+            raise PydanticCustomError("invalid_outcome", str(exc)) from exc

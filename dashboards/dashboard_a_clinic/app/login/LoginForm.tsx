@@ -50,6 +50,7 @@ export default function LoginForm() {
         <label htmlFor="email">Email</label>
         <input
           id="email"
+          name="email"
           className="input"
           type="email"
           autoComplete="email"
@@ -63,6 +64,7 @@ export default function LoginForm() {
         <label htmlFor="password">Password</label>
         <input
           id="password"
+          name="password"
           className="input"
           type="password"
           autoComplete="current-password"
