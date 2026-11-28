@@ -124,7 +124,8 @@ Planted version: `COURSEHUB_FLAGS=private/flags_all.json`. The `private/` folder
     cd frontend && npm run dev              # http://localhost:3000
 
 ### Deterministic checks (H2)
-    cd backend && python -m app.services.deterministic_checks.run URL [URL ...] --login USER:PASS --role student --out findings.json
+    cd backend && python -m app.services.deterministic_checks.run URL [URL ...] --login USER:PASS --role student --out findings.json \
+        --api http://localhost:8000      # --api also stores the findings via POST /findings
 Dead-control probe (`backend/app/services/deterministic_checks/probe.py`, rules in proposal 12.1), broken flows and axe-core
 (`page_checks.py` in the same folder). The probe clicks real controls, so run it on a reset snapshot.
 

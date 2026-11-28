@@ -60,12 +60,15 @@ def fingerprint(role: str, task_id: str, url: str, element: str, issue_type: str
     return hashlib.sha1(raw.encode()).hexdigest()[:16]
 
 
+SEVERITY = {1: "low", 2: "medium", 3: "high", 4: "critical"}  # same labels as synthesis/severity.py
+
+
 def finding(*, source: str, category: str, severity: int, issue_type: str, url: str, element: str,
             evidence: dict, role: str = "", task_id: str = "", run_id: str = "") -> dict:
-    """Finding record matching the shared format in guide 1.2 (Taha owns the final Pydantic model)."""
+    """Finding dict that validates as app.schemas.finding.FindingSchema (severity 1-4 -> low..critical)."""
     fp = fingerprint(role, task_id, url, element, issue_type)
     return {
-        "finding_id": f"{source}-{fp}", "run_id": run_id, "source": source, "category": category,
-        "severity": severity, "role": role, "task_id": task_id, "page": url, "element": element,
+        "finding_id": f"{source}-{fp}", "run_id": run_id or None, "source": source, "category": category,
+        "severity": SEVERITY[severity], "issue_type": issue_type, "role": role, "task_id": task_id, "page": url, "element": element,
         "evidence": {"issue_type": issue_type, **evidence}, "fingerprint": fp,
     }

@@ -8,6 +8,7 @@ these; for a quick manual one see --login).
 """
 import argparse
 import json
+import urllib.request
 from urllib.parse import urlparse
 
 from playwright.sync_api import Error as PWError, sync_playwright
@@ -24,6 +25,7 @@ def main():
     ap.add_argument("--role", default="")
     ap.add_argument("--window-ms", type=int, default=WINDOW_MS)
     ap.add_argument("--out", default="findings.json")
+    ap.add_argument("--api", help="backend base URL, e.g. http://localhost:8000: also POST findings to /findings")
     args = ap.parse_args()
 
     findings, controls = [], []
@@ -54,9 +56,14 @@ def main():
 
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump({"findings": findings, "controls": controls}, f, indent=1)
+    if args.api:
+        req = urllib.request.Request(args.api.rstrip("/") + "/findings", data=json.dumps(findings).encode(),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            print(f"posted {len(findings)} findings to {args.api} (HTTP {resp.status})")
     by = {}
     for x in findings:
-        by[x["evidence"]["issue_type"]] = by.get(x["evidence"]["issue_type"], 0) + 1
+        by[x["issue_type"]] = by.get(x["issue_type"], 0) + 1
     print(f"{len(controls)} controls probed, {len(findings)} findings: {by} -> {args.out}")
 
 
