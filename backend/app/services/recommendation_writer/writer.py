@@ -4,7 +4,7 @@ import re
 
 from pydantic import BaseModel, Field
 
-from .structured import PAGE_TEXT_RULE, ModelFn, ask_json
+from app.services.llm.structured import PAGE_TEXT_RULE, ModelFn, ask_json
 
 # Rubric for the >= 50-pair recommendation set; each criterion scored 1-3 by two annotators.
 RUBRIC = {

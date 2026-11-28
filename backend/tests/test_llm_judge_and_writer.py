@@ -1,10 +1,10 @@
-"""Run from repo root: python -m unittest backend.genai.test_genai"""
+"""LLM judge (H4) and recommendation writer (H3) with a fake model."""
 import json
 import unittest
 
-from backend.genai.judge import judge_agreement, judge_task
-from backend.genai.recommend import write_recommendation
-from backend.genai.structured import StructuredOutputError
+from app.services.outcome_checker.llm_judge import judge_agreement, judge_task
+from app.services.recommendation_writer.writer import write_recommendation
+from app.services.llm.structured import StructuredOutputError
 
 
 def fake(*replies):

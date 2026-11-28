@@ -12,7 +12,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from backend.checks.probe import probe_page
+from backend.app.services.deterministic_checks.probe import probe_page
 
 HERE = Path(__file__).parent
 

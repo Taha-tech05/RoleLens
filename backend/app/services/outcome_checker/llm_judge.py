@@ -7,7 +7,7 @@ import json
 
 from pydantic import BaseModel, Field
 
-from .structured import PAGE_TEXT_RULE, ModelFn, ask_json
+from app.services.llm.structured import PAGE_TEXT_RULE, ModelFn, ask_json
 
 
 class JudgeVerdict(BaseModel):

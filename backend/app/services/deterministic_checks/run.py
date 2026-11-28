@@ -1,6 +1,6 @@
 """Run all deterministic checks on a list of pages and write findings JSON.
 
-  python -m backend.checks.run URL [URL ...] [--storage-state role.json] [--role student] [--out findings.json]
+  python -m app.services.deterministic_checks.run URL [URL ...] [--storage-state role.json] [--role student] [--out findings.json]
 
 --storage-state is a Playwright storage-state file for a logged-in test account (the crawler will produce
 these; for a quick manual one see --login).
