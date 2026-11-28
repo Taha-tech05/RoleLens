@@ -1,9 +1,8 @@
 "use client";
-// shortcut: labels are kept in page state and exported as JSON; POST them to the backend once it exists.
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { API, api, screenshotUrl } from "@/lib/api";
-import type { Finding, ReviewLabel, TraceStep, Verdict } from "@/lib/types";
+import { API, api, post, screenshotUrl } from "@/lib/api";
+import type { Finding, Recommendation, ReviewLabel, TraceStep, Verdict } from "@/lib/types";
 
 const VERDICTS: [Verdict, string][] = [["valid", "Valid"], ["false_positive", "False positive"], ["resolved", "Resolved"]];
 
@@ -17,6 +16,8 @@ function ReviewInner() {
   const [reviewer, setReviewer] = useState("");
   const [note, setNote] = useState("");
   const [labels, setLabels] = useState<ReviewLabel[]>([]);
+  const [saveError, setSaveError] = useState("");
+  const [recs, setRecs] = useState<Record<string, Recommendation | string>>({});
 
   useEffect(() => {
     api<Finding[]>("/findings").then(setFindings).catch(e => setError(`Could not load findings from ${API}: ${e}`));
@@ -35,15 +36,24 @@ function ReviewInner() {
   const current = trace[Math.min(step, trace.length - 1)];
   const existing = labels.find(l => l.finding_id === finding.finding_id);
 
-  const mark = (verdict: Verdict) =>
-    setLabels(ls => [...ls.filter(l => l.finding_id !== finding.finding_id), { finding_id: finding.finding_id, reviewer, verdict, note }]);
-
-  const download = () => {
-    const blob = new Blob([JSON.stringify(labels, null, 1)], { type: "application/json" });
-    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "review_labels.json" });
-    a.click();
-    URL.revokeObjectURL(a.href);
+  const mark = async (verdict: Verdict) => {
+    const label = { finding_id: finding.finding_id, reviewer: reviewer.trim(), verdict, note };
+    try {
+      await post<ReviewLabel>("/labels", label);
+      setSaveError("");
+      setLabels(ls => [...ls.filter(l => l.finding_id !== label.finding_id), label]);
+    } catch (e) {
+      setSaveError(`Label not saved: ${e}`);
+    }
   };
+
+  const recommend = (id: string) => {
+    setRecs(r => ({ ...r, [id]: "Writing…" }));
+    post<Recommendation>(`/findings/${encodeURIComponent(id)}/recommendation`, {})
+      .then(rec => setRecs(r => ({ ...r, [id]: rec })))
+      .catch(e => setRecs(r => ({ ...r, [id]: `Could not write a recommendation: ${e}` })));
+  };
+  const rec = recs[finding.finding_id];
 
   return (
     <>
@@ -78,6 +88,16 @@ function ReviewInner() {
       </section>
 
       <section className="panel">
+        <h2>Recommendation</h2>
+        {typeof rec === "object"
+          ? <><p><b>Change:</b> {rec.change}</p><p><b>Why:</b> {rec.rationale}</p></>
+          : rec && <p role="status">{rec}</p>}
+        <button type="button" className="secondary" onClick={() => recommend(finding.finding_id)} disabled={rec === "Writing…"}>
+          {rec ? "Write again" : "Write a recommendation"}</button>
+        <p className="hint">Asks the recommendation writer (an LLM call) for one interface-level change.</p>
+      </section>
+
+      <section className="panel">
         <h2>Your verdict</h2>
         <label>Reviewer <input value={reviewer} onChange={e => setReviewer(e.target.value)} /></label>
         <label>Note <input value={note} onChange={e => setNote(e.target.value)} /></label>
@@ -87,7 +107,8 @@ function ReviewInner() {
           ))}
         </div>
         {!reviewer.trim() && <p className="hint">Enter your name to label findings.</p>}
-        <p>{labels.length} label(s) this session. <button type="button" className="secondary" onClick={download} disabled={!labels.length}>Download labels</button></p>
+        {saveError && <p role="alert">{saveError}</p>}
+        <p role="status">{labels.length} label(s) saved this session.</p>
       </section>
     </>
   );
