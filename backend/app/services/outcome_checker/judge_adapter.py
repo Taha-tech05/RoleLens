@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Protocol
 
 from app.schemas.outcome import OutcomeResult
+from app.services.llm.structured import StructuredOutputError
 
 
 @dataclass
@@ -73,7 +74,7 @@ def default_judge(llm_client) -> JudgeClient | None:
 def check_with_judge(judge: JudgeClient, req: JudgeRequest, expected: Any) -> OutcomeResult:
     try:
         r = judge.judge(req)
-    except Exception as exc:  # unusable model reply after retries: a failed outcome, not a crashed run
+    except (StructuredOutputError, RuntimeError) as exc:  # bad reply after retries or failed LLM call; bugs still raise
         return OutcomeResult(success=False, outcome_type="judge", verification_method=f"llm_judge:{judge.name}",
                              evidence={"error": str(exc)[:300]}, expected_value=expected, judge_based=True,
                              reason="judge failed to return a valid verdict")
