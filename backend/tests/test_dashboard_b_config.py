@@ -49,3 +49,12 @@ def test_every_db_task_fails_on_the_seed_and_passes_once_done(tmp_path):
     con.close()
     for t in db_tasks:
         assert check_database(a.db_engine(), queries, t.expected_outcome.value).success, t.task_id
+
+
+def test_relative_paths_resolve_from_backend_not_the_current_directory(tmp_path, monkeypatch):
+    cfg = next(d for d in json.loads((ROOT / "backend/config/dashboards.example.json").read_text())["dashboards"]
+               if d["name"] == "dashboard_b")
+    monkeypatch.chdir(tmp_path)  # e.g. a script started from the repo root
+    a = ExternalDashboardAdapter(cfg)
+    assert Path(a.cfg["reset_cwd"]) == DASH
+    assert Path(a.db_engine().url.database) == DASH / "coursehub.db"

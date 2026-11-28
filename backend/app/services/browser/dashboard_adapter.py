@@ -16,7 +16,7 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
 
-from app.core.config import get_settings
+from app.core.config import BACKEND_DIR, get_settings
 from app.services.crawler.login import login_with_retry
 
 
@@ -74,6 +74,14 @@ class ExternalDashboardAdapter(DashboardAdapter):
     """
 
     def __init__(self, cfg: dict):
+        # Relative paths in the config ("../dashboards/...") are relative to backend/, not to the current directory,
+        # so scripts run from the repo root reset and hash the same files as the backend does.
+        cfg = dict(cfg)
+        if cfg.get("reset_cwd") and not Path(cfg["reset_cwd"]).is_absolute():
+            cfg["reset_cwd"] = str((BACKEND_DIR / cfg["reset_cwd"]).resolve())
+        db_url = cfg.get("db_url") or ""
+        if db_url.startswith("sqlite:///") and db_url[10:] and not Path(db_url[10:]).is_absolute():
+            cfg["db_url"] = f"sqlite:///{(BACKEND_DIR / db_url[10:]).resolve()}"
         self.cfg = cfg
         self.name = cfg["name"]
         self.base_url = cfg["base_url"].rstrip("/")
