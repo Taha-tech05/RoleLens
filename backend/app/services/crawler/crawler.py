@@ -193,7 +193,10 @@ def _open_logged_in(page, url: str, config: CrawlConfig) -> bool:
         if not lost:
             return True
         if attempt == 0:
-            _login(page, config)
+            try:
+                _login(page, config)
+            except LoginError:  # keep the graph crawled so far instead of losing the whole crawl
+                return False
     return False
 
 
