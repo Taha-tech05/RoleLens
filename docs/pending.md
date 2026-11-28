@@ -112,3 +112,110 @@ All six follow-up tasks plus T5 were completed on isolated branches with zero fi
 
 **Blinding guard:** T2 is merged but its labels must not be used until Ali freezes Persona Engine parameters.
 
+---
+
+## Setup for Taha's work (T1–T8) — for partners
+
+Work from `feat/Taha-work`. That branch already contains all T1–T8 branches plus the crawler/login fixes; do **not** merge the individual task branches separately.
+
+### 1. Python backend and environment
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate        # Windows Git Bash; use .venv/bin/activate on macOS/Linux
+python -m pip install -r backend/requirements.txt
+python -m playwright install chromium
+cp .env.example .env                 # never commit .env
+```
+
+Local/offline `.env` is fine with `LLM_PROVIDER=mock`, `LLM_MODEL=mock-model`. For real Groq calls (including T6 screenshots), set:
+
+```dotenv
+LLM_PROVIDER=openai
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_API_KEY=<your Groq key>
+LLM_MODEL=qwen/qwen3.8-27b
+LLM_MODEL_VERSION=qwen/qwen3.8-27b
+LLM_TEMPERATURE=0
+LLM_MAX_OUTPUT_TOKENS=2000
+```
+
+`openai/gpt-oss-120b` is text-only, so do not use it for T6 screenshots. T6 preflight selected `qwen/qwen3.8-27b`; its price is not in `backend/config/llm_pricing.json`, so cost is logged as `NULL` rather than guessed. Add pricing before cost comparisons.
+
+For Supabase use the **session pooler** and the `psycopg` scheme, e.g. `DATABASE_URL=postgresql+psycopg://USER:PASSWORD@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres`. Do **not** run `alembic upgrade head` against the shared Supabase DB until the team confirms it is ready; use local SQLite first.
+
+### 2. Database, tasks, and dashboard config
+
+```bash
+cd backend && python -m alembic upgrade head && cd ..   # local SQLite/Postgres only
+python scripts/seed_db.py                              # synthetic evaluation datasets
+cp backend/config/dashboards.example.json backend/config/dashboards.json
+python scripts/load_tasks.py --dry-run
+python scripts/load_tasks.py                           # upserts the 10 Dashboard A tasks
+```
+
+Keep `dashboards.json` local; it contains demo credentials only, but it is not a place for real secrets.
+
+### 3. Dashboard A (clinic)
+
+```bash
+cd dashboards/dashboard_a_clinic
+npm install
+npm run dev                                            # http://localhost:3001
+```
+
+Demo accounts: patient `sara@example.com` / `patient123`, doctor `lina@clinic.example` / `doctor123`. `POST /api/reset` restores seed state; `GET /api/state` is the read-only test mirror used for `db` outcomes and reset hashes.
+
+### 4. Crawler / navigation graph (T4/T4a)
+
+With Dashboard A running:
+
+```bash
+python -m pip install -r backend/app/services/crawler/requirements.txt
+python -m playwright install chromium
+python backend/app/services/crawler/cli.py \
+  --base-url http://localhost:3001 --role patient \
+  --email sara@example.com --password patient123 \
+  --start-path /login --outcome-url /patient/records \
+  --max-pages 25 --max-depth 3 \
+  --output-dir crawl_output/dashboard_a/patient \
+  --tasks data/planted_issues/dashboard_a/tasks.json \
+  --start-url http://localhost:3001/patient \
+  --analysis-out crawl_output/dashboard_a/patient/analysis_graph.json
+```
+
+Repeat for the doctor with `--role doctor --email lina@clinic.example --password doctor123 --outcome-url /doctor/patients --start-url http://localhost:3001/doctor`. Feed `analysis_graph.json` to `scripts/analyze_results.py --nav-graph`.
+
+### 5. T5 / T6 / T7 / T8 services
+
+```bash
+# T5 persona specs
+python scripts/build_persona_specs.py draft --out eval/results/persona_spec/drafts.json
+python scripts/build_persona_specs.py confirm --drafts eval/results/persona_spec/drafts.json --out eval/results/persona_spec/confirmed.json
+
+# T6 UX agent with RAG
+python scripts/ux_agent.py ingest-kb
+python scripts/ux_agent.py preflight
+DOM_FILE=crawl_output/dashboard_a/patient/nodes/patient-abc.html
+python scripts/ux_agent.py critique \
+  --dom "$DOM_FILE" \
+  --task-description "Book an appointment" --role patient --task-id DA-PAT-04
+python scripts/ux_agent.py evaluate \
+  --dataset eval/datasets/ux_critique/ux_critique_set_v0.1.0-synthetic.json \
+  --out eval/results/ux_agent --screenshot-root eval
+```
+
+T7 synthesis and T8 run-diff are libraries (`backend/app/services/synthesis`, `backend/app/services/report_diff`); they have no API route yet. T6 findings are returned, not persisted, and always carry `source="ux_agent"` and an `issue_type`.
+
+### 6. API and tests
+
+```bash
+cd backend && uvicorn app.main:app --reload             # /docs includes POST /persona-specs/draft, /ux-agent/critique
+python -m pytest -q                                     # full suite: 196 passed (~6-7 min with Chromium)
+python -m pytest -q -m "not browser"                    # fast subset
+python -m pytest app/services/ux_agent/tests -q
+python -m pytest app/services/persona_spec_builder/tests -q
+```
+
+Team rules still apply: every model call goes through the shared `LLMClient`, API keys stay in environment variables only, and planted-issue labels stay unread until Ali freezes the Persona Engine parameters.
+
