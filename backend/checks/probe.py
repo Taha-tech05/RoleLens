@@ -184,7 +184,8 @@ def probe_page(ctx: BrowserContext, url: str, *, window_ms: int = WINDOW_MS, rol
         if info is None:  # page rendered fewer controls on this reload
             continue
         href = info.get("href") or ""
-        if DESTRUCTIVE.search(info["text"]):
+        # Also match the link or form target: an icon-only "Log out" button has no text to match.
+        if DESTRUCTIVE.search(" ".join(filter(None, (info["text"], href, info.get("action"))))):
             results.append({**info, "index": i, "verdict": "skipped_destructive", "signals": []})
             continue
         if href.startswith("http") and urlparse(href).netloc != origin:

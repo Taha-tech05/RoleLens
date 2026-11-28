@@ -48,7 +48,7 @@ INIT_JS = r"""
     }
     const text = (el.innerText || el.value || el.getAttribute('aria-label') || el.title || '').trim().replace(/\s+/g, ' ');
     return { selector: path.join(' > '), text: text.slice(0, 80), tag: el.tagName.toLowerCase(),
-             href: el.getAttribute('href') };
+             href: el.getAttribute('href'), action: el.form ? el.form.getAttribute('action') : null };
   };
 })();
 """
