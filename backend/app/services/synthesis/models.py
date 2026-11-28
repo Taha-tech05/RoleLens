@@ -27,6 +27,7 @@ class Finding:
     role_blocking: bool = False
     run_ids: list[str] = field(default_factory=list)
     trace_step_number: Optional[int] = None
+    severity_derived: bool = False  # set by the pipeline
 
 
 @dataclass

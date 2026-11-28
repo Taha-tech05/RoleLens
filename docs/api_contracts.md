@@ -9,7 +9,7 @@ backward-compatible (teammates may ignore them). Nothing owned by a teammate was
 | Persona spec | Taha | role, literacy, digital_skill, constraints, narrative, confirmed_by_owner | persona_id, dashboard (optional) |
 | Constrained observation | Ali | page_url, elements[{id, role, visible_text, masked}], text_blocks, step, budget_left | **(+)** element: element_type, enabled, interactable, options, properties |
 | Trace step | Ali | run_id, condition, step, action, target_id, screenshot_path, reasoning, reported_issue, timestamp | **(+)** action_input, observation, screenshot_before_path, validation, execution, effects, page_url, target_text, target_descriptor |
-| Finding | Taha | finding_id, run_id, source, category, severity, role, task_id, page, element, evidence, fingerprint | **(+)** trace_step_number. We only write `source="agent"`; our fingerprint is PROVISIONAL |
+| Finding | Taha | finding_id, run_id, source, category, severity, role, task_id, page, element, evidence, fingerprint | **(+)** trace_step_number, optional issue_type. We only write `source="agent"`; our fingerprint is PROVISIONAL |
 | Review label | Hasan | finding_id, reviewer, verdict(valid/false_positive/resolved), note | - |
 | Planted issue label | Taha+Hasan | issue_id, dashboard, role, page, element, type, flag_name, expected_effect, target_component | read only after the parameter freeze |
 

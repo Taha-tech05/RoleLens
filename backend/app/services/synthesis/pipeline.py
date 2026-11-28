@@ -13,7 +13,7 @@ from .models import (
     SynthesisResult,
     validate_finding,
 )
-from .severity import apply_severity
+from .severity import apply_severity, derive_severity
 
 
 def synthesize(findings: list[Finding]) -> SynthesisResult:
@@ -25,8 +25,14 @@ def synthesize(findings: list[Finding]) -> SynthesisResult:
     apply_fingerprints(items)
     for finding in items:
         apply_severity(finding)
+        finding.severity_derived = not finding.severity
+        if finding.severity_derived:  # provisional value, used to pick each duplicate group's representative
+            finding.severity = derive_severity(finding, 1)
 
     merged = dedup(items)
+    for finding in merged:  # the number of runs is only known after cross-run dedup
+        if finding.severity_derived:
+            finding.severity = derive_severity(finding, len(finding.run_ids))
     groups = group_by_category(merged)
     ranked = rank(merged)
 

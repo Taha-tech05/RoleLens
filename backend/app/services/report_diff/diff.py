@@ -13,9 +13,9 @@ from typing import Any, Iterable
 from .models import DiffEntry, RunDiff
 
 try:  # Imported as ``app.services.report_diff`` (normal application import).
-    from ..synthesis.fingerprint import make_fingerprint
+    from ..synthesis.fingerprint import issue_key, make_fingerprint
 except ImportError:  # Imported as top-level ``report_diff`` (tests / scripts).
-    from synthesis.fingerprint import make_fingerprint
+    from synthesis.fingerprint import issue_key, make_fingerprint
 
 
 def _attr(finding: Any, name: str, default: Any = "") -> Any:
@@ -32,7 +32,7 @@ def _fingerprint_of(finding: Any) -> str:
         _attr(finding, "task_id"),
         _attr(finding, "page"),
         _attr(finding, "element"),
-        _attr(finding, "issue_type"),
+        issue_key(finding),
     )
 
 

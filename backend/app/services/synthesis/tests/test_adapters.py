@@ -222,8 +222,9 @@ def test_synthesize_schemas_merges_duplicates_without_explicit_fingerprint():
     second = make_schema(finding_id="b", run_id="r2", source="agent")
     result = synthesize_schemas([first, second])
     assert len(result.findings) == 1
-    assert result.findings[0].fingerprint == (
-        "doctor|t1|home|book-button|"
+    # without an issue type, a digest of the evidence identifies the problem
+    assert result.findings[0].fingerprint.startswith(
+        "doctor|t1|home|book-button|unspecified-"
     )
 
 

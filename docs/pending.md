@@ -76,15 +76,19 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 ## Workflow test follow-ups (T1–T8 live run, T6 excluded)
 
-Live run against Dashboard A on branch `fix/crawler-agent-login` (stacked on `feat/t5-persona-spec-builder`; merge T5 first).
+Live run against Dashboard A on branch `fix/crawler-agent-login` (stacked on `feat/t5-persona-spec-builder`; merge T5 first). Awaiting review by another member.
 
 - [x] Crawler login failed for both roles (form filled before it was ready) yet exited 0. Shared verified login (`crawler/login.py`); `LoginError` and exit 1 on failure.
 - [x] `ExternalDashboardAdapter` login failed 0/5 per role. Uses the same helper; 10/10 per role afterwards.
 - [x] Crawler clicked "Sign out" mid-crawl (booking form never captured, false edges). Sign-out is now clicked last; a lost session triggers re-login. 18 tests in `backend/tests/test_login_and_crawl.py`.
-- [ ] `DA-PAT-02` and `DA-PAT-03` succeed before any action (expected text is already on the start page).
-- [ ] `DA-PAT-04` and `DA-DOC-03` (db outcomes) cannot be checked: Dashboard A keeps data in memory and has no `db_url`.
-- [ ] Agent findings leave synthesis with no severity (no impact/frequency), so severity ranking has no effect.
-- [ ] `FindingSchema` has no `issue_type`: different findings on one element without a fingerprint get merged (affects T6).
+- [x] `DA-PAT-02` and `DA-PAT-03` succeeded before any action. The patient overview now lists only date, type and doctor; diagnosis and status are on Medical Records. Vitest guards every text task against passing on its start page.
+- [x] `DA-PAT-04` (db) could not be checked. Dashboard A exports its data at `GET /api/state` (test-only, read-only, no accounts); the adapter mirrors it into in-memory SQLite (`state_url`, `state_tables`), which also enables table hashes at reset.
+- [x] `DA-DOC-03` could not be checked, and its record-count query was true before any action. It is now a text outcome matching the roster row with its count. All 10 tasks verified live: unsatisfied at start, satisfied after the action.
+- [x] Agent findings left synthesis with no severity. Missing severity is now derived from impact (by issue type, else category) and frequency (runs showing the issue, capped at 3). Supplied severity is kept.
+- [x] Different findings on one element were merged. `FindingSchema` has an optional `issue_type` (read from agent evidence when unset); without a type, only matching evidence is merged.
+- [ ] Team: confirm the severity impact table in `synthesis/severity.py` and the additive `FindingSchema.issue_type` field.
+- [ ] Reload tasks (`python scripts/load_tasks.py`) into every database that holds the old definitions; Supabase has not been loaded by this work.
+- [ ] T6, UX agent, axe and detector producers must set `issue_type`, or reworded duplicates will not merge across runs or match in run diffs.
 - [ ] CLI `--outcome-url` paths never match full node URLs ("No path ... to outcomes").
 - [ ] Crawl summary sets `dashboard` to the role name (`patient`) instead of `dashboard_a`.
 - [ ] `dashboard_a` is only in `dashboards.example.json`; the default `dashboards.json` does not exist.

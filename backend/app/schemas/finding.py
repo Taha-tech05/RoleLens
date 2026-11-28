@@ -19,3 +19,4 @@ class FindingSchema(BaseModel):
     evidence: Any = None
     fingerprint: str | None = None
     trace_step_number: int | None = None
+    issue_type: str | None = None

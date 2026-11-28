@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 
 from .models import Finding
@@ -29,6 +31,29 @@ def make_fingerprint(
     )
 
 
+def issue_key(finding: object) -> str:
+    """The issue type; without one, a digest of the evidence so that different problems stay separate.
+
+    Findings with neither type nor matching evidence text are deliberately not merged, so producers should
+    set ``issue_type`` to get reliable cross-run deduplication and run diffs.
+    """
+    issue_type = getattr(finding, "issue_type", "") or ""
+    if issue_type:
+        return str(issue_type)
+    evidence = getattr(finding, "evidence", "") or ""
+    if isinstance(evidence, str):
+        try:
+            evidence = json.loads(evidence)
+        except ValueError:
+            pass
+    if isinstance(evidence, dict):
+        evidence = evidence.get("description") or json.dumps(evidence, sort_keys=True, default=str)
+    text = _WHITESPACE_RE.sub(" ", str(evidence)).strip().lower()
+    if not text:
+        return ""
+    return "unspecified-" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
 def apply_fingerprints(findings: list[Finding]) -> list[Finding]:
     for finding in findings:
         if not finding.fingerprint:
@@ -37,6 +62,6 @@ def apply_fingerprints(findings: list[Finding]) -> list[Finding]:
                 finding.task_id,
                 finding.page,
                 finding.element,
-                finding.issue_type,
+                issue_key(finding),
             )
     return findings

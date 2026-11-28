@@ -32,6 +32,10 @@ doctor|task-1|home-page|book-now|dead-control
 The fingerprint deliberately excludes `source` and `run_id`, which are the axes
 of the research comparison. `apply_fingerprints` fills only missing fingerprints.
 
+Without an `issue_type`, the last part is a digest of the evidence (its `description` if present), so
+different problems on one element stay separate. Reworded evidence then does not merge: producers should set
+`issue_type`. `from_schema` also reads it from dict evidence, as written by the persona agents.
+
 ## Deduplication rule
 
 1. Sort findings by `(fingerprint, source, run_id, finding_id)`.
@@ -47,6 +51,12 @@ of the research comparison. `apply_fingerprints` fills only missing fingerprints
 ```
 score = impact * 2 + frequency + (3 if role_blocking else 0)
 ```
+
+When a finding has no severity and lacks `impact` or `frequency`, the pipeline derives the missing values:
+impact by issue type (`abandon` 3; `failed`, `backtrack`, `reported` 2; `confusion` 1), otherwise 2;
+frequency is the number of runs showing the issue after dedup, capped at 3. It is a run count, not a rate,
+so compare severities only between sets with similar run counts. A supplied severity is never changed unless
+both `impact` and `frequency` are given.
 
 `impact` and `frequency` must be integers in `1..3` (otherwise `ValueError`).
 

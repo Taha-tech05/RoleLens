@@ -6,6 +6,10 @@ from .models import Finding
 
 SEVERITY_ORDER = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 
+# Used only when a finding arrives with neither a severity nor an impact. Keys are agent trace effects.
+ISSUE_TYPE_IMPACT = {"abandon": 3, "failed": 2, "backtrack": 2, "reported": 2, "confusion": 1}
+CATEGORY_IMPACT = {"functional": 2, "accessibility": 2, "usability": 2}
+
 
 def _validate_level(value: int, name: str) -> None:
     if isinstance(value, bool) or not isinstance(value, int):
@@ -31,6 +35,18 @@ def severity_rank(severity: Optional[str]) -> int:
     if severity is None:
         return -1
     return SEVERITY_ORDER.get(str(severity).strip().lower(), -1)
+
+
+def derive_severity(finding: Finding, run_count: int) -> str:
+    """Severity from the issue type (or category) and the number of runs that showed the issue."""
+    impact = finding.impact
+    if impact is None:
+        issue_type = (finding.issue_type or "").strip().lower()
+        impact = ISSUE_TYPE_IMPACT.get(issue_type, CATEGORY_IMPACT[finding.category])
+    frequency = finding.frequency
+    if frequency is None:
+        frequency = min(3, max(1, run_count))
+    return compute_severity(impact, frequency, finding.role_blocking)
 
 
 def apply_severity(finding: Finding) -> Finding:

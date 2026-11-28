@@ -64,13 +64,23 @@ def to_schema(finding: Finding) -> FindingSchema:
         evidence=finding.evidence if finding.evidence != "" else None,
         fingerprint=finding.fingerprint or None,
         trace_step_number=finding.trace_step_number,
+        issue_type=finding.issue_type or None,
     )
+
+
+def _issue_type_of(finding: FindingSchema) -> str:
+    """The explicit field, else the ``issue_type`` that agent findings carry inside their evidence."""
+    if finding.issue_type:
+        return finding.issue_type
+    if isinstance(finding.evidence, dict):
+        return str(finding.evidence.get("issue_type") or "")
+    return ""
 
 
 def from_schema(finding: FindingSchema) -> Finding:
     """Convert a shared schema into the synthesis dataclass.
 
-    Fields absent from the schema (``issue_type``, ``impact``, ``frequency``,
+    Fields absent from the schema (``impact``, ``frequency``,
     ``role_blocking``, ``run_ids``) fall back to their dataclass defaults. A
     pre-existing ``fingerprint`` is preserved; otherwise the pipeline derives
     one from the available fields.
@@ -88,6 +98,7 @@ def from_schema(finding: FindingSchema) -> Finding:
         evidence=_coerce_evidence(finding.evidence),
         fingerprint=finding.fingerprint or "",
         trace_step_number=finding.trace_step_number,
+        issue_type=_issue_type_of(finding),
     )
 
 
