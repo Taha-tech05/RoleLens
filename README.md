@@ -1,5 +1,25 @@
 # RoleLens - research backend (Muhammad Ali, i230008)
 
+## Quick start: the whole UI with one command
+
+```bash
+npm run setup     # once: installs root, frontend and Dashboard A packages, Python requirements, Chromium
+cp .env.example .env   # once: set DATABASE_URL and the LLM key (never commit .env)
+npm run dev       # starts everything below; open http://localhost:3000
+```
+
+| Service | URL | Started by |
+|---|---|---|
+| RoleLens UI (Next.js; Dashboards + Persona Engine + Setup/Runs/Report/Review tabs) | http://localhost:3000 | `dev:ui` |
+| Research backend API (FastAPI, `/docs`) | http://localhost:8000 | `dev:api` |
+| Dashboard A (clinic) | http://localhost:3001 | `dev:dash-a` |
+| Dashboard B (course, clean version, re-seeded on every start) | http://localhost:5002 | `dev:dash-b` |
+
+Ctrl+C stops all four. Each service can also be started alone (`npm run dev:api`, `dev:ui`, `dev:dash-a`, `dev:dash-b`).
+The Dashboards tab embeds A, B and the API docs; the Persona Engine tab shows any HTML at low / medium / high. Running an
+experiment is still a script: `python scripts/run_experiment.py --dashboards dashboard_b --pilot 10 --name <new-name> --allow-unfrozen`
+(needs the dashboards above running, tasks/personas loaded, and a valid LLM key).
+
 RoleLens tests role-based web dashboards with LLM **persona agents** whose literacy and digital skill are *enforced in code*
 on what they can observe (the **Persona Engine**), not merely described in a prompt. The key experiment compares
 **C1** generic agent, **C2** prompt-only persona and **C3** enforced persona (identical prompt to C2, constrained observation).

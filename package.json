@@ -1,0 +1,16 @@
+{
+  "name": "rolelens",
+  "private": true,
+  "description": "One command for the whole RoleLens stack: `npm run setup` once, then `npm run dev`.",
+  "scripts": {
+    "setup": "npm install && npm --prefix frontend install && npm --prefix dashboards/dashboard_a_clinic install && python -m pip install -r backend/requirements.txt && python -m playwright install chromium",
+    "dev": "concurrently -k -n api,ui,dashA,dashB -c blue,green,magenta,yellow \"npm:dev:api\" \"npm:dev:ui\" \"npm:dev:dash-a\" \"npm:dev:dash-b\"",
+    "dev:api": "cd backend && python -m uvicorn app.main:app --reload --port 8000",
+    "dev:ui": "npm --prefix frontend run dev -- --port 3000",
+    "dev:dash-a": "npm --prefix dashboards/dashboard_a_clinic run dev",
+    "dev:dash-b": "cd dashboards/dashboard_b_course && python seed.py && python app.py"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

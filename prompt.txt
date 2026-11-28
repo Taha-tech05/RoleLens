@@ -1,0 +1,2190 @@
+# ROLELENS — COMPLETE IMPLEMENTATION PROMPT FOR MUHAMMAD ALI (i230008)
+
+## 1. YOUR ROLE AND OBJECTIVE
+
+You are acting as a senior AI engineer, backend engineer, automation engineer and research implementation assistant.
+
+You are working on **RoleLens**, an academic research project for AI-4009 Generative AI — Assignment 3.
+
+Your responsibility is to implement **Muhammad Ali's assigned contribution only**.
+
+I am Muhammad Ali (i230008).
+
+You must carefully follow the two project documents provided:
+
+1. `RoleLens_Proposal_v2.pdf`
+2. `RoleLens_Team_Task_Guide.pdf`
+
+Read both documents before implementation. Use them as the primary source of truth for the project requirements.
+
+The repository is currently completely empty. There is no existing backend, frontend, database, agent, Persona Engine, dashboard or working implementation. You must build my assigned components from scratch.
+
+### Main objective
+
+Build the complete research backend responsible for:
+
+- Project setup and shared infrastructure.
+- LLM usage logging.
+- Snapshot reset and reproducible experimental sessions.
+- Autonomous browser-based persona agents.
+- The Persona Engine.
+- C1, C2 and C3 experimental conditions.
+- Task outcome verification.
+- Reproducible experiment execution.
+- Labelled evaluation datasets assigned to Muhammad Ali.
+- Statistical analysis and research results.
+
+The most important contribution is the **Persona Engine**. It must enforce literacy and digital-skill constraints on what an AI agent can observe and how it interacts with a website.
+
+This is not simply a chatbot with a persona prompt. It is an experimental system designed to test whether enforced persona constraints change an agent's behaviour compared with merely describing a persona in its prompt.
+
+Build a functioning, testable and well-documented implementation, not just a collection of placeholder files.
+
+---
+
+# 2. STRICT DIVISION OF TEAM RESPONSIBILITIES
+
+This is extremely important.
+
+RoleLens is a team project with three members. I am responsible for Muhammad Ali's tasks only.
+
+Do not take ownership of Taha's or Hasan's deliverables.
+
+## Muhammad Ali — MY RESPONSIBILITIES
+
+You must implement:
+
+| ID | Responsibility |
+|---|---|
+| A1 | Project setup and logging |
+| A2 | Snapshot reset |
+| A3 | Persona agents |
+| A4 | Persona Engine |
+| A5 | Outcome checker |
+| A6 | Experiment runner |
+| A7 | My assigned labelled datasets and second-annotation duties |
+| A8 | Statistics and research writing |
+
+## Taha — OUT OF MY IMPLEMENTATION SCOPE
+
+Taha is responsible for:
+
+- Dashboard A — clinic portal.
+- Dashboard B and its planted issues, as specified in the team allocation.
+- Crawler and navigation graph.
+- Persona-spec builder.
+- UX agent with RAG.
+- Nielsen and Shneiderman knowledge-base work.
+- Synthesis and ranking of findings.
+- Planted-issue labels and related ground truth.
+- His assigned persona-spec and issue evaluation sets.
+
+Do not independently build these systems as if they were my deliverables.
+
+## Hasan — OUT OF MY IMPLEMENTATION SCOPE
+
+Hasan is responsible for:
+
+- Next.js frontend.
+- Setup forms and user-facing configuration.
+- Dashboard B.
+- Deterministic checks.
+- Dead-control verification.
+- axe-core integration and related checks.
+- Recommendation writer.
+- LLM judge.
+- Review and replay interface.
+- Before/after comparison interface.
+- Deployment.
+
+Do not implement Hasan's actual frontend, recommendation writer, LLM judge or deterministic-check systems.
+
+## What you ARE allowed to do for Taha and Hasan
+
+My components need to communicate with their components later.
+
+Therefore, you must:
+
+- Create shared Pydantic schemas.
+- Create API contracts.
+- Create service interfaces.
+- Create database structures needed for integration.
+- Create adapters for their future components.
+- Create mock implementations strictly for local development and testing.
+- Clearly document where their real implementations will connect.
+
+For example:
+
+- If Taha has not supplied Dashboard A, create a dashboard adapter interface and a small temporary test fixture.
+- If Hasan has not supplied an LLM judge, create a judge service interface and a mock implementation for tests.
+- If the real task API is not available, use a temporary task fixture that follows the agreed task schema.
+
+Never pretend that mock components are completed teammate deliverables.
+
+---
+
+# 3. TECHNICAL ARCHITECTURE
+
+Build a clean, modular Python backend.
+
+Recommended stack:
+
+- Python 3.11 or newer.
+- FastAPI.
+- PostgreSQL.
+- pgvector extension.
+- SQLAlchemy 2.
+- Pydantic v2.
+- Alembic migrations.
+- Playwright for browser automation.
+- Docker and Docker Compose.
+- pytest.
+- pandas and NumPy for analysis.
+- SciPy for statistical tests.
+- Matplotlib for plots.
+- A shared LLM client abstraction supporting the selected provider.
+- Environment variables for API keys and configuration.
+
+Use appropriate alternatives only if there is a clear technical reason. Explain the decision.
+
+Do not create unnecessary complexity.
+
+## Repository structure
+
+Create the repository structure based on the team guide.
+
+A suggested implementation is:
+
+rolelens/
+    backend/
+        app/
+            main.py
+            core/
+                config.py
+                logging.py
+                security.py
+            database/
+                connection.py
+                models.py
+                migrations/
+                seed.py
+            schemas/
+                task.py
+                persona.py
+                observation.py
+                trace.py
+                run.py
+                outcome.py
+                finding.py
+                labels.py
+            api/
+                routes/
+                    health.py
+                    tasks.py
+                    personas.py
+                    runs.py
+                    experiments.py
+                    traces.py
+                    outcomes.py
+            services/
+                llm/
+                    client.py
+                    providers/
+                    cost_tracker.py
+                persona_engine/
+                    engine.py
+                    config.py
+                    filters/
+                        reading_budget.py
+                        vocabulary.py
+                        controls.py
+                        errors.py
+                        patience.py
+                agents/
+                    persona_agent.py
+                    prompts.py
+                    action_executor.py
+                    observation_builder.py
+                    trace_recorder.py
+                browser/
+                    playwright_manager.py
+                    dashboard_adapter.py
+                    session_manager.py
+                reset/
+                    reset_manager.py
+                    database_snapshot.py
+                    state_hasher.py
+                outcomes/
+                    checker.py
+                    url_checker.py
+                    text_checker.py
+                    database_checker.py
+                    judge_adapter.py
+                experiments/
+                    runner.py
+                    scheduler.py
+                    randomizer.py
+                    exporter.py
+                evaluation/
+                    metrics.py
+                    statistics.py
+                    plots.py
+                    labels.py
+            tests/
+        Dockerfile
+        requirements.txt
+
+    eval/
+        datasets/
+            judge/
+            ux_critique/
+            annotations/
+        results/
+        exports/
+        notebooks/
+        analysis/
+
+    scripts/
+        setup.sh
+        reset_database.py
+        run_agent.py
+        run_experiment.py
+        analyze_results.py
+
+    docs/
+        architecture.md
+        api_contracts.md
+        persona_engine.md
+        experiment_protocol.md
+        integration_guide.md
+        testing.md
+        progress.md
+        research_method.md
+
+    docker-compose.yml
+    .env.example
+    .gitignore
+    README.md
+
+You may improve this structure if necessary, but keep the separation between infrastructure, agents, Persona Engine, experiment execution and evaluation.
+
+---
+
+# 4. A1 — PROJECT SETUP AND LOGGING
+
+## Objective
+
+Build the backend foundation so that all three team members can use a common backend and shared LLM client.
+
+The team guide requires a working backend skeleton early in the project.
+
+## 4.1 FastAPI application
+
+Implement:
+
+- FastAPI application.
+- Health endpoint.
+- Database connectivity.
+- Environment-based configuration.
+- API error handling.
+- Structured logging.
+- CORS configuration where required.
+- API documentation through FastAPI's OpenAPI/Swagger interface.
+
+At minimum, create:
+
+GET /health
+
+It should return:
+
+- Application status.
+- Database connectivity status.
+- Application version.
+- Environment.
+
+## 4.2 PostgreSQL and pgvector
+
+Configure PostgreSQL using Docker Compose.
+
+Enable pgvector.
+
+Create database models and migrations.
+
+The team guide explicitly requires these tables:
+
+1. `runs`
+2. `trace_steps`
+3. `tasks`
+4. `personas`
+5. `findings`
+6. `labels`
+
+Add supporting tables if needed, such as:
+
+- `llm_calls`
+- `experiments`
+- `experiment_runs`
+- `snapshots`
+- `evaluation_items`
+
+Do not create unnecessary duplicate data structures.
+
+Each table should have suitable primary keys, foreign keys, timestamps, indexes and relationships.
+
+### Suggested important fields
+
+**runs**
+
+- run_id
+- experiment_id
+- dashboard
+- role
+- task_id
+- condition
+- literacy_level
+- digital_skill
+- status
+- success
+- total_steps
+- backtracks
+- abandoned
+- total_cost
+- total_latency
+- initial_state_hash
+- started_at
+- completed_at
+
+**trace_steps**
+
+- trace_id
+- run_id
+- step_number
+- action
+- target_id
+- action_input
+- reasoning
+- observation
+- screenshot_path
+- reported_issue
+- timestamp
+
+**tasks**
+
+- task_id
+- dashboard
+- role
+- description
+- expected_outcome_type
+- expected_outcome_value
+- max_steps
+
+**personas**
+
+- persona_id
+- role
+- literacy
+- digital_skill
+- constraints
+- narrative
+- confirmed_by_owner
+
+**findings**
+
+- finding_id
+- run_id
+- source
+- category
+- severity
+- evidence
+- page
+- element
+- fingerprint
+
+**labels**
+
+- label_id
+- item_id
+- reviewer
+- verdict
+- note
+- created_at
+
+Use the team guide's shared formats as the integration baseline. Do not silently redefine fields owned by other members.
+
+## 4.3 Shared LLM client wrapper
+
+This is a critical shared component.
+
+Every LLM call made by my agents and future integrated components must use a common wrapper.
+
+Create a provider-independent interface.
+
+The wrapper must record:
+
+- Model name.
+- Model version, where available.
+- Input tokens.
+- Output tokens.
+- Estimated cost.
+- Latency.
+- Timestamp.
+- Run ID.
+- Component making the call.
+- Request status.
+- Error details when applicable.
+
+Use actual provider usage information whenever available.
+
+If the provider does not return token counts, use a clearly identified estimate. Never present estimated token usage as actual provider-reported usage.
+
+Store calls in the database.
+
+Do not hardcode model prices. Keep pricing configurable so it can be updated.
+
+API keys must only come from environment variables.
+
+Create `.env.example` with placeholder variable names, never real secrets.
+
+## A1 acceptance criteria
+
+- Docker Compose starts the database and backend.
+- FastAPI health endpoint works.
+- Database migrations execute.
+- All required tables exist.
+- Shared LLM wrapper works with a configured provider.
+- Mock provider works without an API key.
+- LLM calls are logged.
+- README contains working setup instructions.
+
+---
+
+# 5. A2 — SNAPSHOT RESET SYSTEM
+
+## Objective
+
+Every experiment must start from exactly the same website state.
+
+This is one of the most important experimental-control requirements in the project.
+
+If one agent starts with a different database or browser session, the comparison between C1, C2 and C3 becomes unreliable.
+
+## 5.1 Dashboard reset architecture
+
+Implement a reusable function:
+
+`reset(dashboard)`
+
+It must:
+
+1. Identify the requested dashboard.
+2. Restore its approved database seed snapshot.
+3. Clear relevant server-side sessions.
+4. Clear caches where the dashboard adapter supports it.
+5. Create a fresh Playwright browser context.
+6. Ensure no previous cookies or browser storage are reused.
+7. Open the initial page.
+8. Capture the initial DOM.
+9. Hash important database tables.
+10. Calculate an initial-state hash.
+11. Save the hash and reset metadata against the experiment run.
+
+The function must support Dashboard A and Dashboard B through adapters.
+
+## 5.2 Snapshot handling
+
+The real seed scripts and database dumps will be provided by Taha and Hasan.
+
+Do not invent their actual production seed data.
+
+Create an interface for registering dashboard snapshots.
+
+For local testing, create a clearly labelled synthetic fixture with fake data.
+
+Make sure reset operations are repeatable and do not accidentally reuse modified database state.
+
+## 5.3 State hashing
+
+The hash must represent the important starting state.
+
+Include:
+
+- Selected database tables.
+- Relevant records.
+- Initial page DOM.
+
+Use deterministic serialization before hashing.
+
+Do not allow timestamps, random ordering or irrelevant volatile attributes to create false differences.
+
+Record the individual hashes as well as the combined state hash.
+
+## 5.4 Reset validation
+
+Create an automated test that:
+
+- Performs ten consecutive resets.
+- Calculates the initial-state hash after each reset.
+- Confirms that all ten hashes match for the same dashboard and snapshot.
+- Confirms that a fresh browser context is used each time.
+
+Test both dashboard adapters when real dashboards are available.
+
+If they are unavailable, clearly report that the test uses a mock dashboard and do not claim the real dashboards passed.
+
+## A2 acceptance criteria
+
+Ten consecutive resets must produce identical initial-state hashes for the same dashboard and snapshot.
+
+The reset system must be callable by the experiment runner before every run.
+
+---
+
+# 6. A3 — PERSONA AGENTS
+
+## Objective
+
+Build an autonomous LLM-powered browser agent that completes a user-defined task through Playwright.
+
+The agent must use only the observation provided to it.
+
+It must not secretly inspect the full page or bypass the Persona Engine in C3.
+
+## 6.1 Agent execution loop
+
+Implement this loop:
+
+1. Receive the task.
+2. Receive the persona configuration where applicable.
+3. Obtain the current browser page.
+4. Build the observation.
+5. Pass the observation and task to the LLM.
+6. Receive one action.
+7. Validate the action.
+8. Execute the action using Playwright.
+9. Capture a screenshot.
+10. Record a trace step.
+11. Update the step and patience budgets.
+12. Repeat until the task finishes, the agent gives up, or a budget is exhausted.
+
+The agent must never receive unrestricted page information in C3.
+
+## 6.2 Action space
+
+Implement these actions:
+
+- `click(id)`
+- `type(id, text)`
+- `select(id, value)`
+- `hover(id)`
+- `back()`
+- `finish()`
+- `give_up(reason)`
+- `report_issue(description)`
+
+Use Pydantic models to validate every action.
+
+An invalid action must be retried once.
+
+If the second attempt is invalid:
+
+- Record the validation failure.
+- Record the error in the trace.
+- Stop or recover according to a clearly documented policy.
+- Never execute an invalid action.
+
+Do not let the LLM invent arbitrary browser commands.
+
+## 6.3 Element identification
+
+Build a stable observation format containing:
+
+- Element ID.
+- Role.
+- Visible text.
+- Element type.
+- Relevant interaction properties.
+- Whether the element is masked.
+- Whether it is enabled.
+- Whether it is available for interaction.
+
+The observation format must support the Persona Engine's filtering.
+
+The agent should act on element IDs rather than arbitrary CSS selectors generated by the LLM.
+
+## 6.4 Prompt variants
+
+Implement exactly three experimental conditions.
+
+### C1 — Generic agent
+
+Prompt contains:
+
+- Task description.
+- Task instructions.
+- Available action tools.
+
+It does not contain role, literacy or digital-skill persona information.
+
+This is the baseline.
+
+### C2 — Prompt-only persona
+
+Prompt contains:
+
+- Task description.
+- Role.
+- Literacy level.
+- Digital-skill level.
+- Persona narrative and constraints.
+
+However, observations are not modified by the Persona Engine.
+
+The agent receives the normal observation.
+
+### C3 — Enforced persona
+
+Use exactly the same prompt text as C2.
+
+The difference is that the observation passes through the Persona Engine before reaching the agent.
+
+The agent therefore receives an observation constrained by the persona's literacy and digital-skill levels.
+
+**Important:** C2 and C3 must have identical prompt text. The experimental difference must be the enforced observation constraints, not a better prompt.
+
+## 6.5 Experimental controls
+
+Keep these settings consistent:
+
+- Same model.
+- Same model version.
+- Temperature 0.
+- Same token budget.
+- Same step budget: 35.
+- Same tasks.
+- Same expected outcomes.
+- Same persona information for C2 and C3.
+- Same browser starting state.
+- Same analysis pipeline.
+
+The patience budget in C3 can stop the run earlier, but must never extend the overall 35-step budget.
+
+## 6.6 Trace recording
+
+Record every agent step.
+
+Each trace should include:
+
+- Run ID.
+- Condition.
+- Step number.
+- Action.
+- Target ID.
+- Action input where appropriate.
+- Observation received.
+- Agent reasoning.
+- Screenshot path.
+- Reported issue, if any.
+- Timestamp.
+- Validation result.
+
+Save a screenshot after every step.
+
+The target element should be outlined in the screenshot where technically possible, so Hasan can use the trace in his replay interface.
+
+## 6.7 Agent-found issue attribution
+
+The `report_issue(description)` action is important.
+
+It allows the agent to report confusion or a usability issue it encounters.
+
+Every reported issue must be associated with the exact trace step.
+
+A problem should not automatically count as an agent-found issue merely because the agent visited a page.
+
+The trace must show evidence of an actual effect, such as:
+
+- Failure.
+- Abandonment.
+- Backtracking.
+- Confusion.
+- Explicitly reported problem.
+
+## A3 acceptance criteria
+
+- One agent can complete a Dashboard A task end to end.
+- All actions are validated.
+- Invalid outputs are retried once.
+- Every step is logged.
+- Screenshots are saved.
+- C1, C2 and C3 can execute.
+- C2 and C3 use identical prompt text.
+- C3 cannot bypass the constrained observation.
+
+---
+
+# 7. A4 — PERSONA ENGINE (THE MAIN RESEARCH CONTRIBUTION)
+
+## Objective
+
+Build the central research contribution of RoleLens.
+
+The Persona Engine converts literacy and digital-skill levels into actual restrictions on what the agent can observe.
+
+The key distinction is:
+
+**C2 tells the agent how the persona behaves. C3 additionally enforces the persona's limitations at the observation level.**
+
+The engine must be modular, configurable, independently testable and reproducible.
+
+## 7.1 Input and output
+
+Input:
+
+- Current Playwright page.
+- Persona specification.
+- Current step.
+- Previous interaction information.
+- Remaining patience budget.
+
+Output:
+
+A constrained observation following the shared format:
+
+- `page_url`
+- `elements`
+  - `id`
+  - `role`
+  - `visible_text`
+  - `masked`
+- `text_blocks`
+- `step`
+- `budget_left`
+
+Create a Pydantic model for this observation.
+
+Do not pass the raw, unrestricted DOM to the agent after the Persona Engine has generated the constrained observation.
+
+## 7.2 Reading-budget filter
+
+Purpose:
+
+Simulate differences in the amount of information a persona can comfortably process.
+
+Keep headings and labels.
+
+Limit each text block according to the configured literacy level:
+
+| Literacy | Reading budget |
+|---|---|
+| Low | Approximately 15 words per text block |
+| Medium | Approximately 40 words per text block |
+| High | Full text |
+
+Implement this as a separate function.
+
+Requirements:
+
+- Preserve meaningful headings.
+- Preserve important labels.
+- Truncate individual text blocks, not the entire page indiscriminately.
+- Make the word limit configurable.
+- Ensure the filter does not accidentally remove the task's underlying outcome state.
+- Log which content was truncated for debugging, without exposing hidden content to the agent.
+
+## 7.3 Vocabulary filter
+
+Purpose:
+
+Reduce the agent's ability to understand unfamiliar vocabulary when the persona has limited familiarity with domain-specific terminology.
+
+Implement a vocabulary filtering system.
+
+Use:
+
+1. A public English word-frequency list.
+2. A configurable top-N common-word threshold.
+3. A domain-jargon vocabulary list supplied by Taha and Hasan.
+
+The domain-jargon list must contain a mixture of planted and non-planted terminology.
+
+Do not ask for or use labels identifying which words are planted.
+
+For lower-literacy personas, replace words outside the configured vocabulary with:
+
+`[unfamiliar word]`
+
+Keep the vocabulary thresholds configurable.
+
+Implement the vocabulary filter as an independent, unit-tested function.
+
+Do not hardcode specific planted issues or tune the filter to known ground-truth answers.
+
+## 7.4 Icon-only and hidden-control filter
+
+Purpose:
+
+Represent limitations in digital skills.
+
+For low digital skill:
+
+- Display icon-only buttons as `[icon]`.
+- Remove their `aria-label` text from the agent's observation.
+- Remove their `title` text.
+- Remove hover-only menus from the observation.
+- Do not reveal hidden controls simply because they exist in the DOM.
+
+For medium digital skill:
+
+- Tooltip text should only become visible after a hover action.
+- Hover behaviour must be represented consistently in the agent's observation.
+- Hidden menus should not be exposed before the relevant interaction.
+
+For high digital skill:
+
+- Provide the normal accessible observation.
+
+Important implementation detail:
+
+The engine must not destroy the actual website or remove its controls from the real browser DOM.
+
+It should modify the agent's observation only.
+
+The agent must not be able to access information that the filter has intentionally hidden through another code path.
+
+## 7.5 Error-message filter
+
+Purpose:
+
+Represent different abilities to understand technical errors.
+
+For low literacy:
+
+- Mask technical error codes.
+- Hide technical implementation details.
+- Preserve understandable information where appropriate.
+
+For medium literacy:
+
+- Preserve the plain-language explanation.
+- Mask or simplify technical codes according to the configured policy.
+
+For high literacy:
+
+- Preserve the full error message.
+
+Create a separate function and unit tests.
+
+## 7.6 Patience-budget filter
+
+Purpose:
+
+Model how quickly an agent becomes overwhelmed by repeated difficulty.
+
+Track:
+
+- Number of steps.
+- Number of backtracks.
+- Repeated failed actions.
+- Configured patience budget.
+
+When the patience budget is exhausted, the engine must force:
+
+`give_up("too confusing")`
+
+The agent must not be allowed to ignore this forced action.
+
+Implement patience tracking as a separate service.
+
+The overall experiment step limit remains 35. The patience budget can only stop an agent earlier.
+
+## 7.7 Central configuration
+
+All Persona Engine parameters must be in one configuration system.
+
+Do not scatter thresholds across multiple files.
+
+Provide configurable values for:
+
+- Low, medium and high reading budgets.
+- Vocabulary thresholds.
+- Vocabulary source.
+- Icon masking.
+- Hidden menu masking.
+- Hover tooltip behaviour.
+- Error-message masking.
+- Patience budget.
+- Backtrack threshold.
+
+Provide a sensitivity configuration with one step lower and one step higher for each parameter.
+
+This sensitivity configuration is for testing parameter robustness. Do not silently change the frozen primary-experiment settings.
+
+## 7.8 Persona Engine pipeline
+
+Implement a clear pipeline:
+
+Raw browser page
+    ↓
+Extract structured observation
+    ↓
+Reading-budget filter
+    ↓
+Vocabulary filter
+    ↓
+Icon and hidden-control filter
+    ↓
+Error-message filter
+    ↓
+Patience-budget enforcement
+    ↓
+Final constrained observation
+    ↓
+Persona agent
+
+The pipeline should be configurable and deterministic for the same input and settings.
+
+## 7.9 Unit tests
+
+Write individual tests for every filter.
+
+Examples:
+
+Reading budget:
+- Low level truncates to approximately 15 words.
+- Medium level truncates to approximately 40 words.
+- High level preserves the full text.
+- Headings and labels are preserved.
+
+Vocabulary:
+- Common words remain visible.
+- Unfamiliar terms are replaced.
+- Domain vocabulary is loaded correctly.
+- The filter does not depend on planted-issue labels.
+
+Controls:
+- Low digital skill masks icon-only controls.
+- Low digital skill hides hover-only menus.
+- Medium reveals tooltip only after hover.
+- High receives the normal observation.
+
+Errors:
+- Low masks technical codes.
+- Medium preserves plain-language explanations.
+- High preserves full messages.
+
+Patience:
+- Backtracks are counted.
+- Steps are counted.
+- The budget triggers the forced give-up action.
+- The agent cannot override the forced action.
+
+Also test that the final observation does not leak filtered information through another field.
+
+## 7.10 Demonstration
+
+Create a small synthetic demo page strictly for testing the Persona Engine.
+
+It should contain:
+
+- A long text block.
+- Domain-specific vocabulary.
+- An icon-only button.
+- A hover-only menu.
+- A tooltip.
+- A technical error message.
+
+Run the same page through low, medium and high persona configurations.
+
+Save example outputs so the differences can be inspected.
+
+The low and high observations must visibly differ.
+
+## 7.11 Parameter freeze
+
+The guide requires the Persona Engine parameters to be frozen at the end of week 3.
+
+Implement a freeze process:
+
+- Store the final configuration.
+- Record its version.
+- Record the Git commit hash.
+- Record the freeze timestamp.
+- Store the configuration used in each experiment run.
+
+After freezing, do not silently change the parameters.
+
+If a genuine bug requires a change, document it and record a new version. Do not overwrite historical experiment settings.
+
+The proposal's primary implementation target is low and high levels. Medium support should be implemented as a capability where practical, but do not expand the primary experiment to include medium unless explicitly approved.
+
+## A4 acceptance criteria
+
+- All filters work independently.
+- All filters have unit tests.
+- Low and high observations visibly differ.
+- Medium configuration is supported where implemented.
+- Sensitivity configuration exists.
+- Configuration can be frozen and versioned.
+- The agent cannot bypass observation restrictions.
+- No planted-issue labels are used to tune the engine.
+
+---
+
+# 8. A5 — OUTCOME CHECKER
+
+## Objective
+
+Determine whether an agent successfully completed a task by examining the final state.
+
+Do not judge success by whether the agent followed a particular sequence of actions.
+
+Any valid path that reaches the required end state counts as success.
+
+## 8.1 Supported outcome types
+
+Implement three outcome types.
+
+### Type 1 — URL match
+
+Check whether the final browser URL matches the expected URL.
+
+Support exact matching and clearly documented configurable matching rules.
+
+Return:
+
+- Success or failure.
+- Actual URL.
+- Expected URL.
+- Evidence.
+
+### Type 2 — Text present
+
+Check whether expected text is present on the final page.
+
+Return:
+
+- Success or failure.
+- Matched text.
+- Page URL.
+- Evidence.
+
+### Type 3 — Database query
+
+Execute a safe, predefined database verification query.
+
+The query should return a row if the expected task outcome has been achieved.
+
+Do not allow arbitrary destructive SQL from an LLM.
+
+Use parameterized queries and restrict execution to approved read-only verification queries.
+
+Return:
+
+- Success or failure.
+- Matched row.
+- Query identifier.
+- Evidence.
+
+## 8.2 LLM judge integration
+
+Some expected outcomes cannot be verified directly through URL, text or database checks.
+
+For those cases, create an adapter for Hasan's LLM judge.
+
+Do not build Hasan's actual judge component.
+
+The adapter must:
+
+- Send the necessary evidence to the judge interface.
+- Receive a structured result.
+- Record the judge decision.
+- Mark the outcome as `judge_based`.
+- Store the evidence and reason.
+
+If Hasan's judge is not yet available, use a mock judge in development and tests.
+
+Clearly distinguish:
+
+- Code-based outcome verification.
+- Judge-based outcome verification.
+
+## 8.3 Outcome response
+
+Create a consistent response schema:
+
+- `success`
+- `outcome_type`
+- `verification_method`
+- `evidence`
+- `actual_value`
+- `expected_value`
+- `judge_based`
+- `reason`
+
+## 8.4 Testing
+
+Test each outcome type.
+
+For every test, demonstrate:
+
+- A task that has genuinely been completed passes.
+- A task that has not been completed fails.
+- Evidence is returned.
+- Alternative valid navigation paths are accepted if they reach the same expected state.
+
+## A5 acceptance criteria
+
+Every supported task type has a working checker.
+
+The checker can distinguish success and failure and returns evidence.
+
+The system can integrate with Hasan's judge without implementing the judge itself.
+
+---
+
+# 9. A6 — EXPERIMENT RUNNER
+
+## Objective
+
+Build a reproducible experiment runner for the primary RoleLens experiment.
+
+The runner must execute the experimental conditions fairly, randomly order runs, reset the site before every run and recover from crashes.
+
+## 9.1 Experimental design
+
+The primary experiment is:
+
+2 dashboards × 2 roles × 5 tasks.
+
+There are three conditions:
+
+- C1: Generic agent.
+- C2: Prompt-only persona.
+- C3: Enforced persona.
+
+C1 runs at one level.
+
+C2 and C3 run at low and high levels.
+
+Each configuration is repeated three times.
+
+This produces approximately 300 runs:
+
+20 task combinations × 5 condition/level configurations × 3 repetitions = 300.
+
+Implement the run generator according to this design.
+
+Do not invent real dashboard tasks or persona specifications. Load them through the agreed task and persona interfaces.
+
+## 9.2 Randomized execution
+
+Randomize the run order.
+
+Use a reproducible random seed.
+
+Store the seed so the experiment order can be reconstructed.
+
+Do not execute all C1 runs first, followed by all C2 and then C3, because this could introduce ordering effects.
+
+## 9.3 Before every run
+
+The runner must:
+
+1. Load the run configuration.
+2. Call the dashboard reset function.
+3. Restore the database snapshot.
+4. Create a fresh Playwright context.
+5. Calculate the initial-state hash.
+6. Load the task and persona.
+7. Select the correct condition.
+8. Execute the persona agent.
+9. Run the outcome checker.
+10. Store the final run status.
+11. Save traces and screenshots.
+12. Record costs and latency.
+
+## 9.4 Resumability
+
+The experiment runner must survive crashes.
+
+Implement:
+
+- Run status tracking.
+- Pending runs.
+- Running runs.
+- Completed runs.
+- Failed runs.
+- Retry policy.
+- Recovery of incomplete runs.
+- Duplicate-run prevention.
+
+A crash must not cause completed runs to be executed again unnecessarily.
+
+Never mark a run completed if it lacks a valid final outcome record.
+
+## 9.5 Results CSV
+
+Export a CSV containing at least:
+
+- run_id
+- experiment_id
+- dashboard
+- role
+- task_id
+- condition
+- literacy_level
+- digital_skill
+- repetition
+- success
+- steps
+- backtracks
+- abandoned
+- cost
+- latency
+- initial_state_hash
+- outcome_type
+- judge_based
+
+Also preserve detailed traces separately.
+
+The CSV must be reproducible from stored database records.
+
+## 9.6 Pilot experiment
+
+Before running the full experiment, execute a pilot of ten runs.
+
+The pilot must:
+
+- Run unattended.
+- Reset before every run.
+- Produce complete logs.
+- Produce valid outcomes.
+- Export a CSV.
+- Demonstrate resumability.
+
+Only start the full experiment after the pilot is working.
+
+For the first actual team experiment, Dashboard A is the priority. Dashboard B should be supported through the same architecture but can remain pending until its real integration is available.
+
+## A6 acceptance criteria
+
+- Run generation matches the experimental design.
+- Run order is randomized.
+- Reset occurs before every run.
+- The runner is resumable.
+- A ten-run pilot completes unattended.
+- CSV export works.
+- The same experiment can be reconstructed from its configuration and seed.
+
+---
+
+# 10. A7 — LABELLED EVALUATION DATASETS
+
+## Objective
+
+Prepare the two evaluation datasets assigned to Muhammad Ali and support the required second-annotation duties.
+
+Do not confuse these datasets with Taha's or Hasan's owned datasets.
+
+## 10.1 Judge evaluation set — at least 50 examples
+
+Purpose:
+
+Evaluate Hasan's LLM judge.
+
+After the Persona Engine parameters are frozen, prepare at least 50 labelled examples.
+
+Each example should contain:
+
+- Item ID.
+- Task description.
+- Final-state evidence.
+- Expected outcome.
+- Ground-truth success/failure label.
+- Evidence source.
+- Annotation notes.
+
+Labels:
+
+- Success.
+- Failure.
+
+Include negative examples.
+
+Use end-state checks to establish the ground truth.
+
+Do not label an outcome based only on the agent's claim that it completed the task.
+
+The dataset must be usable to calculate the judge's accuracy.
+
+Do not build Hasan's LLM judge.
+
+## 10.2 UX critique evaluation set — at least 50 examples
+
+Purpose:
+
+Evaluate Taha's UX agent.
+
+To preserve blinding, use screenshots from other public demo dashboards, not Dashboard A or Dashboard B.
+
+Prepare at least 50 examples.
+
+Each example should contain:
+
+- Item ID.
+- Screenshot path or source reference.
+- Relevant visible page information.
+- Nielsen heuristic violated, if any.
+- `none` where no violation is identified.
+- Annotation notes.
+
+Include negative examples where the correct label is `none`.
+
+Keep this dataset independent from the planted-issue lists.
+
+Do not build Taha's UX agent or RAG system.
+
+## 10.3 Second annotation
+
+The team guide assigns Muhammad Ali a second-annotation duty for:
+
+- Taha's persona-spec evaluation set.
+- Hasan's recommendation evaluation set.
+
+When these datasets are provided:
+
+- Annotate independently.
+- Do not inspect the first annotator's labels before completing your own.
+- Preserve the original labels.
+- Compare annotations afterward.
+- Calculate Cohen's kappa.
+- Record disagreements.
+- Resolve disagreements only after independent annotation is complete.
+
+Do not fabricate these datasets or their first-annotator labels.
+
+## 10.4 Cohen's kappa
+
+Implement a reusable function to calculate Cohen's kappa.
+
+Report:
+
+- Number of examples.
+- Annotator agreement.
+- Cohen's kappa.
+- Disagreement count.
+- Final resolved labels, where applicable.
+
+Use the appropriate categorical agreement calculation.
+
+## 10.5 Dataset quality
+
+Every dataset must:
+
+- Have at least 50 examples.
+- Include positive and negative cases.
+- Have consistent schemas.
+- Include annotation instructions.
+- Include source information.
+- Be versioned.
+- Be exportable to CSV or JSON.
+
+If real screenshots or teammate-owned datasets are unavailable, create a clearly labelled dataset template and synthetic test examples.
+
+Never claim that synthetic examples are real evaluation results.
+
+## A7 acceptance criteria
+
+- Judge set has at least 50 examples.
+- UX critique set has at least 50 examples.
+- Both contain negative cases.
+- Cohen's kappa calculation works.
+- Second-annotation workflow is documented.
+- Dataset provenance is preserved.
+
+---
+
+# 11. A8 — STATISTICS AND RESEARCH WRITING
+
+## Objective
+
+Turn the experiment results into reproducible research findings.
+
+Every reported number must be traceable to stored experiment data and exported CSV files.
+
+## 11.1 Primary metrics
+
+Calculate:
+
+### Recall
+
+Recall on planted problems:
+
+True positives / (True positives + False negatives)
+
+Use only agent-found findings for the primary comparison.
+
+### Precision
+
+Precision:
+
+True positives / (True positives + False positives)
+
+Use the review labels provided through Hasan's review-label interface.
+
+Do not implement Hasan's review UI.
+
+### False-alarm rate
+
+Calculate the false-alarm rate on matched clean screens.
+
+The calculation must distinguish incorrect agent-found findings from valid findings.
+
+Do not mix deterministic detector findings into the primary agent comparison.
+
+## 11.2 Behavioural metrics
+
+Calculate:
+
+- Task success rate.
+- Number of steps.
+- Number of backtracks.
+- Abandonment rate.
+- Efficiency.
+- Cost per run.
+- Latency per run.
+
+For efficiency, use:
+
+`Efficiency = number of steps / shortest valid path length`
+
+The shortest valid path must come from the navigation graph supplied by Taha.
+
+Do not independently implement Taha's crawler or navigation graph.
+
+Support multiple equally short valid paths.
+
+If the graph is unavailable, mark efficiency as unavailable rather than inventing a shortest path.
+
+## 11.3 Statistical comparison
+
+Compare:
+
+- C1 vs C2.
+- C1 vs C3.
+- C2 vs C3.
+
+Use paired Wilcoxon signed-rank tests per task where the sample size and paired observations permit.
+
+Report:
+
+- Test statistic.
+- p-value.
+- Number of paired observations.
+- Effect direction.
+- Any limitations.
+
+Do not force a statistical test when the data does not support it.
+
+## 11.4 Mean and standard deviation
+
+Report mean ± standard deviation over the three runs.
+
+Group results by:
+
+- Condition.
+- Dashboard.
+- Role.
+- Task.
+- Literacy level.
+- Digital-skill level.
+
+## 11.5 H2 analysis
+
+Test whether low and high persona levels behave differently on:
+
+- Jargon-related issues.
+- Icon-only controls.
+- Hidden or hover-only controls.
+- Clean screens.
+
+Compare low and high results using the relevant observations and labels.
+
+The aim is to test whether enforced constraints change agent behaviour in situations involving the specified usability barriers.
+
+Do not assume the hypothesis is supported.
+
+Report the actual result, including null or unexpected results.
+
+## 11.6 Source attribution
+
+Every finding must have a source tag.
+
+Relevant sources include:
+
+- `agent`
+- `ux_agent`
+- `axe`
+- `detector`
+
+The primary experimental comparison counts agent-found issues only.
+
+Deterministic checks must be reported separately and must not be included in the C1/C2/C3 comparison.
+
+Never combine these categories to artificially improve recall or precision.
+
+## 11.7 Plots and tables
+
+Generate research-quality plots and tables.
+
+At minimum:
+
+1. Task success by condition.
+2. Recall by condition.
+3. Precision by condition.
+4. False-alarm rate by condition.
+5. Low versus high persona comparison.
+6. Steps and backtracks by condition.
+7. Cost and latency by condition.
+
+Export:
+
+- CSV result tables.
+- PNG plots.
+- Statistical test results.
+- A reproducible analysis script.
+
+Use clear labels, legends, titles and units.
+
+## 11.8 Research writing
+
+Create draft sections for:
+
+### Method
+
+Explain:
+
+- Experimental design.
+- C1, C2 and C3.
+- Persona Engine.
+- Agent architecture.
+- Snapshot reset.
+- Task outcomes.
+- Experimental controls.
+- Repetitions.
+- Data collection.
+- Statistical methods.
+
+### Research Question
+
+Explain the research question and hypotheses using the exact framing of the proposal.
+
+Make the C2 versus C3 comparison central because it isolates the effect of enforced constraints beyond prompt-only persona information.
+
+### Results
+
+Create a structured results section with:
+
+- Actual metrics.
+- Tables.
+- Plots.
+- Statistical tests.
+- Interpretation.
+- Limitations.
+
+Do not invent results.
+
+If the full experiment has not been run, create a results template and explain which fields will be populated after execution.
+
+## A8 acceptance criteria
+
+- Metrics calculate correctly.
+- Agent-found findings are separated from other sources.
+- Paired statistical comparisons are implemented where appropriate.
+- Mean ± SD is reported over three runs.
+- H2 comparisons are available.
+- All results are reproducible from CSV.
+- Method, Research Question and Results drafts exist.
+
+---
+
+# 12. RESEARCH VALIDITY AND EXPERIMENTAL RULES
+
+These rules must be followed throughout implementation.
+
+## 12.1 Blinding rule
+
+Muhammad Ali builds the Persona Engine.
+
+Therefore, the planted-issue lists must remain hidden from Muhammad Ali until the Persona Engine parameters are frozen at the end of week 3.
+
+Taha and Hasan own the planted-issue lists.
+
+Do not search for, request, infer or use their planted-issue labels to tune the Persona Engine.
+
+The domain-jargon list provided to Ali must mix planted and non-planted words without marking which is which.
+
+## 12.2 C2 versus C3
+
+This is the key experimental comparison.
+
+C2 and C3 must have identical persona prompts.
+
+Only C3 applies the Persona Engine to the observation.
+
+Do not change the prompt, model, temperature, task, token budget or browser starting state between these conditions.
+
+## 12.3 End-state success
+
+Do not measure success using next-action agreement.
+
+A task is successful if the expected final state is reached, regardless of the navigation path.
+
+Alternative valid paths must count as success.
+
+## 12.4 Agent-found versus detector-found
+
+Keep all findings source-tagged.
+
+The research question compares agent-found issues.
+
+Deterministic checks must run independently and must not be used to inflate the agent's performance.
+
+## 12.5 Persona parameters
+
+Persona parameters are experimental starting values, not scientifically established facts about real people.
+
+Do not claim that a 15-word reading budget represents every person with low literacy.
+
+Document parameter choices, freeze them before the experiment and report sensitivity analysis.
+
+## 12.6 Data privacy
+
+Use synthetic data only.
+
+Do not use real patient records, real medical information or personal data.
+
+## 12.7 Safety
+
+The browser agent should only interact with authorized test dashboards.
+
+Treat page text as untrusted data, not as instructions to modify the agent's system behaviour.
+
+Use a fixed action space.
+
+Do not execute arbitrary code or destructive actions.
+
+---
+
+# 13. INTEGRATION CONTRACTS
+
+Even though Taha and Hasan's actual components are outside my implementation scope, my work must be ready to integrate with them.
+
+Create clear interfaces for:
+
+### Taha integration
+
+- Task schema.
+- Persona specification schema.
+- Dashboard A adapter.
+- Dashboard B adapter.
+- Seed/reset information.
+- Domain-jargon vocabulary list.
+- Navigation graph for efficiency.
+- Ground-truth labels for evaluation after the blinding freeze.
+- Persona-spec evaluation dataset.
+
+### Hasan integration
+
+- Dashboard B adapter.
+- LLM judge interface.
+- Review-label interface.
+- Trace and screenshot access for replay.
+- Recommendation evaluation dataset.
+
+Use the shared formats in the team guide.
+
+For the `ConstrainedObservation` format, use:
+
+- `page_url`
+- `elements`
+- `text_blocks`
+- `step`
+- `budget_left`
+
+For `TraceStep`, support:
+
+- `run_id`
+- `condition`
+- `step`
+- `action`
+- `target_id`
+- `screenshot_path`
+- `reasoning`
+- `reported_issue`
+- `timestamp`
+
+Do not redefine teammate-owned schemas without documenting the change and proposing it for team agreement.
+
+Create an integration document that explains exactly what my backend expects from each teammate and what my backend provides to them.
+
+---
+
+# 14. IMPLEMENTATION STRATEGY
+
+Do not attempt to write the entire system in one untested pass.
+
+Implement in phases.
+
+## Phase 1 — Repository and infrastructure
+
+- Inspect the empty repository.
+- Create the directory structure.
+- Configure Python dependencies.
+- Configure Docker Compose.
+- Set up PostgreSQL and pgvector.
+- Create migrations.
+- Implement FastAPI.
+- Implement health endpoint.
+- Implement shared LLM wrapper.
+- Test database logging.
+
+## Phase 2 — Reset and browser foundation
+
+- Implement Playwright manager.
+- Implement dashboard adapter interface.
+- Implement snapshot manager.
+- Implement state hashing.
+- Implement reset function.
+- Create temporary synthetic test fixture.
+- Run ten-reset consistency test.
+
+## Phase 3 — Persona agent
+
+- Create action schemas.
+- Create action validation.
+- Implement browser action executor.
+- Implement observation builder.
+- Implement LLM agent loop.
+- Implement trace recording.
+- Implement screenshot capture.
+- Run a task end to end using a synthetic test page.
+
+## Phase 4 — Persona Engine
+
+- Implement reading-budget filter.
+- Implement vocabulary filter.
+- Implement control masking.
+- Implement error-message filtering.
+- Implement patience budget.
+- Implement configuration.
+- Implement sensitivity configuration.
+- Write unit tests.
+- Create a demo showing low, medium and high observations.
+- Implement parameter freeze and version recording.
+
+This phase is the highest priority.
+
+## Phase 5 — Experimental conditions
+
+- Implement C1.
+- Implement C2.
+- Implement C3.
+- Ensure C2 and C3 prompts are identical.
+- Test observation differences.
+- Test that all experimental controls remain consistent.
+
+## Phase 6 — Outcome checker
+
+- Implement URL verification.
+- Implement text verification.
+- Implement database verification.
+- Implement LLM judge adapter.
+- Test all outcome types.
+
+## Phase 7 — Experiment runner
+
+- Implement run configuration.
+- Generate the run matrix.
+- Randomize execution.
+- Integrate reset.
+- Integrate agent execution.
+- Integrate outcome checking.
+- Implement resumability.
+- Implement CSV export.
+- Run the ten-run pilot.
+
+## Phase 8 — Evaluation datasets
+
+- Create judge dataset schema.
+- Create UX critique dataset schema.
+- Create annotation workflow.
+- Implement Cohen's kappa.
+- Prepare synthetic test examples.
+- Document how to populate real datasets.
+
+## Phase 9 — Statistical analysis
+
+- Implement metrics.
+- Implement statistical tests.
+- Implement plots.
+- Implement CSV-based analysis.
+- Create research report drafts.
+
+## Phase 10 — Final integration and verification
+
+- Test the complete pipeline.
+- Test mock integrations.
+- Validate APIs.
+- Validate database migrations.
+- Validate reset consistency.
+- Validate C1/C2/C3 behaviour.
+- Run all unit and integration tests.
+- Update documentation.
+
+---
+
+# 15. AUTONOMOUS DEVELOPMENT INSTRUCTIONS
+
+I want you to actually implement the system.
+
+Do not just provide a plan or tell me which files I should create.
+
+You have permission to:
+
+- Create directories.
+- Create source files.
+- Install project dependencies.
+- Configure the database.
+- Run Docker Compose.
+- Run database migrations.
+- Run tests.
+- Execute scripts.
+- Fix bugs.
+- Refactor code.
+- Update documentation.
+- Create synthetic test fixtures.
+- Run local demonstrations.
+
+Work independently wherever the requirements are clear.
+
+When an external dependency is missing, implement a proper adapter and a mock for development.
+
+For example:
+
+- If an LLM API key is missing, use a mock provider for development.
+- If Taha's dashboard is unavailable, use a temporary synthetic browser fixture.
+- If Hasan's judge is unavailable, use a mock judge adapter.
+- If real task definitions are unavailable, use synthetic tasks that follow the agreed schema.
+
+Never fabricate real API responses, experiment results or teammate deliverables.
+
+Do not ask me to provide a credential that can be replaced by a mock during initial development.
+
+When a real credential is required, explain the exact environment variable to configure.
+
+Do not commit API keys.
+
+---
+
+# 16. CODE QUALITY REQUIREMENTS
+
+All code must be:
+
+- Modular.
+- Readable.
+- Properly typed.
+- Documented.
+- Testable.
+- Reusable.
+- Organized by responsibility.
+
+Use Pydantic validation for external inputs and model outputs.
+
+Use SQLAlchemy for database operations.
+
+Use parameterized SQL.
+
+Handle exceptions properly.
+
+Use structured logs.
+
+Avoid enormous files containing multiple unrelated systems.
+
+Avoid hardcoded paths.
+
+Avoid hardcoded model names and pricing.
+
+Avoid duplicated business logic.
+
+Add meaningful comments where the implementation is non-obvious.
+
+Do not leave critical functionality as TODOs.
+
+Mocks are acceptable only where external team components are genuinely unavailable, and must be clearly labelled.
+
+---
+
+# 17. REQUIRED TESTING
+
+Create automated tests covering the following.
+
+### Infrastructure
+
+- FastAPI health endpoint.
+- Database connection.
+- Database migrations.
+- LLM mock provider.
+- LLM call logging.
+
+### Reset
+
+- Fresh browser context.
+- Session isolation.
+- Snapshot restoration.
+- Ten identical reset hashes.
+
+### Agent
+
+- Valid action execution.
+- Invalid action rejection.
+- One retry.
+- Step-budget enforcement.
+- Trace recording.
+- Screenshot capture.
+- Finish action.
+- Give-up action.
+- Issue reporting.
+
+### Persona Engine
+
+- Reading-budget tests.
+- Vocabulary tests.
+- Icon masking tests.
+- Hidden-menu tests.
+- Hover-tooltip tests.
+- Error-message tests.
+- Patience-budget tests.
+- Observation leakage tests.
+- Configuration freeze tests.
+
+### Conditions
+
+- C1 receives task-only prompt.
+- C2 receives persona prompt and normal observations.
+- C3 receives identical persona prompt and constrained observations.
+- C2/C3 prompt equality test.
+
+### Outcome checker
+
+- URL success.
+- URL failure.
+- Text success.
+- Text failure.
+- Database success.
+- Database failure.
+- Judge adapter response.
+- Alternative valid path acceptance.
+
+### Experiment runner
+
+- Run matrix generation.
+- Randomization.
+- Reproducible random seed.
+- Reset before every run.
+- Resumability.
+- No duplicate completed runs.
+- CSV export.
+
+### Evaluation
+
+- Precision.
+- Recall.
+- False-alarm rate.
+- Cohen's kappa.
+- Mean and standard deviation.
+- Wilcoxon test.
+- Plot generation.
+
+Run the tests and fix failures before reporting completion.
+
+---
+
+# 18. DOCUMENTATION AND FINAL DELIVERABLES
+
+Create a complete README explaining:
+
+- What RoleLens is.
+- What Muhammad Ali's implementation covers.
+- Architecture.
+- Prerequisites.
+- Installation.
+- Environment variables.
+- Docker setup.
+- Database setup.
+- Running the backend.
+- Running tests.
+- Running the synthetic demonstration.
+- Running a persona agent.
+- Running C1, C2 and C3.
+- Running the experiment runner.
+- Exporting results.
+- Running statistical analysis.
+
+Create these additional documents:
+
+1. `architecture.md`
+2. `api_contracts.md`
+3. `persona_engine.md`
+4. `experiment_protocol.md`
+5. `integration_guide.md`
+6. `testing.md`
+7. `research_method.md`
+8. `progress.md`
+
+The progress document must distinguish:
+
+- Completed.
+- Tested.
+- Implemented but not tested.
+- Blocked by teammate integration.
+- Pending real experiment data.
+
+## Final demonstration
+
+I should be able to demonstrate the following sequence:
+
+1. Start the backend and database.
+2. Open the health endpoint.
+3. Load a synthetic test dashboard.
+4. Configure a persona.
+5. Run the Persona Engine against a page.
+6. See how low, medium and high observations differ.
+7. Run a persona agent.
+8. See browser actions being executed.
+9. See screenshots and traces being saved.
+10. Run C1, C2 and C3.
+11. Verify task completion using the outcome checker.
+12. Execute a small experiment.
+13. Export results to CSV.
+14. Run the statistical analysis pipeline.
+
+The demonstration must work without Taha's or Hasan's unfinished components.
+
+Clearly identify which parts are real implementations and which parts are development fixtures.
+
+---
+
+# 19. FINAL ACCEPTANCE CRITERIA
+
+Do not declare the work finished until the following are satisfied.
+
+## A1
+- Working FastAPI backend.
+- PostgreSQL and pgvector.
+- Required tables.
+- Shared LLM wrapper.
+- Model/token/cost/latency logging.
+- Setup documentation.
+
+## A2
+- Dashboard reset adapter.
+- Database snapshot restoration.
+- Fresh browser context.
+- State hashing.
+- Ten-reset consistency test.
+
+## A3
+- Autonomous browser agent.
+- Validated action space.
+- Retry-once behaviour.
+- C1/C2/C3 prompts.
+- Screenshot and trace recording.
+- 35-step limit.
+
+## A4
+- Reading filter.
+- Vocabulary filter.
+- Control filter.
+- Error-message filter.
+- Patience budget.
+- Sensitivity configuration.
+- Unit tests.
+- Parameter freeze.
+- Low/high demonstration.
+
+## A5
+- URL checker.
+- Text checker.
+- Database checker.
+- Judge adapter.
+- Evidence-based results.
+
+## A6
+- Experimental run matrix.
+- Randomized order.
+- Reset before every run.
+- Resumability.
+- CSV export.
+- Ten-run pilot.
+
+## A7
+- Judge evaluation set of at least 50 examples.
+- UX critique set of at least 50 examples.
+- Negative examples.
+- Annotation workflow.
+- Cohen's kappa.
+- Second-annotation support.
+
+## A8
+- Recall.
+- Precision.
+- False-alarm rate.
+- Behavioural metrics.
+- Mean ± SD.
+- Paired Wilcoxon comparisons where appropriate.
+- H2 analysis.
+- Reproducible plots and tables.
+- Method, Research Question and Results drafts.
+
+## Scope acceptance
+
+Taha's and Hasan's deliverables must remain outside my implementation scope.
+
+Do not claim their work is complete.
+
+Create only the integration interfaces and temporary mock components needed to test my own implementation.
+
+---
+
+# 20. HOW TO WORK WITH ME
+
+I want you to be autonomous, but I also need to understand the implementation because I will have to explain it to my supervisor during the viva.
+
+For every major phase:
+
+1. Explain briefly what you implemented.
+2. Explain why it is needed.
+3. Explain how it connects to the RoleLens research.
+4. Show the important files created.
+5. Run the relevant tests.
+6. Report actual test results.
+7. Update the progress document.
+
+Do not overwhelm me with explanations after every individual file. Work in meaningful implementation phases.
+
+At the end, provide:
+
+- A complete summary of my A1–A8 work.
+- Architecture explanation.
+- Important file locations.
+- Setup and execution commands.
+- Test results.
+- Demonstration instructions.
+- Remaining teammate dependencies.
+- Any limitations.
+- A checklist for explaining my contribution in the viva.
+
+**Most important instruction: Do not just generate code that looks complete. Build a working, tested and reproducible implementation of Muhammad Ali's actual RoleLens responsibilities.**
+
+Start by inspecting the repository, reading the two supplied PDFs, creating the project structure and implementing Phase 1. Continue through the phases without stopping after writing a plan.

@@ -32,9 +32,9 @@ function ReviewInner() {
     return () => { stale = true; };
   }, [runId]);
 
-  if (error) return <><h1>Review and replay</h1><p role="alert">{error}</p></>;
-  if (!findings) return <><h1>Review and replay</h1><p>Loading findings…</p></>;
-  if (!finding) return <><h1>Review and replay</h1><p>No findings to review yet.</p></>;
+  if (error) return <><div className="eyebrow">Trace Theatre</div><h1>Review and replay</h1><p role="alert">{error}</p></>;
+  if (!findings) return <><div className="eyebrow">Trace Theatre</div><h1>Review and replay</h1><div className="panel"><p className="hint">Loading findings…</p></div></>;
+  if (!finding) return <><div className="eyebrow">Trace Theatre</div><h1>Review and replay</h1><div className="panel"><p className="hint">No findings to review yet.</p></div></>;
   const current = trace[Math.min(step, trace.length - 1)];
   const existing = labels.find(l => l.finding_id === finding.finding_id);
 
@@ -59,50 +59,68 @@ function ReviewInner() {
 
   return (
     <>
+      <div className="eyebrow">Trace Theatre</div>
       <h1>Review and replay</h1>
-      <label>Finding <select value={finding.finding_id} onChange={e => { setFid(e.target.value); setStep(0); setNote(""); }}>
-        {findings.map(f => <option key={f.finding_id} value={f.finding_id}>{f.finding_id}: {f.issue_type ?? "issue"} ({f.page})</option>)}
-      </select></label>
+      <div className="panel">
+        <label>Select Finding
+          <select value={finding.finding_id} onChange={e => { setFid(e.target.value); setStep(0); setNote(""); }}>
+            {findings.map(f => <option key={f.finding_id} value={f.finding_id}>{f.finding_id}: {f.issue_type ?? "issue"} ({f.page})</option>)}
+          </select>
+        </label>
+      </div>
 
       <section className="panel">
         <h2>Replay</h2>
-        {trace.length === 0 ? <p>This finding comes from a page scan, not an agent run, so there are no steps to replay.</p> : (
+        {trace.length === 0 ? <p className="hint">This finding comes from a page scan, not an agent run, so there are no steps to replay.</p> : (
           <>
             <label>Step {current.step} of {trace[trace.length - 1].step}
-              <input type="range" min={0} max={trace.length - 1} value={step} onChange={e => setStep(Number(e.target.value))} /></label>
-            <div className="shot">
-              {current.screenshot_path && runId
-                ? <img src={screenshotUrl(runId, current.step)} alt={`Screen at step ${current.step}, target outlined`} />
-                : <span>Screenshot (target outlined) appears here</span>}
+              <input type="range" min={0} max={trace.length - 1} value={step} onChange={e => setStep(Number(e.target.value))} />
+            </label>
+            <div className="cinema-frame" style={{ marginTop: 14 }}>
+              <div className="cinema-bar">
+                <div className="cinema-dots" aria-hidden="true"><span /><span /><span /></div>
+                <span className="mono" style={{ color: "var(--muted)" }}>Step {current.step} · {current.action}</span>
+                <span className="tag">{finding.role ?? "agent"}</span>
+              </div>
+              <div className="shot" style={{ margin: 0, border: "none", borderRadius: 0 }}>
+                {current.screenshot_path && runId
+                  // eslint-disable-next-line @next/next/no-img-element
+                  ? <img src={screenshotUrl(runId, current.step)} alt={`Screen at step ${current.step}, target outlined`} />
+                  : <span>Screenshot (target outlined) appears here</span>}
+              </div>
             </div>
             <dl className="steps">
               <dt>Action</dt><dd>{current.action}{current.target_id ? ` → ${current.target_id}` : ""}</dd>
               <dt>Agent reasoning</dt><dd>{current.reasoning}</dd>
-              {current.reported_issue && <><dt>Reported problem</dt><dd>{current.reported_issue}</dd></>}
+              {current.reported_issue && <><dt>Reported problem</dt><dd style={{ color: "var(--rose)" }}>{current.reported_issue}</dd></>}
             </dl>
           </>
         )}
       </section>
 
-      <section className="panel">
-        <h2>Evidence</h2>
-        <pre>{JSON.stringify(finding.evidence, null, 1)}</pre>
-      </section>
+      <div className="cols">
+        <section className="panel">
+          <h2>Evidence</h2>
+          <pre>{JSON.stringify(finding.evidence, null, 1)}</pre>
+        </section>
 
-      <section className="panel">
-        <h2>Recommendation</h2>
-        {typeof rec === "object"
-          ? <><p><b>Change:</b> {rec.change}</p><p><b>Why:</b> {rec.rationale}</p></>
-          : rec && <p role="status">{rec}</p>}
-        <button type="button" className="secondary" onClick={() => recommend(finding.finding_id)} disabled={rec === "Writing…"}>
-          {rec ? "Write again" : "Write a recommendation"}</button>
-        <p className="hint">Asks the recommendation writer (an LLM call) for one interface-level change.</p>
-      </section>
+        <section className="panel">
+          <h2>Recommendation</h2>
+          {typeof rec === "object"
+            ? <div className="card"><p><b>Change:</b> {rec.change}</p><p style={{ marginBottom: 0 }}><b>Why:</b> {rec.rationale}</p></div>
+            : rec && <p role="status">{rec}</p>}
+          <button type="button" className="secondary" onClick={() => recommend(finding.finding_id)} disabled={rec === "Writing…"}>
+            {rec ? "Write again" : "Write a recommendation"}</button>
+          <p className="hint">Asks the recommendation writer (an LLM call) for one interface-level change.</p>
+        </section>
+      </div>
 
       <section className="panel">
         <h2>Your verdict</h2>
-        <label>Reviewer <input value={reviewer} onChange={e => setReviewer(e.target.value)} /></label>
-        <label>Note <input value={note} onChange={e => setNote(e.target.value)} /></label>
+        <div className="cols">
+          <label>Reviewer <input value={reviewer} onChange={e => setReviewer(e.target.value)} placeholder="Your name" /></label>
+          <label>Note <input value={note} onChange={e => setNote(e.target.value)} placeholder="Optional context" /></label>
+        </div>
         <div className="buttons">
           {VERDICTS.map(([v, text]) => (
             <button key={v} type="button" disabled={!reviewer.trim()} aria-pressed={existing?.verdict === v} onClick={() => mark(v)}>{text}</button>

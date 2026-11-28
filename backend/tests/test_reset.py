@@ -96,3 +96,13 @@ def test_dom_normalisation_ignores_volatile_parts():
     b = '<html><body><input name="csrf_token" value="BBB"><p>Hi there</p><script nonce="2">x=2</script></body></html>'
     assert normalize_dom(a) == normalize_dom(b)
     assert normalize_dom(a) != normalize_dom(a.replace("Hi", "Bye"))
+
+
+def test_dom_normalisation_ignores_asset_cache_busters_but_keeps_real_params():
+    """Found on the real Dashboard A: the Next.js dev server stamps assets with ?v=<timestamp>."""
+    from app.services.reset.state_hasher import strip_cache_busters
+    a = '<html><head><link href="/_next/static/css/layout.css?v=1795875367872" rel="stylesheet"></head><body><a href="/p?page=2&v=1">x</a></body></html>'
+    b = a.replace("1795875367872", "1795875372343").replace("&v=1", "&v=2")
+    assert normalize_dom(a) == normalize_dom(b)
+    assert normalize_dom(a) != normalize_dom(a.replace("page=2", "page=3"))      # real params still matter
+    assert strip_cache_busters("/a.js?v=1&page=2") == "/a.js?page=2" and strip_cache_busters("/a?page=2") == "/a?page=2"

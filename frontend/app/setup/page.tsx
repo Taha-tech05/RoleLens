@@ -1,6 +1,7 @@
 "use client";
 // shortcut: persona drafts are a local placeholder; switch to POST /persona-specs/draft (T5) when its owner form is final.
 import { useState } from "react";
+import { TiltCard } from "@/components/TiltCard";
 import { post } from "@/lib/api";
 import type { Level, PersonaSpec, Task } from "@/lib/types";
 
@@ -44,6 +45,7 @@ export default function Setup() {
 
   return (
     <>
+      <div className="eyebrow">Mission Configuration</div>
       <h1>Setup</h1>
       <section className="panel">
         <h2>Site</h2>
@@ -83,7 +85,7 @@ export default function Setup() {
             <button type="button" className="secondary" aria-label={`Remove task ${t.task_id}`} onClick={() => setTasks(ts => ts.filter((_, j) => j !== i))}>Remove</button>
           </fieldset>
         ))}
-        <button type="button" onClick={addTask}>Add task</button>
+        <button type="button" onClick={addTask}>+ Add task</button>
       </section>
 
       <section className="panel">
@@ -93,20 +95,32 @@ export default function Setup() {
         {!rolesValid && <p className="hint">Each role needs a unique name.</p>}
         {specs && (
           <>
-            <div className="cols">
+            <div className="cols" style={{ marginTop: 14 }}>
               {specs.map((s, i) => (
-                <article key={i} className="card">
-                  <h3>{s.role}</h3>
-                  <p>Literacy <b>{s.literacy}</b> · Digital skill <b>{s.digital_skill}</b></p>
-                  <p>{s.constraints.join(", ") || "No extra constraints"}</p>
-                  <p>{s.narrative}</p>
-                  <label className="inline"><input type="checkbox" checked={s.confirmed_by_owner}
-                    onChange={e => setSpecs(ss => ss!.map((x, j) => (j === i ? { ...x, confirmed_by_owner: e.target.checked } : x)))} />
-                    This persona is correct</label>
-                </article>
+                <TiltCard key={i} className="card" intensity={5}>
+                  <article>
+                    <h3>{s.role}</h3>
+                    <div className="tags">
+                      <span className="tag">Literacy: {s.literacy}</span>
+                      <span className="tag">Digital: {s.digital_skill}</span>
+                    </div>
+                    <p className="hint">{s.constraints.join(", ") || "No extra constraints"}</p>
+                    <p>{s.narrative}</p>
+                    <label className="inline">
+                      <input
+                        type="checkbox"
+                        checked={s.confirmed_by_owner}
+                        onChange={e => setSpecs(ss => ss!.map((x, j) => (j === i ? { ...x, confirmed_by_owner: e.target.checked } : x)))}
+                      />
+                      This persona is correct
+                    </label>
+                  </article>
+                </TiltCard>
               ))}
             </div>
-            <button type="button" onClick={save} disabled={!specs.every(s => s.confirmed_by_owner)}>Save tasks and personas</button>
+            <div className="buttons">
+              <button type="button" onClick={save} disabled={!specs.every(s => s.confirmed_by_owner)}>Save tasks and personas</button>
+            </div>
             {saved && <p role="status">{saved}</p>}
             <p className="hint">Saved tasks and personas are used by the experiment runner (<code>scripts/run_experiment.py</code>).</p>
           </>

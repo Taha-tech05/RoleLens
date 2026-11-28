@@ -20,31 +20,61 @@ export default async function Report() {
   try {
     findings = await api<Finding[]>("/findings");
   } catch (e) {
-    return <><h1>Report</h1><p role="alert">Could not load findings from {API}: {String(e)}</p></>;
+    return (
+      <>
+        <div className="eyebrow">Audit Synthesis</div>
+        <h1>Report</h1>
+        <p role="alert">Could not load findings from {API}: {String(e)}</p>
+      </>
+    );
   }
+  const criticalCount = findings.filter(f => rank(f) === 4).length;
+  const highCount = findings.filter(f => rank(f) === 3).length;
+
   return (
     <>
+      <div className="eyebrow">Audit Synthesis</div>
       <h1>Report</h1>
+      <div className="kpi-grid">
+        <div className="kpi-card">
+          <div className="kpi-label">Total Findings</div>
+          <div className="kpi-value">{findings.length}</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">Critical</div>
+          <div className="kpi-value" style={{ color: "var(--rose)" }}>{criticalCount}</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">High Severity</div>
+          <div className="kpi-value" style={{ color: "#fb923c" }}>{highCount}</div>
+        </div>
+      </div>
+
       {SECTIONS.map(s => {
         const items = findings.filter(f => f.category === s.category).sort((a, b) => rank(b) - rank(a));
         return (
           <section key={s.category} className="panel">
-            <h2>{s.title} ({items.length})</h2>
+            <h2>{s.title} <span className="tag">{items.length}</span></h2>
             {s.note && <p className="hint">{s.note}</p>}
-            {items.length === 0 && <p>None found.</p>}
-            {items.map(f => (
-              <article key={f.finding_id} className="card finding">
-                <div className="tags">
-                  <span className={`sev s${rank(f)}`}>Severity {f.severity ?? "unrated"}</span>
-                  <span className="tag">{SOURCE[f.source]}</span>
-                  <span className="tag">{f.role ?? "any role"}</span>
-                  {ev(f).needs_review === true && <span className="tag warn">Needs review</span>}
-                </div>
-                <h3>{f.issue_type ?? "Issue"} on {f.page}</h3>
-                <p className="mono">{f.element}</p>
-                <Link href={`/review?finding=${f.finding_id}`} aria-label={`Review and replay ${f.finding_id}`}>Review and replay</Link>
-              </article>
-            ))}
+            {items.length === 0 && <p className="hint">None found.</p>}
+            {items.map(f => {
+              const r = rank(f);
+              return (
+                <article key={f.finding_id} className={`card finding sev-${r}`}>
+                  <div className="tags">
+                    <span className={`sev s${r}`}>Severity {f.severity ?? "unrated"}</span>
+                    <span className="tag">{SOURCE[f.source]}</span>
+                    <span className="tag">{f.role ?? "any role"}</span>
+                    {ev(f).needs_review === true && <span className="tag warn">Needs review</span>}
+                  </div>
+                  <h3>{f.issue_type ?? "Issue"} on {f.page}</h3>
+                  <p className="mono" style={{ color: "var(--muted)" }}>{f.element}</p>
+                  <Link href={`/review?finding=${f.finding_id}`} aria-label={`Review and replay ${f.finding_id}`}>
+                    Review and replay →
+                  </Link>
+                </article>
+              );
+            })}
           </section>
         );
       })}

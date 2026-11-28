@@ -41,6 +41,19 @@ def hash_tables(engine: Engine, tables: list[str], volatile_columns: set[str] | 
     return out
 
 
+_CACHE_BUSTER = re.compile(r"([?&])(?:v|ver|version|t|ts|_|cb|cachebust|cache|build|timestamp)=[\w.\-]+(&?)", re.I)
+
+
+def strip_cache_busters(value: str) -> str:
+    """Remove asset cache-buster query params (e.g. Next.js dev ?v=1795875367872) so they cannot change the hash.
+    Real query parameters (page, id, ...) are kept:  a?v=1&x=2 -> a?x=2 ;  a?v=1 -> a ."""
+    prev = None
+    while prev != value:
+        prev = value
+        value = _CACHE_BUSTER.sub(lambda m: m.group(1) if m.group(2) else "", value)
+    return value.rstrip("?&")
+
+
 def normalize_dom(html: str, extra_volatile_attrs: set[str] | None = None) -> str:
     """Parse + canonicalise: drop scripts/styles/comments, volatile attrs, our own data-rl* attrs; sort attrs; collapse whitespace."""
     vol = VOLATILE_ATTRS | (extra_volatile_attrs or set())
@@ -55,6 +68,8 @@ def normalize_dom(html: str, extra_volatile_attrs: set[str] | None = None) -> st
         for a in list(el.attrib):
             if a in vol or a.startswith("data-rl") or a == "style" and "outline" in el.get(a, ""):
                 del el.attrib[a]
+            elif "?" in el.get(a, ""):
+                el.set(a, strip_cache_busters(el.get(a)))
     parts: list[str] = []
 
     def walk(el):
