@@ -27,6 +27,13 @@ App runs on http://localhost:3001.
 `http://localhost:3001`). From the repo root, validate/load the T2 task set with
 `python scripts/load_tasks.py --dry-run`; omit `--dry-run` to upsert the tasks into the backend DB.
 
+`GET /api/state` is a test-only, read-only export of appointments and records (no accounts or passwords).
+The backend mirrors it into in-memory SQLite to verify `db` outcomes and to hash state at reset. The app has
+no real authentication, so run it only locally or on a staging host.
+
+The patient overview lists only date, type and doctor for recent records, so that tasks asking for a diagnosis
+or status are not already satisfied on the start page.
+
 ## Structure
 
 - `app/login` — login screen

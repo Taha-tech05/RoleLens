@@ -111,5 +111,5 @@ def test_dry_run_loads_real_t2_task_file():
     assert booked.expected_outcome.value == {"query_id": "appointments", "params": {
         "patient_id": "pat-001", "doctor_id": "doc-002", "status": "scheduled"}}
     records = next(t for t in tasks if t.task_id == "DA-DOC-03")
-    assert records.expected_outcome.value == {"query_id": "records",
-                                              "params": {"patient_id": "pat-001", "count": 3}}
+    assert records.expected_outcome.type == "text"  # a record count is already true before any action
+    assert records.expected_outcome.value["regex"] is True

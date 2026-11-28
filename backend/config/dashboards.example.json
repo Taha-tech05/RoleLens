@@ -29,6 +29,12 @@
         "doctor": {"url": "/login", "fields": {"email": "lina@clinic.example", "password": "doctor123"}, "submit": "button[type=submit]"}
       },
       "start_paths": {"patient": "/patient", "doctor": "/doctor"},
+      "state_url": "/api/state",
+      "state_tables": {
+        "appointments": ["id", "patient_id", "doctor_id", "date", "time", "reason", "status"],
+        "records": ["id", "patient_id", "date", "type", "diagnosis", "status"]
+      },
+      "hash_tables": ["appointments", "records"],
       "verification_queries": {
         "appointments": "SELECT id FROM appointments WHERE patient_id = :patient_id AND doctor_id = :doctor_id AND status = :status",
         "records": "SELECT patient_id FROM records WHERE patient_id = :patient_id GROUP BY patient_id HAVING COUNT(*) = :count"

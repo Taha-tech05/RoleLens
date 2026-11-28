@@ -82,8 +82,11 @@
     "role": "doctor",
     "description": "Find how many medical records are on file for the patient Sara Ahmed.",
     "expected_outcome": {
-      "type": "db",
-      "value": "records:patient_id=pat-001,count=3"
+      "type": "text",
+      "value": {
+        "text": "Sara Ahmed\\s+sara@example\\.com\\s+3\\b",
+        "regex": true
+      }
     },
     "max_steps": 35
   },

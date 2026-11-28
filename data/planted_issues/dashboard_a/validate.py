@@ -277,7 +277,10 @@ def validate_tasks(tasks):
             outcome_type = outcome.get("type")
             if outcome_type not in OUTCOME_TYPES:
                 err("{} has invalid outcome type '{}'".format(label, outcome_type))
-            if not is_nonempty_str(outcome.get("value")):
+            value = outcome.get("value")
+            if outcome_type == "text" and isinstance(value, dict):
+                value = value.get("text")  # {"text": ..., "regex": true} form
+            if not is_nonempty_str(value):
                 err("{} expected_outcome.value must be a non-empty string".format(label))
 
         if task.get("max_steps") != 35:

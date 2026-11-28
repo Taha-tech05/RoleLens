@@ -57,7 +57,7 @@ export default function PatientOverviewPage() {
         <div className="card">
           <h2 className="card-title">Recent records</h2>
           <p className="card-subtitle">Your three most recent visits.</p>
-          <RecordsTable records={recentRecords} />
+          <RecordsTable records={recentRecords} summary />
         </div>
 
         <div className="card">

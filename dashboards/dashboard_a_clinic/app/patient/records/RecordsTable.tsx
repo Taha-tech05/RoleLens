@@ -1,6 +1,12 @@
 import type { PatientRecord } from '@/lib/types';
 
-export default function RecordsTable({ records }: { records: PatientRecord[] }) {
+interface RecordsTableProps {
+  records: PatientRecord[];
+  /** Overview mode: clinical details are shown only on the Medical Records page. */
+  summary?: boolean;
+}
+
+export default function RecordsTable({ records, summary = false }: RecordsTableProps) {
   if (records.length === 0) {
     return <div className="empty">No records found.</div>;
   }
@@ -12,10 +18,10 @@ export default function RecordsTable({ records }: { records: PatientRecord[] }) 
           <tr>
             <th>Date</th>
             <th>Type</th>
-            <th>Diagnosis</th>
+            {summary ? null : <th>Diagnosis</th>}
             <th>Doctor</th>
-            <th>Status</th>
-            <th>Notes</th>
+            {summary ? null : <th>Status</th>}
+            {summary ? null : <th>Notes</th>}
           </tr>
         </thead>
         <tbody>
@@ -23,12 +29,14 @@ export default function RecordsTable({ records }: { records: PatientRecord[] }) 
             <tr key={record.id}>
               <td>{record.date}</td>
               <td>{record.type}</td>
-              <td>{record.diagnosis}</td>
+              {summary ? null : <td>{record.diagnosis}</td>}
               <td>{record.doctor}</td>
-              <td>
-                <span className={`badge badge-${record.status}`}>{record.status}</span>
-              </td>
-              <td>{record.notes}</td>
+              {summary ? null : (
+                <td>
+                  <span className={`badge badge-${record.status}`}>{record.status}</span>
+                </td>
+              )}
+              {summary ? null : <td>{record.notes}</td>}
             </tr>
           ))}
         </tbody>

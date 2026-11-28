@@ -126,11 +126,15 @@ class ExternalDashboardAdapter(DashboardAdapter):
 
     def table_hashes(self) -> dict[str, str]:
         from app.services.reset.state_hasher import hash_tables
-        if not self._engine:
+        engine = self.db_engine()
+        if not engine:
             return {}
-        return hash_tables(self._engine, self.cfg.get("hash_tables", []), set(self.cfg.get("volatile_columns", [])))
+        return hash_tables(engine, self.cfg.get("hash_tables", []), set(self.cfg.get("volatile_columns", [])))
 
     def db_engine(self) -> Engine | None:
+        if self.cfg.get("state_url"):  # in-memory dashboard: a fresh mirror of its current data on every call
+            from app.services.browser.state_mirror import fetch_mirror
+            return fetch_mirror(self.base_url + self.cfg["state_url"], self.cfg.get("state_tables", {}))
         return self._engine
 
     def verification_queries(self) -> dict[str, str]:
