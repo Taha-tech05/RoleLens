@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
-from app.database.models import Finding
+from app.database.models import Finding, Run
 from app.schemas.finding import FindingSchema
 from app.services.llm.structured import StructuredOutputError
 from app.services.recommendation_writer.service import recommend
@@ -35,6 +35,10 @@ def list_findings(run_id: str | None = None, source: str | None = None, limit: i
 @router.post("", response_model=list[FindingSchema])
 def add_findings(findings: list[FindingSchema], db: Session = Depends(get_db)):
     """Store page-scan findings (axe, detector). Re-posting the same finding_id replaces it."""
+    run_ids = {f.run_id for f in findings if f.run_id}
+    unknown = run_ids - {r for (r,) in db.query(Run.run_id).filter(Run.run_id.in_(run_ids))}
+    if unknown:
+        raise HTTPException(422, f"unknown run_id: {', '.join(sorted(unknown))}")
     for f in findings:
         evidence = f.evidence
         if f.issue_type and isinstance(evidence, dict):

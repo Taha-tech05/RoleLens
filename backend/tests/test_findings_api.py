@@ -66,3 +66,17 @@ def test_recommendation_errors(client):
     assert client.post("/findings/nope/recommendation").status_code == 404
     client.post("/findings", json=[detector_finding()])
     assert client.post("/findings/detector-1/recommendation").status_code == 502  # mock reply is not a recommendation
+
+
+def test_unknown_run_id_is_rejected(client):
+    r = client.post("/findings", json=[detector_finding(run_id="no-such-run")])
+    assert r.status_code == 422 and "no-such-run" in r.text
+
+
+def test_changing_a_verdict_replaces_the_label(client):
+    label = {"finding_id": "detector-1", "reviewer": "hasan", "verdict": "valid", "note": ""}
+    client.post("/labels", json=label)
+    client.post("/labels", json={**label, "verdict": "false_positive"})
+    client.post("/labels", json={**label, "reviewer": "ali"})
+    rows = client.get("/labels").json()
+    assert sorted((r["reviewer"], r["verdict"]) for r in rows) == [("ali", "valid"), ("hasan", "false_positive")]
