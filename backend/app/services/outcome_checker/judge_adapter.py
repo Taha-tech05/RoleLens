@@ -62,8 +62,21 @@ class HasanJudgeAdapter:
         return JudgeResult(bool(v.success), v.reason, getattr(v, "evidence_step", None))
 
 
+def default_judge(llm_client) -> JudgeClient | None:
+    """Hasan's LLM judge when a real model is configured; on the mock provider judge outcomes fail closed."""
+    if llm_client is None or llm_client.provider.name == "mock":
+        return None
+    from app.services.outcome_checker.llm_judge import judge_task
+    return HasanJudgeAdapter(judge_task, llm_client)
+
+
 def check_with_judge(judge: JudgeClient, req: JudgeRequest, expected: Any) -> OutcomeResult:
-    r = judge.judge(req)
+    try:
+        r = judge.judge(req)
+    except Exception as exc:  # unusable model reply after retries: a failed outcome, not a crashed run
+        return OutcomeResult(success=False, outcome_type="judge", verification_method=f"llm_judge:{judge.name}",
+                             evidence={"error": str(exc)[:300]}, expected_value=expected, judge_based=True,
+                             reason="judge failed to return a valid verdict")
     return OutcomeResult(success=r.success, outcome_type="judge", verification_method=f"llm_judge:{judge.name}",
                          evidence={"final_url": req.final_url, "judge": judge.name, "evidence_step": r.evidence_step,
                                    "judge_reason": r.reason}, actual_value=None, expected_value=expected,

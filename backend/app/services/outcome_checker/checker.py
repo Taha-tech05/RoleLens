@@ -34,7 +34,7 @@ class OutcomeChecker:
                                      judge_based=True, reason="judge-based outcome but no judge is configured")
             req = JudgeRequest(task={"description": task.description,
                                      "expected_outcome": {"type": "judge", "value": eo.value}},
-                               trace=trace or [], final_screenshots=final_screenshots or [],
+                               trace=trace or [], final_screenshots=final_screenshots or [page.screenshot()],
                                final_page_text=page.inner_text("body"), final_url=url)
             return check_with_judge(self.judge, req, eo.value)
         raise ValueError(f"unsupported outcome type {eo.type!r}")

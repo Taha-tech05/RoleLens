@@ -18,6 +18,7 @@ from app.services.browser.playwright_manager import PlaywrightManager
 from app.services.experiments import scheduler
 from app.services.llm.client import LLMClient
 from app.services.outcome_checker.checker import OutcomeChecker
+from app.services.outcome_checker.judge_adapter import default_judge
 from app.services.persona_agents.findings import extract_agent_findings
 from app.services.persona_agents.persona_agent import PersonaAgent
 from app.services.persona_engine.config import PersonaEngineConfig
@@ -72,7 +73,7 @@ class ExperimentRunner:
         self.lookup = adapter_lookup
         self.tasks = task_provider or DbTaskProvider()
         self.personas = persona_provider or DbPersonaProvider()
-        self.checker = checker or OutcomeChecker()
+        self.checker = checker or OutcomeChecker(judge=default_judge(llm))
         self.max_attempts = max_attempts
         self.allow_unfrozen = allow_unfrozen_config
         self.config_dir = config_dir
@@ -139,6 +140,8 @@ class ExperimentRunner:
                 self.after_agent_hook(Run(run_id=run_id))
             trace_dicts = [{"step": t.step, "action": t.action, "target_id": t.target_id, "reasoning": t.reasoning}
                            for t in result.trace]
+            if hasattr(self.checker.judge, "run_id"):
+                self.checker.judge.run_id = run_id                                # judge LLM calls log under this run
             outcome = self.checker.check(task, reset.page, adapter=adapter, trace=trace_dicts)   # 9. outcome
             if outcome is None or outcome.outcome_type is None:
                 raise RuntimeError("no valid outcome produced; run cannot be completed")

@@ -8,7 +8,7 @@ from app.services.browser.playwright_manager import PlaywrightManager
 from app.services.dashboards.fixture_loader import load_fixture
 from app.services.outcome_checker.checker import OutcomeChecker
 from app.services.outcome_checker.database_checker import UnsafeQueryError, check_database, validate_readonly_sql
-from app.services.outcome_checker.judge_adapter import HasanJudgeAdapter, JudgeResult, MockJudge
+from app.services.outcome_checker.judge_adapter import HasanJudgeAdapter, JudgeRequest, JudgeResult, MockJudge, check_with_judge
 from app.services.outcome_checker.url_checker import check_url
 from app.services.reset.reset_manager import ResetManager
 
@@ -169,3 +169,31 @@ def test_judge_outcome_path_marked_judge_based(live):
     res = OutcomeChecker(judge=MockJudge()).check(t, r.page)
     assert res.success and res.judge_based
     assert not OutcomeChecker().check(t, r.page).success                      # no judge configured => fails closed
+
+
+def test_real_llm_judge_end_to_end_through_shared_client(db):
+    import json
+    from app.services.llm.client import LLMClient
+    from app.services.llm.providers.mock import MockProvider
+    from app.services.outcome_checker.llm_judge import judge_task
+    verdict = {"success": True, "reason": "The confirmation text is on the final page.", "evidence_step": 1}
+    llm = LLMClient(provider=MockProvider(handler=lambda system, messages: json.dumps(verdict)))
+    req = JudgeRequest(task={"description": "Book a visit", "expected_outcome": {"type": "judge", "value": {"criteria": "booked"}}},
+                       trace=[{"step": 1, "action": "finish", "target_id": None, "reasoning": "done"}])
+    r = check_with_judge(HasanJudgeAdapter(judge_task, llm, run_id="r10"), req, "booked")
+    assert r.success and r.verification_method == "llm_judge:hasan_llm_judge"
+
+
+def test_default_judge_is_off_on_mock_and_bad_replies_fail_closed(db):
+    from app.services.llm.client import LLMClient
+    from app.services.llm.providers.mock import MockProvider
+    from app.services.outcome_checker.judge_adapter import default_judge
+    from app.services.outcome_checker.llm_judge import judge_task
+    assert default_judge(LLMClient(provider=MockProvider())) is None
+    real = MockProvider()
+    real.name = "anthropic"
+    assert isinstance(default_judge(LLMClient(provider=real)), HasanJudgeAdapter)
+    # the mock's default reply is not a verdict, so the judge gives up and the outcome fails instead of crashing
+    r = check_with_judge(HasanJudgeAdapter(judge_task, LLMClient(provider=MockProvider())),
+                         JudgeRequest(task={"description": "x", "expected_outcome": {}}, trace=[]), "x")
+    assert not r.success and r.judge_based
