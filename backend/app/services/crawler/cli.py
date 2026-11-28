@@ -13,6 +13,7 @@ from crawler.analysis_format import (
     to_analysis_dict,
 )
 from crawler.crawler import CrawlConfig, crawl, find_outcome_paths
+from crawler.login import LoginError
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -65,7 +66,11 @@ def main(argv=None) -> int:
         max_depth=args.max_depth,
         headless=not args.no_headless,
     )
-    graph = crawl(config)
+    try:
+        graph = crawl(config)
+    except LoginError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
 
     print(f"Nodes: {len(graph.nodes)}")
     for node in graph.nodes:

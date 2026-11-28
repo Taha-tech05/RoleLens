@@ -147,14 +147,15 @@ python scripts/analyze_results.py \
   --nav-graph crawl_output/dashboard_a/patient/analysis_graph.json
 ```
 
-### T4a live-run status (2026-11-27)
+### Login and sign-out behaviour
 
-`python -c "import playwright"` fails in this worktree with
-`ModuleNotFoundError: No module named 'playwright'`, so the live crawl was **not
-executed** and no browser was downloaded. The commands above are the exact
-commands to run in an environment with Playwright/Chromium installed; the
-conversion and analyzer compatibility are covered by unit tests that need no
-Playwright.
+Login waits for the page to finish loading, verifies that the login form is gone, retries once and
+otherwise fails (CLI exit code 1). Sign-out controls (label, link, `aria-label` or `title` matching
+log/sign out or off) are clicked only after every other page has been crawled; their edges are then added
+for each page that shows them, and the signed-out page is not expanded. If the session is lost mid-crawl,
+the crawler logs in again. Controls that end a session under another name are not detected.
+
+The live crawl of Dashboard A has been run for both roles with these commands.
 
 ## Artifacts
 

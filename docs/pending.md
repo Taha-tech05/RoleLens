@@ -33,7 +33,7 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 | T2 | Planted issues for Dashboard A | weeks 1–3 | **Keep private from Ali.** ≥25 problems + ≥25 matched clean screens; medical jargon, icon-only buttons, hidden/hover-only menus, dead buttons, broken flows; fill planted-issue label format; write 5 tasks with expected outcomes. In `data/planted_issues/dashboard_a/`: 30 planted (15 patient / 15 doctor), 30 clean screens, 10 tasks; `validate.py` passes. | [x] merged (#5) |
 | T3 | Task and expected-outcome setup | week 2 | `app/services/tasks/validation.py` normalizes/validates url/text/db/judge outcomes (incl. legacy `table:col=val` db shorthand); wired into `ExpectedOutcome` + `POST /tasks` (422 on bad outcomes); `scripts/load_tasks.py` loads T2's 10 tasks (dry-run verified). | [x] |
 | T4 | Crawler and navigation graph | week 2 | Playwright per role; BFS clickable elements; store pages as nodes, actions as edges, DOM + screenshot; compute all shortest paths to outcome page. Implemented in `backend/app/services/crawler` (graph + crawler + CLI). | [x] |
-| T4a | Crawler – nav-graph format alignment | follow-up | `analysis_format.py` converts crawler nodes/edges to `analyze_results.py --nav-graph` shape (`from`/`to`, `tasks{start,targets}`), resolves URL→node ID, reports unresolved; CLI `--analysis-out/--tasks/--start-url`; 30 tests pass. Live crawl not run (Playwright not installed) — commands documented in crawler README. | [x] format; [ ] live crawl |
+| T4a | Crawler – nav-graph format alignment | follow-up | `analysis_format.py` converts crawler nodes/edges to `analyze_results.py --nav-graph` shape (`from`/`to`, `tasks{start,targets}`), resolves URL→node ID, reports unresolved; CLI `--analysis-out/--tasks/--start-url`; 30 tests pass. Live crawl not run (Playwright not installed) — commands documented in crawler README. | [x] format; [x] live crawl (Dashboard A, both roles) |
 | T5 | Persona spec builder | week 3 | `app/services/persona_spec_builder`: owner form + crawl summary → unconfirmed Pydantic `PersonaSpec` drafts via shared LLM client (one repair retry); `POST /persona-specs/draft`; 10 synthetic forms, 60 field-level labelled items (constraints/narrative/suggested tasks only, no `judge`/`db` outcomes). Generic medical terms checked privately against planted list (0 overlaps). Ali's independent annotation + κ remains his work. | [x] |
 | T6 | UX agent with RAG | weeks 3–4 | **Hard part.** Usability critique grounded in Nielsen + Shneiderman heuristics; write 100+ short knowledge-base chunks; embed into pgvector; VLM critique with citations; code check for groundedness | [ ] |
 | T7 | Synthesis: source tagging, dedup, severity, ranking | week 4 | Fingerprint = role + task + page + element + issue type; merge duplicates across runs; keep source tag separate; severity formula; group into usability/accessibility/functional. Implemented in `backend/app/services/synthesis`. | [x] |
@@ -66,11 +66,31 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 ## Follow-ups from Ali's backend (branch `ali`)
 
 - [x] Taha: T5 draft endpoint + owner-form/crawl-summary service; `scripts/build_persona_specs.py confirm` filters confirmed low/high specs and url/text-only task suggestions. See `docs/integration_guide.md`.
-- [ ] Taha: unmarked jargon list, live crawler run (T4a), and API routes for synthesis/diff (T7a/T8). Dashboard A reset command + task validation/loading are done (T1b/T3).
+- [ ] Taha: unmarked jargon list and API routes for synthesis/diff (T7a/T8). Dashboard A reset command + task validation/loading are done (T1b/T3).
 - [ ] Hasan: Dashboard B tasks/personas for the clean version, real LLM judge (`judge_task`), review labels via `POST /labels`.
 - [ ] Ali: freeze Persona Engine parameters (`scripts/freeze_persona_config.py`), then request planted labels; real pilot on Dashboard B/A; paid/higher-limit LLM tier for the 300-run experiment.
 - [ ] Second annotation: Ali for Taha's persona-spec set and Hasan's recommendation set (`scripts/annotate.py`); Hasan/Taha for Ali's judge and UX sets.
 - Report: `docs/RoleLens_Ali_Implementation_Report.pdf`.
+
+---
+
+## Workflow test follow-ups (T1–T8 live run, T6 excluded)
+
+Live run against Dashboard A on branch `fix/crawler-agent-login` (stacked on `feat/t5-persona-spec-builder`; merge T5 first).
+
+- [x] Crawler login failed for both roles (form filled before it was ready) yet exited 0. Shared verified login (`crawler/login.py`); `LoginError` and exit 1 on failure.
+- [x] `ExternalDashboardAdapter` login failed 0/5 per role. Uses the same helper; 10/10 per role afterwards.
+- [x] Crawler clicked "Sign out" mid-crawl (booking form never captured, false edges). Sign-out is now clicked last; a lost session triggers re-login. 18 tests in `backend/tests/test_login_and_crawl.py`.
+- [ ] `DA-PAT-02` and `DA-PAT-03` succeed before any action (expected text is already on the start page).
+- [ ] `DA-PAT-04` and `DA-DOC-03` (db outcomes) cannot be checked: Dashboard A keeps data in memory and has no `db_url`.
+- [ ] Agent findings leave synthesis with no severity (no impact/frequency), so severity ranking has no effect.
+- [ ] `FindingSchema` has no `issue_type`: different findings on one element without a fingerprint get merged (affects T6).
+- [ ] CLI `--outcome-url` paths never match full node URLs ("No path ... to outcomes").
+- [ ] Crawl summary sets `dashboard` to the role name (`patient`) instead of `dashboard_a`.
+- [ ] `dashboard_a` is only in `dashboards.example.json`; the default `dashboards.json` does not exist.
+- [ ] Low and high persona drafts were very similar on the one form tried (`of-01`); check more forms.
+- [ ] T6 needs a vision model; `openai/gpt-oss-120b` is text-only. Agree the fixed experiment model with the team.
+- [ ] Supabase `DATABASE_URL` must start with `postgresql+psycopg://` (document in setup notes).
 
 ---
 

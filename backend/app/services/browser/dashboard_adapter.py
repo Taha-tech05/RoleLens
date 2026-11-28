@@ -17,6 +17,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
 
 from app.core.config import get_settings
+from app.services.crawler.login import login_with_retry
 
 
 class DashboardAdapter(ABC):
@@ -109,12 +110,16 @@ class ExternalDashboardAdapter(DashboardAdapter):
         if not login:
             return
         page = context.new_page()
-        page.goto(self.base_url + login["url"])
-        for sel, val in login["fields"].items():
-            page.fill(f"[name={sel}]", val)
-        page.click(login.get("submit", "button[type=submit]"))
-        page.wait_for_load_state("domcontentloaded")
-        page.close()
+
+        def submit_form() -> None:
+            for sel, val in login["fields"].items():
+                page.fill(f"[name={sel}]", val)
+            page.click(login.get("submit", "button[type=submit]"))
+
+        try:
+            login_with_retry(page, self.base_url + login["url"], submit_form)
+        finally:
+            page.close()
 
     def initial_url(self, role: str) -> str:
         return self.base_url + self.cfg.get("start_paths", {}).get(role, "/")

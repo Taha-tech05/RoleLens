@@ -10,6 +10,7 @@ from typing import List, Optional, Sequence, Set, Tuple
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from .graph import ActionEdge, NavigationGraph, PageNode
+from .login import LoginError, login_with_retry
 
 CLICKABLE_SELECTOR = 'a, button, [role="button"], input[type="submit"]'
 
@@ -37,6 +38,9 @@ el => {
     return parts.join(' > ');
 }
 """
+
+# Controls that end the session. They are not clicked until every other page has been crawled.
+_LOGOUT_RE = re.compile(r"\b(?:log|sign)[\s_-]*(?:out|off)\b", re.I)
 
 _EMAIL_SELECTORS = (
     'input[type="email"]',
@@ -143,28 +147,64 @@ def _wait_settle(page, timeout: int = 3000) -> None:
         return
 
 
-def _login(page, config: CrawlConfig) -> str:
-    login_url = _normalize_url(config.start_path, config.base_url)
-    page.goto(login_url, wait_until="domcontentloaded")
-    _fill_first(page, _EMAIL_SELECTORS, config.login_email)
-    _fill_first(page, _PASSWORD_SELECTORS, config.login_password)
-    submitted = False
+def _submit_login_form(page, config: CrawlConfig) -> None:
+    if not _fill_first(page, _EMAIL_SELECTORS, config.login_email):
+        raise LoginError("login failed: no email or username field found")
+    if not _fill_first(page, _PASSWORD_SELECTORS, config.login_password):
+        raise LoginError("login failed: no password field found")
     for selector in _SUBMIT_SELECTORS:
         locator = page.locator(selector)
         try:
             if locator.count() > 0:
                 locator.first.click()
-                submitted = True
-                break
+                return
         except Exception:
             continue
-    if not submitted:
-        try:
-            page.locator('input[type="password"]').first.press("Enter")
-        except Exception:
-            pass
-    _wait_settle(page)
+    page.locator('input[type="password"]').first.press("Enter")
+
+
+def _login(page, config: CrawlConfig) -> str:
+    login_url = _normalize_url(config.start_path, config.base_url)
+    login_with_retry(page, login_url, lambda: _submit_login_form(page, config))
     return login_url
+
+
+def _shows_password_field(page) -> bool:
+    try:
+        return page.locator('input[type="password"]:visible').count() > 0
+    except Exception:
+        return False
+
+
+def _open_logged_in(page, url: str, config: CrawlConfig) -> bool:
+    """Open ``url``; if the session was lost (redirected to the login form), log in again and retry once."""
+    login_path = urlsplit(_normalize_url(config.start_path, config.base_url)).path
+    for attempt in range(2):
+        try:
+            page.goto(url, wait_until="domcontentloaded")
+            _wait_settle(page)
+        except Exception:
+            return False
+        lost = (
+            urlsplit(url).path != login_path
+            and urlsplit(page.url).path == login_path
+            and _shows_password_field(page)
+        )
+        if not lost:
+            return True
+        if attempt == 0:
+            _login(page, config)
+    return False
+
+
+def _is_logout(label: str, href: Optional[str], locator) -> bool:
+    values = [label, href or ""]
+    for attribute in ("aria-label", "title"):
+        try:
+            values.append(locator.get_attribute(attribute) or "")
+        except Exception:
+            continue
+    return any(_LOGOUT_RE.search(value) for value in values)
 
 
 def _label_for(locator) -> str:
@@ -267,6 +307,7 @@ def _expand(
     queued: Set[str],
     captured: Set[str],
     seen: Set[Tuple[str, str]],
+    logouts: List[Tuple[str, str, str, str]],
 ) -> None:
     locators = page.locator(CLICKABLE_SELECTOR)
     try:
@@ -287,6 +328,9 @@ def _expand(
         action_type = "click"
         target_url: Optional[str] = None
         href = _href_for(locator)
+        if _is_logout(label, href, locator):
+            logouts.append((node_id, current_url, selector, label))
+            continue
         if href:
             resolved = _normalize_url(href, current_url)
             if _is_internal(resolved, config.base_url):
@@ -319,6 +363,52 @@ def _expand(
             queue.append((target_url, depth + 1, target_node.node_id))
 
 
+def _record_logouts(
+    page,
+    config: CrawlConfig,
+    graph: NavigationGraph,
+    logouts: List[Tuple[str, str, str, str]],
+    seen: Set[Tuple[str, str]],
+    output_dir: Path,
+) -> None:
+    """Run last, once every other page is captured: click each distinct sign-out control once and add an edge
+    from every page that shows it. The signed-out page is captured but not expanded."""
+    destinations: dict = {}
+    for source_id, source_url, selector, label in logouts:
+        if label not in destinations:
+            if not _open_logged_in(page, source_url, config):
+                continue
+            try:
+                page.locator(selector).first.click(timeout=3000)
+                # Sign-out is often a request followed by a client-side redirect, so wait for the URL to move.
+                page.wait_for_url(lambda url: _normalize_url(url, config.base_url) != source_url, timeout=10_000)
+                _wait_settle(page)
+            except Exception:
+                continue
+            target_url = _normalize_url(page.url, config.base_url)
+            if not _is_internal(target_url, config.base_url):
+                continue
+            is_new = (target_url, config.role) not in seen
+            source = graph.get_node(source_id)
+            depth = (source.depth if source else 0) + 1
+            target = _ensure_node(graph, config.role, target_url, depth, seen, config.max_pages)
+            if target is None:
+                continue
+            if is_new:
+                target.title = _safe_title(page)
+                target.dom_path, target.screenshot_path = _save_artifacts(page, output_dir, target.node_id)
+            destinations[label] = target.node_id
+        graph.add_edge(
+            ActionEdge(
+                source_id=source_id,
+                target_id=destinations[label],
+                action_type="click",
+                selector=selector,
+                label=label,
+            )
+        )
+
+
 def crawl(config: CrawlConfig) -> NavigationGraph:
     from playwright.sync_api import sync_playwright
 
@@ -330,6 +420,7 @@ def crawl(config: CrawlConfig) -> NavigationGraph:
     seen: Set[Tuple[str, str]] = set()
     captured: Set[str] = set()
     queued: Set[str] = set()
+    logouts: List[Tuple[str, str, str, str]] = []
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=config.headless)
@@ -348,10 +439,7 @@ def crawl(config: CrawlConfig) -> NavigationGraph:
                 url, depth, node_id = queue.popleft()
                 if node_id in captured:
                     continue
-                try:
-                    page.goto(url, wait_until="domcontentloaded")
-                    _wait_settle(page)
-                except Exception:
+                if not _open_logged_in(page, url, config):
                     continue
                 node = graph.get_node(node_id)
                 if node is not None:
@@ -371,7 +459,9 @@ def crawl(config: CrawlConfig) -> NavigationGraph:
                     queued,
                     captured,
                     seen,
+                    logouts,
                 )
+            _record_logouts(page, config, graph, logouts, seen, output_dir)
         finally:
             context.close()
             browser.close()
