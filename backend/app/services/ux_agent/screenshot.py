@@ -9,6 +9,7 @@ from pathlib import Path
 from app.core.config import REPO_DIR, get_settings
 
 DEFAULT_MAX_IMAGE_MB = 4.0
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
 _MAX_WIDTHS = (1280, 1024, 800, 640, 480)
 _MAX_HEIGHT = 2000
 # 32x32 RGB PNG used by the preflight image-capability check (Groq minimum).
@@ -38,6 +39,9 @@ def resolve_screenshot_path(path: str | Path, roots: list[Path] | None = None) -
     allowed = [root.resolve() for root in (roots or [REPO_DIR, Path(get_settings().artifacts_dir)])]
     if not any(_is_under(candidate, root) for root in allowed):
         raise ValueError("screenshot path is outside the allowed roots")
+    # The file is sent to an external model, so only images: never .env, configs or source files.
+    if candidate.suffix.lower() not in IMAGE_SUFFIXES:
+        raise ValueError("screenshot path must be a .png, .jpg, .jpeg or .webp image")
     return candidate
 
 

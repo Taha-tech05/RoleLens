@@ -21,4 +21,6 @@ def flag_possible_injection(text: str) -> bool:
 
 
 def wrap_untrusted(text: str) -> str:
+    # Escape a closing tag inside the page text so it cannot end the untrusted block early.
+    text = text.replace("</untrusted_page_data", "<\\/untrusted_page_data")
     return f"<untrusted_page_data>\n{text}\n</untrusted_page_data>"
