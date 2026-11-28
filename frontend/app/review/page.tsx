@@ -26,8 +26,10 @@ function ReviewInner() {
   // Page scans (axe, detector) have no steps of their own, even when they carry a run_id.
   const runId = finding && (finding.source === "agent" || finding.source === "ux_agent") ? finding.run_id : null;
   useEffect(() => {
+    let stale = false;  // a slower reply for a previously selected finding must not overwrite this one
     setTrace([]);
-    if (runId) api<TraceStep[]>(`/traces/${runId}`).then(setTrace).catch(() => setTrace([]));
+    if (runId) api<TraceStep[]>(`/traces/${runId}`).then(t => { if (!stale) setTrace(t); }).catch(() => {});
+    return () => { stale = true; };
   }, [runId]);
 
   if (error) return <><h1>Review and replay</h1><p role="alert">{error}</p></>;
