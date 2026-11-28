@@ -222,3 +222,14 @@ python -m pytest app/services/persona_spec_builder/tests -q
 
 Team rules still apply: every model call goes through the shared `LLMClient`, API keys stay in environment variables only, and planted-issue labels stay unread until Ali freezes the Persona Engine parameters.
 
+
+---
+
+## Assignment 3 Sections 8-9 (Ali) - live checklist at http://localhost:3000/results (`GET /evaluation/summary`)
+
+- [x] Agent metrics (success, steps, tool-call success, first-reply validity), baseline C1/C2 vs C3, latency median/p95, failure/fallback rate, cost per request (Groq prices from GroqDocs: confirm before reporting), error analysis (`docs/error_analysis_pilots.md`, >=10 examples grouped by cause with actions), live results page.
+- [x] `docs/ai_tools_declaration.md` drafted (Ali to complete his own contribution line; Taha/Hasan add theirs).
+- [ ] Freeze Persona Engine parameters (`scripts/freeze_persona_config.py`) - gates planted-label access.
+- [ ] Dashboard A: owner-confirmed patient/doctor personas (Taha), then first C1/C2/C3 low/high experiment on A.
+- [ ] Real judge/UX evaluation sets (current ones are synthetic); agents' test set = planted labels (after freeze).
+- [ ] Supervisor approval evidence, track declaration confirmed by supervisor, deployed app link (H6) - team items for the GCR package.

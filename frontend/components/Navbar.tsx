@@ -7,6 +7,7 @@ const NAV = [
   ["/dashboards", "Dashboards"],
   ["/persona-engine", "Persona Engine"],
   ["/runs", "Runs"],
+  ["/results", "Results"],
   ["/report", "Report"],
   ["/review", "Review"],
   ["/compare", "Before / after"],

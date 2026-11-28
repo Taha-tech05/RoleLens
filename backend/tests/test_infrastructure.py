@@ -80,3 +80,12 @@ def test_llm_error_is_logged(db):
     with session_scope() as s:
         row = s.query(LLMCall).one()
         assert row.status == "error" and "boom" in row.error
+
+
+def test_cost_basis_fits_its_database_column(tmp_path):
+    """A priced call logs cost_basis; a full file path in it overflowed VARCHAR(64) on PostgreSQL."""
+    f = tmp_path / ("deeply_nested_" * 6) / "llm_pricing.json"
+    f.parent.mkdir(parents=True)
+    f.write_text('{"m": {"input_per_mtok": 1.0, "output_per_mtok": 2.0}}')
+    cost, basis = CostTracker(f).estimate("m", 1000, 500)
+    assert cost == pytest.approx(0.002) and len(basis) <= 64 and basis.endswith("llm_pricing.json")

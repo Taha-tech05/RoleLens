@@ -11,7 +11,7 @@ class CostTracker:
         self.source = "inline"
         if pricing is None and pricing_file and Path(pricing_file).exists():
             self.pricing = json.loads(Path(pricing_file).read_text(encoding="utf-8"))
-            self.source = str(pricing_file)
+            self.source = Path(pricing_file).name   # file name only: cost_basis is a VARCHAR(64) column
 
     def estimate(self, model: str, input_tokens: int | None, output_tokens: int | None) -> tuple[float | None, str]:
         """Return (cost_usd | None, basis). None when the model has no configured price."""

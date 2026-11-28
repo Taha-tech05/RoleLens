@@ -1,5 +1,6 @@
 {
-  "_note": "Prices are USD per 1M tokens and MUST be confirmed against the provider's current price list before a real experiment. Unknown models => cost is recorded as NULL (never guessed). The mock provider is free.",
+  "_note": "USD per 1M tokens. Unknown model => cost recorded as NULL (never guessed). Groq entries copied from GroqDocs model pages (console.groq.com/docs/model/openai/gpt-oss-20b and .../gpt-oss-120b); those pages looked old, so CONFIRM current prices at console.groq.com/docs/models before reporting costs. Uncached input rate is used (cached input is cheaper), so costs are a conservative upper bound.",
   "mock-model": {"input_per_mtok": 0.0, "output_per_mtok": 0.0},
+  "openai/gpt-oss-20b": {"input_per_mtok": 0.075, "output_per_mtok": 0.30},
   "openai/gpt-oss-120b": {"input_per_mtok": 0.15, "output_per_mtok": 0.60}
 }
