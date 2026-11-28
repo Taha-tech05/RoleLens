@@ -6,7 +6,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import experiments, health, labels, outcomes, persona_specs, personas, runs, tasks, traces, ux_agent
+from app.api.routes import (experiments, findings, health, labels, outcomes, persona_specs, personas, runs, tasks,
+                            traces, ux_agent)
 from app.core.config import get_settings
 from app.core.logging import configure_logging, get_logger
 
@@ -30,7 +31,8 @@ def create_app() -> FastAPI:
         log.error("unhandled_error", exc_info=exc)
         return JSONResponse(status_code=500, content={"error": "internal_error", "detail": type(exc).__name__})
 
-    for r in (health, tasks, personas, persona_specs, runs, experiments, traces, outcomes, labels, ux_agent):
+    for r in (health, tasks, personas, persona_specs, runs, experiments, traces, outcomes, labels, findings,
+              ux_agent):
         app.include_router(r.router)
     return app
 
