@@ -1,24 +1,37 @@
 "use client";
 // shortcut: labels are kept in page state and exported as JSON; POST them to the backend once it exists.
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
-import { findings, traces } from "@/lib/mock";
-import type { ReviewLabel, Verdict } from "@/lib/types";
+import { Suspense, useEffect, useState } from "react";
+import { API, api, screenshotUrl } from "@/lib/api";
+import type { Finding, ReviewLabel, TraceStep, Verdict } from "@/lib/types";
 
 const VERDICTS: [Verdict, string][] = [["valid", "Valid"], ["false_positive", "False positive"], ["resolved", "Resolved"]];
 
 function ReviewInner() {
   const params = useSearchParams();
-  const [fid, setFid] = useState(params.get("finding") ?? findings[0]?.finding_id ?? "");
+  const [findings, setFindings] = useState<Finding[] | null>(null);
+  const [error, setError] = useState("");
+  const [trace, setTrace] = useState<TraceStep[]>([]);
+  const [fid, setFid] = useState(params.get("finding") ?? "");
   const [step, setStep] = useState(0);
   const [reviewer, setReviewer] = useState("");
   const [note, setNote] = useState("");
   const [labels, setLabels] = useState<ReviewLabel[]>([]);
 
-  const finding = findings.find(f => f.finding_id === fid) ?? findings[0];
+  useEffect(() => {
+    api<Finding[]>("/findings").then(setFindings).catch(e => setError(`Could not load findings from ${API}: ${e}`));
+  }, []);
+  const finding = findings?.find(f => f.finding_id === fid) ?? findings?.[0];
+  // Page scans (axe, detector) have no steps of their own, even when they carry a run_id.
+  const runId = finding && (finding.source === "agent" || finding.source === "ux_agent") ? finding.run_id : null;
+  useEffect(() => {
+    setTrace([]);
+    if (runId) api<TraceStep[]>(`/traces/${runId}`).then(setTrace).catch(() => setTrace([]));
+  }, [runId]);
+
+  if (error) return <><h1>Review and replay</h1><p role="alert">{error}</p></>;
+  if (!findings) return <><h1>Review and replay</h1><p>Loading findings…</p></>;
   if (!finding) return <><h1>Review and replay</h1><p>No findings to review yet.</p></>;
-  // Page scans (axe, detector) share a run_id with agent runs but have no steps of their own.
-  const trace = finding.source === "agent" || finding.source === "ux_agent" ? traces[finding.run_id] ?? [] : [];
   const current = trace[Math.min(step, trace.length - 1)];
   const existing = labels.find(l => l.finding_id === finding.finding_id);
 
@@ -36,7 +49,7 @@ function ReviewInner() {
     <>
       <h1>Review and replay</h1>
       <label>Finding <select value={finding.finding_id} onChange={e => { setFid(e.target.value); setStep(0); setNote(""); }}>
-        {findings.map(f => <option key={f.finding_id} value={f.finding_id}>{f.finding_id}: {String(f.evidence.issue_type)} ({f.page})</option>)}
+        {findings.map(f => <option key={f.finding_id} value={f.finding_id}>{f.finding_id}: {f.issue_type ?? "issue"} ({f.page})</option>)}
       </select></label>
 
       <section className="panel">
@@ -46,8 +59,8 @@ function ReviewInner() {
             <label>Step {current.step} of {trace[trace.length - 1].step}
               <input type="range" min={0} max={trace.length - 1} value={step} onChange={e => setStep(Number(e.target.value))} /></label>
             <div className="shot">
-              {current.screenshot_path
-                ? <img src={current.screenshot_path} alt={`Screen at step ${current.step}, target outlined`} />
+              {current.screenshot_path && runId
+                ? <img src={screenshotUrl(runId, current.step)} alt={`Screen at step ${current.step}, target outlined`} />
                 : <span>Screenshot (target outlined) appears here</span>}
             </div>
             <dl className="steps">

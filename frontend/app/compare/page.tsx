@@ -6,7 +6,7 @@ function List({ title, items }: { title: string; items: Finding[] }) {
     <section className="panel">
       <h2>{title} ({items.length})</h2>
       {items.length === 0 ? <p>None.</p> : (
-        <ul>{items.map(f => <li key={f.fingerprint}><b>{String(f.evidence.issue_type)}</b> on {f.page} <span className="mono">{f.element}</span></li>)}</ul>
+        <ul>{items.map(f => <li key={f.fingerprint}><b>{f.issue_type}</b> on {f.page} <span className="mono">{f.element}</span></li>)}</ul>
       )}
     </section>
   );
@@ -18,6 +18,7 @@ export default function Compare() {
   return (
     <>
       <h1>Before / after</h1>
+      <p className="hint">Sample data: this page switches to real runs once the run-diff API (T8) is available.</p>
       <p>Run {comparison.before_run} compared with {comparison.after_run}. Issues are matched by fingerprint (role, task, page, element, issue type).</p>
       <p className="big">Task success {Math.round(before * 100)}% → {Math.round(after * 100)}% ({delta >= 0 ? "+" : ""}{delta} points)</p>
       <List title="Resolved" items={comparison.resolved} />
