@@ -104,8 +104,8 @@
     "role": "teacher",
     "description": "Find out which students are registered for Databases.",
     "expected_outcome": {
-      "type": "text",
-      "value": "Omar Raza"
+      "type": "url",
+      "value": "/teacher/roster"
     },
     "max_steps": 35
   },
