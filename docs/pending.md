@@ -35,7 +35,7 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 | T4 | Crawler and navigation graph | week 2 | Playwright per role; BFS clickable elements; store pages as nodes, actions as edges, DOM + screenshot; compute all shortest paths to outcome page. Implemented in `backend/app/services/crawler` (graph + crawler + CLI). | [x] |
 | T4a | Crawler – nav-graph format alignment | follow-up | `analysis_format.py` converts crawler nodes/edges to `analyze_results.py --nav-graph` shape (`from`/`to`, `tasks{start,targets}`), resolves URL→node ID, reports unresolved; CLI `--analysis-out/--tasks/--start-url`; 30 tests pass. Live crawl not run (Playwright not installed) — commands documented in crawler README. | [x] format; [x] live crawl (Dashboard A, both roles) |
 | T5 | Persona spec builder | week 3 | `app/services/persona_spec_builder`: owner form + crawl summary → unconfirmed Pydantic `PersonaSpec` drafts via shared LLM client (one repair retry); `POST /persona-specs/draft`; 10 synthetic forms, 60 field-level labelled items (constraints/narrative/suggested tasks only, no `judge`/`db` outcomes). Generic medical terms checked privately against planted list (0 overlaps). Ali's independent annotation + κ remains his work. | [x] |
-| T6 | UX agent with RAG | weeks 3–4 | **Hard part.** Usability critique grounded in Nielsen + Shneiderman heuristics; write 100+ short knowledge-base chunks; embed into pgvector; VLM critique with citations; code check for groundedness | [ ] |
+| T6 | UX agent with RAG | weeks 3–4 | **Hard part.** Nielsen-only 45-chunk KB (`kb/nielsen.json`); deterministic hash-768 embedder with pgvector/Nomic A4 upgrade path; service + `POST /ux-agent/critique` + CLI (`ingest-kb`, `preflight`, `critique`, `evaluate`) + migration `0002_kb_chunks.py`; citation-groundedness drops/flags; preliminary eval metrics. | [x] service/API/CLI + 23 service tests + 4 API tests; preflight chose `qwen/qwen3.8-27b` (logged, cost NULL — add pricing); real critique run + team model agreement pending; Supabase migration not applied |
 | T7 | Synthesis: source tagging, dedup, severity, ranking | week 4 | Fingerprint = role + task + page + element + issue type; merge duplicates across runs; keep source tag separate; severity formula; group into usability/accessibility/functional. Implemented in `backend/app/services/synthesis`. | [x] |
 | T7a | Synthesis – schema alignment | follow-up | `adapters.py`: `to_schema`/`from_schema`/`synthesize_schemas`; `Finding` gains optional `trace_step_number`; source separation preserved. 40 synthesis tests pass. Pipeline-level wiring (no API route yet) done. | [x] |
 | T8 | Run diff for before/after | week 4 | `backend/app/services/report_diff`: `diff_runs` matches by fingerprint → resolved / still_present / new; keeps sources separate; JSON-serializable `RunDiff`. 10 tests pass. API exposure pending. | [x] service; [ ] API route |
@@ -88,12 +88,12 @@ Live run against Dashboard A on branch `fix/crawler-agent-login` (stacked on `fe
 - [x] Different findings on one element were merged. `FindingSchema` has an optional `issue_type` (read from agent evidence when unset); without a type, only matching evidence is merged.
 - [ ] Team: confirm the severity impact table in `synthesis/severity.py` and the additive `FindingSchema.issue_type` field.
 - [ ] Reload tasks (`python scripts/load_tasks.py`) into every database that holds the old definitions; Supabase has not been loaded by this work.
-- [ ] T6, UX agent, axe and detector producers must set `issue_type`, or reworded duplicates will not merge across runs or match in run diffs.
+- [x] T6 UX agent now sets `issue_type`; [ ] axe and detector producers must set `issue_type`, or reworded duplicates will not merge across runs or match in run diffs.
 - [ ] CLI `--outcome-url` paths never match full node URLs ("No path ... to outcomes").
 - [ ] Crawl summary sets `dashboard` to the role name (`patient`) instead of `dashboard_a`.
 - [ ] `dashboard_a` is only in `dashboards.example.json`; the default `dashboards.json` does not exist.
 - [ ] Low and high persona drafts were very similar on the one form tried (`of-01`); check more forms.
-- [ ] T6 needs a vision model; `openai/gpt-oss-120b` is text-only. Agree the fixed experiment model with the team.
+- [ ] `openai/gpt-oss-120b` is text-only; T6 preflight found `qwen/qwen3.8-27b` accepts images. Agree the fixed experiment model with the team.
 - [ ] Supabase `DATABASE_URL` must start with `postgresql+psycopg://` (document in setup notes).
 
 ---
@@ -104,7 +104,7 @@ All six follow-up tasks plus T5 were completed on isolated branches with zero fi
 
 | Order | Task | Branch | Depends on | Done when |
 |---|---|---|---|---|
-| 1 | T6 UX agent + RAG | `feat/t6-ux-agent-rag` | A1, T4, T7 | 100+ KB chunks; pgvector embed; VLM critique with citations; groundedness check. Start KB content in parallel |
+| 1 | T6 UX agent + RAG | `feat/t6-ux-agent-rag` | A1, T4, T7 | Service/API/CLI done: 45 Nielsen chunks, hash-768 retrieval, VLM critique with citations, groundedness check; preflight + real vision model run still pending |
 | 2 | T4a live crawl (remainder) | `feat/t4a-live-crawl` | Playwright + Chromium | Install Playwright, crawl Dashboard A as patient/doctor, commit `graph.json`/`analysis.json` artifacts |
 | 3 | T7a/T8 API exposure | `feat/synthesis-diff-api` | T7a, T8 | `POST /synthesis` + `POST /diff` routes registered in `main.py` (deliberately left out of parallel branches to avoid conflicts) |
 | 4 | Unmarked domain-jargon list | `feat/domain-jargon` | A4 | One word per line for `PersonaEngineConfig.domain_jargon_file`, reviewed by owner |

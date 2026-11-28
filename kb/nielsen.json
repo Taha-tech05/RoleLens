@@ -1,0 +1,412 @@
+{
+  "version": "0.1.0",
+  "source": "nielsen",
+  "language": "en",
+  "chunks": [
+    {
+      "chunk_id": "N1-01",
+      "heuristic": "N1",
+      "heuristic_title": "Visibility of system status",
+      "kind": "definition",
+      "text": "The interface should tell people what is happening at every moment: where they are, what is loading, and whether an action worked.",
+      "dashboard": null,
+      "tags": ["status", "feedback", "loading", "confirmation"]
+    },
+    {
+      "chunk_id": "N1-02",
+      "heuristic": "N1",
+      "heuristic_title": "Visibility of system status",
+      "kind": "good_example",
+      "text": "A clinic dashboard highlights the current sidebar section, shows a progress bar while records load, and confirms 'Appointment booked' after saving.",
+      "dashboard": null,
+      "tags": ["active-nav", "progress", "saved-message"]
+    },
+    {
+      "chunk_id": "N1-03",
+      "heuristic": "N1",
+      "heuristic_title": "Visibility of system status",
+      "kind": "bad_example",
+      "text": "After pressing Save, the screen gives no message, no spinner, and no visible change, so the person cannot tell whether the action registered.",
+      "dashboard": null,
+      "tags": ["no-feedback", "silent-save", "uncertainty"]
+    },
+    {
+      "chunk_id": "N1-04",
+      "heuristic": "N1",
+      "heuristic_title": "Visibility of system status",
+      "kind": "dashboard_example",
+      "text": "On a patient records page, show the active tab, a loading placeholder while the table fills, and a clear saved confirmation after edits.",
+      "dashboard": "dashboard_a",
+      "tags": ["records", "table", "loading", "confirmation"]
+    },
+    {
+      "chunk_id": "N1-05",
+      "heuristic": "N1",
+      "heuristic_title": "Visibility of system status",
+      "kind": "dashboard_example",
+      "text": "A status message should sit close to the action it describes and remain long enough to read instead of flashing for a split second.",
+      "dashboard": "dashboard_a",
+      "tags": ["toast", "placement", "readability"]
+    },
+    {
+      "chunk_id": "N2-01",
+      "heuristic": "N2",
+      "heuristic_title": "Match between system and the real world",
+      "kind": "definition",
+      "text": "Use words, phrases, and ideas that the intended audience already knows instead of internal codes or system jargon.",
+      "dashboard": null,
+      "tags": ["plain-language", "jargon", "audience"]
+    },
+    {
+      "chunk_id": "N2-02",
+      "heuristic": "N2",
+      "heuristic_title": "Match between system and the real world",
+      "kind": "good_example",
+      "text": "A booking form says 'Choose a doctor' and 'Appointment date' rather than 'provider_id' and 'sched_dt'.",
+      "dashboard": null,
+      "tags": ["labels", "forms", "real-world-language"]
+    },
+    {
+      "chunk_id": "N2-03",
+      "heuristic": "N2",
+      "heuristic_title": "Match between system and the real world",
+      "kind": "bad_example",
+      "text": "A table shows 'FK_ref_07' and 'ST_cd 0x4F2A' where a clinic user expects 'Patient' and 'Status'.",
+      "dashboard": null,
+      "tags": ["internal-codes", "jargon", "table-headers"]
+    },
+    {
+      "chunk_id": "N2-04",
+      "heuristic": "N2",
+      "heuristic_title": "Match between system and the real world",
+      "kind": "dashboard_example",
+      "text": "For a patient portal, label the menu 'Medical records' and 'Book appointment', and avoid database column names in headings.",
+      "dashboard": "dashboard_a",
+      "tags": ["navigation", "headings", "medical-terms"]
+    },
+    {
+      "chunk_id": "N2-05",
+      "heuristic": "N2",
+      "heuristic_title": "Match between system and the real world",
+      "kind": "dashboard_example",
+      "text": "Follow the audience's date, currency, and measurement conventions, and spell out abbreviations the first time they appear.",
+      "dashboard": "dashboard_a",
+      "tags": ["date-format", "abbreviations", "conventions"]
+    },
+    {
+      "chunk_id": "N3-01",
+      "heuristic": "N3",
+      "heuristic_title": "User control and freedom",
+      "kind": "definition",
+      "text": "People need an easy way out of a step they did not mean to take, such as cancel, back, close, or undo.",
+      "dashboard": null,
+      "tags": ["cancel", "back", "undo", "escape"]
+    },
+    {
+      "chunk_id": "N3-02",
+      "heuristic": "N3",
+      "heuristic_title": "User control and freedom",
+      "kind": "good_example",
+      "text": "A delete dialog offers Cancel and Undo, and a multi-step booking form lets the person go back without losing entered data.",
+      "dashboard": null,
+      "tags": ["undo", "cancel", "wizard", "preserve-input"]
+    },
+    {
+      "chunk_id": "N3-03",
+      "heuristic": "N3",
+      "heuristic_title": "User control and freedom",
+      "kind": "bad_example",
+      "text": "A confirmation dialog has only a 'Delete everything' button, with no close icon, back link, or undo.",
+      "dashboard": null,
+      "tags": ["destructive", "no-escape", "dialog"]
+    },
+    {
+      "chunk_id": "N3-04",
+      "heuristic": "N3",
+      "heuristic_title": "User control and freedom",
+      "kind": "dashboard_example",
+      "text": "A clinic booking wizard should keep a visible Back button and let the user abandon a draft appointment without side effects.",
+      "dashboard": "dashboard_a",
+      "tags": ["booking", "wizard", "abandon-draft"]
+    },
+    {
+      "chunk_id": "N4-01",
+      "heuristic": "N4",
+      "heuristic_title": "Consistency and standards",
+      "kind": "definition",
+      "text": "Use the same words, layout, and visual treatment for the same action everywhere in the product.",
+      "dashboard": null,
+      "tags": ["consistency", "labels", "layout"]
+    },
+    {
+      "chunk_id": "N4-02",
+      "heuristic": "N4",
+      "heuristic_title": "Consistency and standards",
+      "kind": "good_example",
+      "text": "Every screen calls the main action 'Save', uses the same button style, and keeps navigation in the same place.",
+      "dashboard": null,
+      "tags": ["save", "button-style", "navigation"]
+    },
+    {
+      "chunk_id": "N4-03",
+      "heuristic": "N4",
+      "heuristic_title": "Consistency and standards",
+      "kind": "bad_example",
+      "text": "One page says 'Submit', another says 'Finalise record', and a third says 'Go' for the same save action, with different colors.",
+      "dashboard": null,
+      "tags": ["inconsistent-labels", "inconsistent-style"]
+    },
+    {
+      "chunk_id": "N4-04",
+      "heuristic": "N4",
+      "heuristic_title": "Consistency and standards",
+      "kind": "dashboard_example",
+      "text": "Across a clinic dashboard, use one label for 'Medical records' and one style for primary actions such as booking or saving.",
+      "dashboard": "dashboard_a",
+      "tags": ["primary-actions", "terminology"]
+    },
+    {
+      "chunk_id": "N5-01",
+      "heuristic": "N5",
+      "heuristic_title": "Error prevention",
+      "kind": "definition",
+      "text": "Design the flow so mistakes are hard to make, especially for destructive or irreversible actions.",
+      "dashboard": null,
+      "tags": ["prevention", "validation", "confirmation"]
+    },
+    {
+      "chunk_id": "N5-02",
+      "heuristic": "N5",
+      "heuristic_title": "Error prevention",
+      "kind": "good_example",
+      "text": "A booking form checks the date format, disables impossible dates, and asks for confirmation before deleting a record.",
+      "dashboard": null,
+      "tags": ["date-picker", "disabled-dates", "confirm-delete"]
+    },
+    {
+      "chunk_id": "N5-03",
+      "heuristic": "N5",
+      "heuristic_title": "Error prevention",
+      "kind": "bad_example",
+      "text": "A bright red 'Delete all records' button sits directly beside 'Save' with no confirmation and no disabled state.",
+      "dashboard": null,
+      "tags": ["dangerous-adjacency", "no-confirmation", "bulk-delete"]
+    },
+    {
+      "chunk_id": "N5-04",
+      "heuristic": "N5",
+      "heuristic_title": "Error prevention",
+      "kind": "dashboard_example",
+      "text": "In a patient portal, prevent double-booking by showing taken slots and requiring confirmation before cancelling an appointment.",
+      "dashboard": "dashboard_a",
+      "tags": ["double-booking", "slots", "cancel-confirmation"]
+    },
+    {
+      "chunk_id": "N5-05",
+      "heuristic": "N5",
+      "heuristic_title": "Error prevention",
+      "kind": "dashboard_example",
+      "text": "Prefer constrained inputs such as date pickers and select lists over free-text fields where mistakes are likely.",
+      "dashboard": "dashboard_a",
+      "tags": ["constrained-input", "select", "date-picker"]
+    },
+    {
+      "chunk_id": "N6-01",
+      "heuristic": "N6",
+      "heuristic_title": "Recognition rather than recall",
+      "kind": "definition",
+      "text": "Keep options, context, and previous choices visible so people do not have to remember information from another screen.",
+      "dashboard": null,
+      "tags": ["recognition", "memory", "context"]
+    },
+    {
+      "chunk_id": "N6-02",
+      "heuristic": "N6",
+      "heuristic_title": "Recognition rather than recall",
+      "kind": "good_example",
+      "text": "A form shows the selected doctor and date in a summary before confirmation, and offers a list of recent patients.",
+      "dashboard": null,
+      "tags": ["summary", "recent-items", "autocomplete"]
+    },
+    {
+      "chunk_id": "N6-03",
+      "heuristic": "N6",
+      "heuristic_title": "Recognition rather than recall",
+      "kind": "bad_example",
+      "text": "The page asks for a code shown on the previous screen, but there is no back link or way to look it up again.",
+      "dashboard": null,
+      "tags": ["forced-recall", "no-lookup", "code"]
+    },
+    {
+      "chunk_id": "N6-04",
+      "heuristic": "N6",
+      "heuristic_title": "Recognition rather than recall",
+      "kind": "dashboard_example",
+      "text": "A clinic dashboard should show the patient's name and appointment details on the booking screen instead of asking the user to remember them.",
+      "dashboard": "dashboard_a",
+      "tags": ["patient-context", "booking", "visible-details"]
+    },
+    {
+      "chunk_id": "N7-01",
+      "heuristic": "N7",
+      "heuristic_title": "Flexibility and efficiency of use",
+      "kind": "definition",
+      "text": "Offer shortcuts and ways to speed up repeated work for experienced users without blocking newcomers.",
+      "dashboard": null,
+      "tags": ["shortcuts", "efficiency", "accelerators"]
+    },
+    {
+      "chunk_id": "N7-02",
+      "heuristic": "N7",
+      "heuristic_title": "Flexibility and efficiency of use",
+      "kind": "good_example",
+      "text": "A records table supports search, filters, and bulk actions, while the basic one-at-a-time flow remains available.",
+      "dashboard": null,
+      "tags": ["search", "filters", "bulk-actions"]
+    },
+    {
+      "chunk_id": "N7-03",
+      "heuristic": "N7",
+      "heuristic_title": "Flexibility and efficiency of use",
+      "kind": "bad_example",
+      "text": "Changing several records requires opening each one individually, with no search, filters, or bulk edit.",
+      "dashboard": null,
+      "tags": ["one-at-a-time", "no-bulk", "no-search"]
+    },
+    {
+      "chunk_id": "N7-04",
+      "heuristic": "N7",
+      "heuristic_title": "Flexibility and efficiency of use",
+      "kind": "dashboard_example",
+      "text": "Let a doctor filter the patient list, sort by date, and act on several rows at once, while keeping simple per-row actions.",
+      "dashboard": "dashboard_a",
+      "tags": ["doctor-workflow", "sort", "bulk"]
+    },
+    {
+      "chunk_id": "N8-01",
+      "heuristic": "N8",
+      "heuristic_title": "Aesthetic and minimalist design",
+      "kind": "definition",
+      "text": "Show the information needed for the current task and keep decorative or secondary content from competing with it.",
+      "dashboard": null,
+      "tags": ["minimalism", "hierarchy", "focus"]
+    },
+    {
+      "chunk_id": "N8-02",
+      "heuristic": "N8",
+      "heuristic_title": "Aesthetic and minimalist design",
+      "kind": "good_example",
+      "text": "A dashboard keeps one clear heading, a short status line, and the main table, with secondary links tucked into a menu.",
+      "dashboard": null,
+      "tags": ["heading", "status-line", "secondary-menu"]
+    },
+    {
+      "chunk_id": "N8-03",
+      "heuristic": "N8",
+      "heuristic_title": "Aesthetic and minimalist design",
+      "kind": "bad_example",
+      "text": "The page is crowded with six promotional boxes and dense filler text that push the actual records below the fold.",
+      "dashboard": null,
+      "tags": ["clutter", "promotions", "filler-text"]
+    },
+    {
+      "chunk_id": "N8-04",
+      "heuristic": "N8",
+      "heuristic_title": "Aesthetic and minimalist design",
+      "kind": "dashboard_example",
+      "text": "On a clinic records page, prioritize the patient table and booking controls, and move announcements or tips out of the main path.",
+      "dashboard": "dashboard_a",
+      "tags": ["records", "primary-content", "announcements"]
+    },
+    {
+      "chunk_id": "N9-01",
+      "heuristic": "N9",
+      "heuristic_title": "Help users recognize, diagnose, and recover from errors",
+      "kind": "definition",
+      "text": "Explain problems in plain language, say what went wrong, and suggest a concrete next step.",
+      "dashboard": null,
+      "tags": ["error-message", "diagnosis", "recovery"]
+    },
+    {
+      "chunk_id": "N9-02",
+      "heuristic": "N9",
+      "heuristic_title": "Help users recognize, diagnose, and recover from errors",
+      "kind": "good_example",
+      "text": "An error says 'We could not save the appointment because the date is in the past. Choose a future date.'",
+      "dashboard": null,
+      "tags": ["plain-language", "next-step", "field-error"]
+    },
+    {
+      "chunk_id": "N9-03",
+      "heuristic": "N9",
+      "heuristic_title": "Help users recognize, diagnose, and recover from errors",
+      "kind": "bad_example",
+      "text": "The screen shows 'Error 0x80004005: operation failed' with no explanation or recovery advice.",
+      "dashboard": null,
+      "tags": ["cryptic-error", "error-code", "no-recovery"]
+    },
+    {
+      "chunk_id": "N9-04",
+      "heuristic": "N9",
+      "heuristic_title": "Help users recognize, diagnose, and recover from errors",
+      "kind": "dashboard_example",
+      "text": "If a booking fails, tell the clinic user which field is wrong, keep their input, and offer a way to retry.",
+      "dashboard": "dashboard_a",
+      "tags": ["booking-error", "preserve-input", "retry"]
+    },
+    {
+      "chunk_id": "N9-05",
+      "heuristic": "N9",
+      "heuristic_title": "Help users recognize, diagnose, and recover from errors",
+      "kind": "dashboard_example",
+      "text": "Place error messages near the relevant field, use a distinct but accessible style, and avoid blaming the user.",
+      "dashboard": "dashboard_a",
+      "tags": ["inline-error", "tone", "field-placement"]
+    },
+    {
+      "chunk_id": "N10-01",
+      "heuristic": "N10",
+      "heuristic_title": "Help and documentation",
+      "kind": "definition",
+      "text": "Provide help that is easy to find and focused on the task, ideally right where the person needs it.",
+      "dashboard": null,
+      "tags": ["help", "documentation", "inline-guidance"]
+    },
+    {
+      "chunk_id": "N10-02",
+      "heuristic": "N10",
+      "heuristic_title": "Help and documentation",
+      "kind": "good_example",
+      "text": "A settings page includes short inline explanations, a help link, and an example for each field.",
+      "dashboard": null,
+      "tags": ["inline-help", "examples", "help-link"]
+    },
+    {
+      "chunk_id": "N10-03",
+      "heuristic": "N10",
+      "heuristic_title": "Help and documentation",
+      "kind": "bad_example",
+      "text": "An advanced settings screen uses unexplained symbols and codes with no tooltip, help link, or documentation.",
+      "dashboard": null,
+      "tags": ["no-help", "obscure-settings", "no-tooltip"]
+    },
+    {
+      "chunk_id": "N10-04",
+      "heuristic": "N10",
+      "heuristic_title": "Help and documentation",
+      "kind": "dashboard_example",
+      "text": "A clinic dashboard should offer a short guide for booking, a tooltip for status labels, and a contact path for support.",
+      "dashboard": "dashboard_a",
+      "tags": ["booking-guide", "tooltip", "support"]
+    },
+    {
+      "chunk_id": "N10-05",
+      "heuristic": "N10",
+      "heuristic_title": "Help and documentation",
+      "kind": "dashboard_example",
+      "text": "Keep help concise, searchable, and task-oriented, and make it available without leaving the current screen.",
+      "dashboard": "dashboard_a",
+      "tags": ["searchable-help", "task-oriented", "in-context"]
+    }
+  ]
+}

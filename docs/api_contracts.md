@@ -37,6 +37,7 @@ backward-compatible (teammates may ignore them). Nothing owned by a teammate was
 | GET | /experiments, /experiments/{id}, /experiments/{id}/results.csv | status/progress/cost, CSV |
 | POST | /experiments/{id}/start | start/resume in a background thread |
 | POST/GET | /labels | review labels (Hasan's review UI writes; precision metric reads) |
+| POST | /ux-agent/critique | Nielsen-grounded UX critique for one supplied screen; no DB writes; KB must be ingested |
 
 Persona-spec drafts are always `confirmed_by_owner=false`; owner confirmation goes through `POST /personas`. Generated task suggestions use only `url`/`text` outcomes grounded in the crawl summary; anything else is flagged with `needs_owner_outcome=true` for Taha to fill before a run.
 
