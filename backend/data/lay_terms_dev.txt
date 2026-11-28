@@ -1,0 +1,6 @@
+# DEV PLACEHOLDER lay health/education terms a medium-literacy persona is assumed to know.
+consent
+dosage
+enrollment
+syllabus
+extension

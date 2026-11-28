@@ -16,13 +16,20 @@ __pycache__/
 build/
 dist/
 .next/
-*.log.venv/
-__pycache__/
+*.tsbuildinfo
+*.log
+# --- RoleLens backend (Ali) ---
 *.db
-.env*
-# planted-issue flags and labels stay out of the repo (blinding rule 1.1)
+*.sqlite
+artifacts/
+artifacts_real/
+.pytest_cache/
+backend/config/dashboards.json
+backend/config/persona_engine/*.json
+eval/exports/*
+eval/results/*
+!eval/exports/.gitkeep
+!eval/results/.gitkeep
+# planted-issue flags and labels stay out of the repo (blinding rule)
 flags*.json
-node_modules/
-.next/
-# planted-issue labels (Dashboard B) stay private until Persona Engine params are frozen
 dashboards/dashboard_b_course/private/

@@ -1,0 +1,160 @@
+"""Dashboard adapter interface (A2). Taha's Dashboard A and Hasan's Dashboard B plug in here.
+
+An adapter knows how to: restore its approved seed snapshot, clear server-side sessions/caches, log a role in,
+expose its start URL, report table hashes for the initial-state hash, and expose a read-only DB engine plus
+approved verification queries for the outcome checker.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shlex
+import subprocess
+from abc import ABC, abstractmethod
+from pathlib import Path
+
+from sqlalchemy import create_engine
+from sqlalchemy.engine import Engine
+
+from app.core.config import get_settings
+
+
+class DashboardAdapter(ABC):
+    name: str
+    is_fixture: bool = False         # True => synthetic development fixture, NOT a teammate deliverable
+    base_url: str = ""
+    snapshot_label: str = ""
+    snapshot_source: str | None = None
+
+    def ensure_running(self) -> None:
+        """Start the site if this adapter owns its lifecycle (fixtures). External sites are assumed running."""
+
+    def stop(self) -> None: ...
+
+    @abstractmethod
+    def restore_snapshot(self) -> None: ...
+
+    def clear_sessions(self) -> None: ...
+
+    def clear_caches(self) -> None: ...
+
+    def prepare_context(self, context, role: str) -> None:
+        """Log the role in inside the FRESH browser context (cookies live only in that context)."""
+
+    def initial_url(self, role: str) -> str:
+        return self.base_url
+
+    @abstractmethod
+    def table_hashes(self) -> dict[str, str]: ...
+
+    def db_engine(self) -> Engine | None:
+        return None
+
+    def verification_queries(self) -> dict[str, str]:
+        return {}
+
+    def metadata(self) -> dict:
+        return {"adapter": type(self).__name__, "is_fixture": self.is_fixture, "snapshot_label": self.snapshot_label,
+                "snapshot_source": self.snapshot_source}
+
+
+class ExternalDashboardAdapter(DashboardAdapter):
+    """Adapter for the REAL dashboards (Taha: A, Hasan: B), configured from backend/config/dashboards.json.
+
+    Example entry (Hasan's Dashboard B is a Flask app reset by running seed.py):
+      {"name": "dashboard_b", "base_url": "http://127.0.0.1:5002",
+       "reset_command": "python seed.py", "reset_cwd": "../dashboards/dashboard_b_course",
+       "reset_env": {"COURSEHUB_FLAGS": ""},
+       "db_url": "sqlite:///.../coursehub.db", "hash_tables": ["courses", "assignments"],
+       "volatile_columns": ["created_at"], "session_tables": ["sessions"],
+       "logins": {"student": {"url": "/login", "fields": {"username": "s.ahmed", "password": "password123"},
+                              "submit": "button[type=submit]"}},
+       "verification_queries": {"submission_exists": "SELECT id FROM submissions WHERE student=:s"}}
+    """
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.name = cfg["name"]
+        self.base_url = cfg["base_url"].rstrip("/")
+        self.snapshot_label = cfg.get("snapshot_label", "external seed")
+        self.snapshot_source = cfg.get("snapshot_source") or cfg.get("reset_command")
+        self._engine = create_engine(cfg["db_url"]) if cfg.get("db_url") else None
+
+    def restore_snapshot(self) -> None:
+        cmd = self.cfg.get("reset_command")
+        if not cmd:
+            raise RuntimeError(f"dashboard {self.name!r} has no reset_command configured (needs the real seed script)")
+        env = {**os.environ, **{k: str(v) for k, v in self.cfg.get("reset_env", {}).items()}}
+        r = subprocess.run(shlex.split(cmd), cwd=self.cfg.get("reset_cwd"), env=env, capture_output=True, text=True,
+                           timeout=300)
+        if r.returncode != 0:
+            raise RuntimeError(f"snapshot restore failed for {self.name}: {r.stderr[-500:]}")
+
+    def clear_sessions(self) -> None:
+        if not self._engine:
+            return
+        from sqlalchemy import text
+        with self._engine.begin() as c:
+            for t in self.cfg.get("session_tables", []):
+                c.execute(text(f'DELETE FROM "{t}"'))
+
+    def clear_caches(self) -> None:
+        url = self.cfg.get("cache_clear_url")
+        if url:
+            import httpx
+            httpx.post(url, timeout=10)
+
+    def prepare_context(self, context, role: str) -> None:
+        login = self.cfg.get("logins", {}).get(role)
+        if not login:
+            return
+        page = context.new_page()
+        page.goto(self.base_url + login["url"])
+        for sel, val in login["fields"].items():
+            page.fill(f"[name={sel}]", val)
+        page.click(login.get("submit", "button[type=submit]"))
+        page.wait_for_load_state("domcontentloaded")
+        page.close()
+
+    def initial_url(self, role: str) -> str:
+        return self.base_url + self.cfg.get("start_paths", {}).get(role, "/")
+
+    def table_hashes(self) -> dict[str, str]:
+        from app.services.reset.state_hasher import hash_tables
+        if not self._engine:
+            return {}
+        return hash_tables(self._engine, self.cfg.get("hash_tables", []), set(self.cfg.get("volatile_columns", [])))
+
+    def db_engine(self) -> Engine | None:
+        return self._engine
+
+    def verification_queries(self) -> dict[str, str]:
+        return dict(self.cfg.get("verification_queries", {}))
+
+
+_REGISTRY: dict[str, DashboardAdapter] = {}
+
+
+def register_dashboard(adapter: DashboardAdapter) -> None:
+    _REGISTRY[adapter.name] = adapter
+
+
+def get_dashboard(name: str) -> DashboardAdapter:
+    if name not in _REGISTRY:
+        _load_from_config()
+    if name not in _REGISTRY:
+        raise KeyError(f"dashboard {name!r} is not registered (real dashboards are pending teammate integration; "
+                       f"see docs/integration_guide.md)")
+    return _REGISTRY[name]
+
+
+def _load_from_config() -> None:
+    p = Path(get_settings().dashboards_config)
+    if p.exists():
+        for cfg in json.loads(p.read_text(encoding="utf-8")).get("dashboards", []):
+            if cfg["name"] not in _REGISTRY:
+                register_dashboard(ExternalDashboardAdapter(cfg))
+
+
+def clear_registry() -> None:
+    _REGISTRY.clear()
