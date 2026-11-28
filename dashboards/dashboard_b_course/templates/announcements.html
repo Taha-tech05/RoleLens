@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Announcements{% endblock %}
+{% block content %}
+<h1>Announcements</h1>
+{% if can_post %}
+<h2>Post an announcement</h2>
+<form class="stack card" method="post">
+  <label>Course <select name="course_id" required>{% for c in courses %}<option value="{{ c.id }}">{{ c.code }} – {{ c.title }}</option>{% endfor %}</select></label>
+  {% if flag('p19') %}<input name="title" placeholder="Title" required>{% else %}<label>Title <input name="title" required></label>{% endif %}
+  <label>Message <textarea name="body" rows="4" required></textarea></label>
+  <button class="btn" type="submit">Post announcement</button>
+</form>
+<h2>Posted</h2>
+{% endif %}
+{% if flag('p20') and not can_post %}<p><button class="btn secondary" type="button">Mark all as read</button></p>{% endif %}
+<div class="cards">
+{% for r in rows %}<article class="card"><h3>{{ r.title }}</h3><p class="muted">{{ r.code }} · {{ r.posted_at }}</p><p>{{ r.body }}</p></article>
+{% else %}<p>No announcements yet.</p>{% endfor %}
+</div>
+{% endblock %}

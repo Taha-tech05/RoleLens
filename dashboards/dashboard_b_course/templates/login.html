@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block content %}
+<h1>Log in to CourseHub</h1>
+<form class="stack card" method="post">
+  <label>Username <input name="username" autocomplete="username" required></label>
+  {% if flag('p04') %}<input name="password" type="password" placeholder="Password" autocomplete="current-password" required>{% else %}<label>Password <input name="password" type="password" autocomplete="current-password" required></label>{% endif %}
+  <button class="btn" type="submit">Log in</button>
+</form>
+{% endblock %}

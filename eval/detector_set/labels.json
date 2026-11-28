@@ -1,0 +1,399 @@
+[
+ {
+  "id": "c01",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c02",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c03",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c04",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c05",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c06",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c07",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c08",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c09",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c10",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c11",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c12",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c13",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c14",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c15",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c16",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c17",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c18",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c19",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c20",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c21",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c22",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c23",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c24",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c25",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c26",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c27",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c28",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c29",
+  "kind": "working",
+  "expected": [
+   "working"
+  ]
+ },
+ {
+  "id": "c30",
+  "kind": "silent",
+  "expected": [
+   "missing_feedback",
+   "working"
+  ]
+ },
+ {
+  "id": "c31",
+  "kind": "silent",
+  "expected": [
+   "missing_feedback",
+   "working"
+  ]
+ },
+ {
+  "id": "c32",
+  "kind": "silent",
+  "expected": [
+   "missing_feedback",
+   "working"
+  ]
+ },
+ {
+  "id": "c33",
+  "kind": "silent",
+  "expected": [
+   "missing_feedback",
+   "working"
+  ]
+ },
+ {
+  "id": "c34",
+  "kind": "silent",
+  "expected": [
+   "missing_feedback",
+   "working"
+  ]
+ },
+ {
+  "id": "c35",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c36",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c37",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c38",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c39",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c40",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c41",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c42",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c43",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c44",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c45",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c46",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c47",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c48",
+  "kind": "dead",
+  "expected": [
+   "candidate_dead"
+  ]
+ },
+ {
+  "id": "c49",
+  "kind": "broken",
+  "expected": [
+   "broken"
+  ]
+ },
+ {
+  "id": "c50",
+  "kind": "broken",
+  "expected": [
+   "broken"
+  ]
+ },
+ {
+  "id": "c51",
+  "kind": "broken",
+  "expected": [
+   "broken"
+  ]
+ },
+ {
+  "id": "c52",
+  "kind": "broken",
+  "expected": [
+   "broken"
+  ]
+ },
+ {
+  "id": "c53",
+  "kind": "broken",
+  "expected": [
+   "broken"
+  ]
+ },
+ {
+  "id": "c54",
+  "kind": "broken",
+  "expected": [
+   "broken"
+  ]
+ },
+ {
+  "id": "c55",
+  "kind": "broken",
+  "expected": [
+   "broken"
+  ]
+ },
+ {
+  "id": "c56",
+  "kind": "broken",
+  "expected": [
+   "broken"
+  ]
+ }
+]

@@ -30,3 +30,6 @@ eval/exports/*
 eval/results/*
 !eval/exports/.gitkeep
 !eval/results/.gitkeep
+# planted-issue flags and labels stay out of the repo (blinding rule)
+flags*.json
+dashboards/dashboard_b_course/private/

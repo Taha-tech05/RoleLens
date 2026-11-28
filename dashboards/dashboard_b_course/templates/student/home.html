@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.name }}</h1>
+<h2>My courses</h2>
+<div class="cards">{% for c in courses %}<article class="card"><h3>{{ c.code }} – {{ c.title }}</h3><p class="muted">Teacher: {{ c.teacher }}</p></article>
+{% else %}<p>You are not registered for any course. <a href="{{ url_for('student_courses_page') }}">Find a course</a>.</p>{% endfor %}</div>
+<h2>Due soon</h2>
+{% if flag('p07') %}<p><button class="btn secondary" type="button">View calendar</button></p>{% endif %}
+<div class="cards">{% for a in pending %}<article class="card"><h3>{{ a.title }}</h3><p class="muted">{{ a.code }} · due {{ a.due_date }}</p>
+<a class="btn" href="{{ url_for('submit_wizard', aid=a.id) }}">{% if flag('p06') %}➤{% else %}Submit{% endif %}</a></article>
+{% else %}<p>Nothing due right now.</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Assignments{% endblock %}
+{% block content %}
+<h1>Assignments</h1>
+<h2>Create an assignment</h2>
+<form class="stack card" method="post">
+  <label>Course <select name="course_id" required>{% for c in courses %}<option value="{{ c.id }}">{{ c.code }} – {{ c.title }}</option>{% endfor %}</select></label>
+  <label>Title <input name="title" required></label>
+  <label>Instructions <textarea name="description" rows="3"></textarea></label>
+  <label>{% if flag('p22') %}Deadline (ISO 8601){% else %}Due date{% endif %} <input name="due_date" type="date" required></label>
+  <button class="btn" type="submit">Create assignment</button>
+</form>
+<h2>Existing assignments</h2>
+<div class="cards">{% for a in assignments %}<article class="card"><h3>{{ a.title }}</h3><p class="muted">{{ a.code }} · due {{ a.due_date }}</p>
+<form class="stack" method="post" action="{{ url_for('extend_due', aid=a.id) }}">
+  <label>New due date <input name="due_date" type="date" value="{{ a.due_date }}" required></label>
+  <button class="btn secondary" type="submit">Change due date</button>
+</form></article>{% else %}<p>No assignments yet.</p>{% endfor %}</div>
+{% endblock %}

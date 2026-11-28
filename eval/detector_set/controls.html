@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Detector set</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cell { border: 1px solid #ccc; padding: 8px; }
+  .fake-btn { display: inline-block; cursor: pointer; background: #1f5fbf; color: #fff; padding: 4px 10px; }
+  .active { background: gold; }
+  #toast { position: fixed; top: 8px; right: 8px; background: #222; color: #fff; padding: 6px 12px; }
+  section { height: 500px; border-top: 1px solid #eee; }
+</style></head>
+<body>
+<h1>Detector evaluation set</h1>
+<p>Search <input id="q"> Saved preference: <span id="pref"></span></p>
+<div class="grid">
+<div class="cell"><a id="c01" href="#s1">Jump to section 1</a></div>
+<div class="cell"><a id="c02" href="#s2">Jump to section 2</a></div>
+<div class="cell"><a id="c03" href="#s3">Jump to section 3</a></div>
+<div class="cell"><a id="c04" href="#s4">Jump to section 4</a></div>
+<div class="cell"><a id="c05" href="page2.html?from=1">Open details 1</a></div>
+<div class="cell"><a id="c06" href="page2.html?from=2">Open details 2</a></div>
+<div class="cell"><a id="c07" href="page2.html?from=3">Open details 3</a></div>
+<div class="cell"><button id="c08" onclick="this.textContent = 'Shown'">Show more</button></div>
+<div class="cell"><button id="c09" onclick="this.textContent = 'Shown'">Show more</button></div>
+<div class="cell"><button id="c10" onclick="this.textContent = 'Shown'">Show more</button></div>
+<div class="cell"><button id="c11" onclick="this.textContent = 'Shown'">Show more</button></div>
+<div class="cell"><button id="c12" aria-expanded="false" onclick="toggle(this)">Filters</button><div class="panel" hidden>Filter options</div></div>
+<div class="cell"><button id="c13" aria-expanded="false" onclick="toggle(this)">Filters</button><div class="panel" hidden>Filter options</div></div>
+<div class="cell"><button id="c14" aria-expanded="false" onclick="toggle(this)">Filters</button><div class="panel" hidden>Filter options</div></div>
+<div class="cell"><button id="c15" onclick="this.classList.toggle('active')">Star</button></div>
+<div class="cell"><button id="c16" onclick="this.classList.toggle('active')">Star</button></div>
+<div class="cell"><label><input id="c17" type="checkbox"> Remember me</label></div>
+<div class="cell"><label><input id="c18" type="checkbox"> Remember me</label></div>
+<div class="cell"><button id="c19" onclick="alert('Saved')">Save (alert)</button></div>
+<div class="cell"><button id="c20" onclick="alert('Saved')">Save (alert)</button></div>
+<div class="cell"><a id="c21" href="page2.html" target="_blank">Open in new tab</a></div>
+<div class="cell"><a id="c22" href="data:text/plain,hello" download="hello.txt">Download file</a></div>
+<div class="cell"><button id="c23" onclick="document.getElementById('q').focus()">Search</button></div>
+<div class="cell"><button id="c24" onclick="document.getElementById('q').focus()">Search</button></div>
+<div class="cell"><button id="c25" onclick="setTimeout(() => toast('Saved'), 2000)">Save (toast after 2 s)</button></div>
+<div class="cell"><button id="c26" onclick="setTimeout(() => toast('Saved'), 2000)">Save (toast after 2 s)</button></div>
+<div class="cell"><button id="c27" onclick="setTimeout(() => toast('Saved'), 2000)">Save (toast after 2 s)</button></div>
+<div class="cell"><button id="c28" onclick="fetch('ok.json').then(() => setTimeout(() => this.textContent = 'Loaded', 1500))">Load (delayed)</button></div>
+<div class="cell"><button id="c29" onclick="fetch('ok.json').then(() => setTimeout(() => this.textContent = 'Loaded', 1500))">Load (delayed)</button></div>
+<div class="cell"><button id="c30" onclick="navigator.clipboard.writeText('link')">Copy link</button></div>
+<div class="cell"><button id="c31" onclick="navigator.clipboard.writeText('link')">Copy link</button></div>
+<div class="cell"><button id="c32" onclick="navigator.sendBeacon('beacon', 'x')">Track</button></div>
+<div class="cell"><button id="c33" onclick="navigator.sendBeacon('beacon', 'x')">Track</button></div>
+<div class="cell"><button id="c34" onclick="localStorage.setItem('pref', 'yes')">Save preference</button></div>
+<div class="cell"><button id="c35">Submit</button></div>
+<div class="cell"><button id="c36">Submit</button></div>
+<div class="cell"><button id="c37">Submit</button></div>
+<div class="cell"><div id="c38" class="fake-btn">Continue</div></div>
+<div class="cell"><div id="c39" class="fake-btn">Continue</div></div>
+<div class="cell"><div id="c40" class="fake-btn">Continue</div></div>
+<div class="cell"><a id="c41" href="#">Learn more</a></div>
+<div class="cell"><a id="c42" href="#">Learn more</a></div>
+<div class="cell"><a id="c43" href="#">Learn more</a></div>
+<div class="cell"><a id="c44" href="javascript:void(0)">Settings</a></div>
+<div class="cell"><a id="c45" href="javascript:void(0)">Settings</a></div>
+<div class="cell"><button id="c46" onclick="event.preventDefault()">Apply</button></div>
+<div class="cell"><button id="c47" onclick="event.preventDefault()">Apply</button></div>
+<div class="cell"><span id="c48" role="button" class="fake-btn">Next</span></div>
+<div class="cell"><button id="c49" onclick="null.go()">Export</button></div>
+<div class="cell"><button id="c50" onclick="null.go()">Export</button></div>
+<div class="cell"><button id="c51" onclick="null.go()">Export</button></div>
+<div class="cell"><button id="c52" onclick="null.go()">Export</button></div>
+<div class="cell"><button id="c53" onclick="openWizard()">Start wizard</button></div>
+<div class="cell"><button id="c54" onclick="openWizard()">Start wizard</button></div>
+<div class="cell"><button id="c55" onclick="fetch('missing-endpoint')">Sync</button></div>
+<div class="cell"><button id="c56" onclick="fetch('missing-endpoint')">Sync</button></div>
+</div>
+<section id="s1">Section 1</section><section id="s2">Section 2</section>
+<section id="s3">Section 3</section><section id="s4">Section 4</section>
+<script>
+  document.getElementById('pref').textContent = localStorage.getItem('pref') || 'none';
+  function toggle(b) { const open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open)); b.nextElementSibling.hidden = open; }
+  function toast(msg) { const t = document.createElement('div'); t.id = 'toast'; t.textContent = msg;
+    document.body.append(t); }
+</script>
+</body></html>
