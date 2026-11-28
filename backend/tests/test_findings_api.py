@@ -42,3 +42,27 @@ def test_deterministic_check_findings_fit_the_shared_schema(client):
                 url="http://127.0.0.1:5002/student", element="main > p > button", evidence={"text": "View calendar"})
     assert FindingSchema(**f).severity == "high" and f["run_id"] is None
     assert client.post("/findings", json=[f]).json()[0]["issue_type"] == "dead_control"
+
+
+def test_recommendation_goes_through_the_shared_llm_client(client, monkeypatch):
+    import json
+    from app.database.connection import session_scope
+    from app.database.models import LLMCall
+    from app.services.llm.client import LLMClient
+    from app.services.llm.providers.mock import MockProvider
+    from app.services.recommendation_writer import service
+    reply = {"finding_id": "detector-1", "change": "Remove the View calendar button or make it open the calendar",
+             "rationale": "Clicking it does nothing, so users think the page is broken."}
+    llm = LLMClient(provider=MockProvider(handler=lambda system, messages: json.dumps(reply)))
+    monkeypatch.setattr(service, "LLMClient", lambda: llm)
+    client.post("/findings", json=[detector_finding()])
+    r = client.post("/findings/detector-1/recommendation")
+    assert r.status_code == 200 and r.json()["change"].startswith("Remove the View calendar")
+    with session_scope() as s:
+        assert s.query(LLMCall).filter_by(component="recommendation_writer").count() == 1
+
+
+def test_recommendation_errors(client):
+    assert client.post("/findings/nope/recommendation").status_code == 404
+    client.post("/findings", json=[detector_finding()])
+    assert client.post("/findings/detector-1/recommendation").status_code == 502  # mock reply is not a recommendation
