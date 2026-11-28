@@ -49,8 +49,8 @@ def issue_key(finding: object) -> str:
     if isinstance(evidence, dict):
         evidence = evidence.get("description") or json.dumps(evidence, sort_keys=True, default=str)
     text = _WHITESPACE_RE.sub(" ", str(evidence)).strip().lower()
-    if not text:
-        return ""
+    if not text:  # nothing to compare: keep it separate instead of merging every such finding on the element
+        return "unspecified-" + str(getattr(finding, "finding_id", "") or id(finding))
     return "unspecified-" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
 
 

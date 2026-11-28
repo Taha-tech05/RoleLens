@@ -396,3 +396,10 @@ def test_pipeline_does_not_mutate_input():
     assert finding.fingerprint == ""
     assert finding.severity == ""
     assert finding.run_ids == []
+
+
+def test_findings_without_type_or_evidence_stay_separate():
+    a = make_finding(finding_id="f1", issue_type="", evidence="")
+    b = make_finding(finding_id="f2", issue_type="", evidence="")
+    apply_fingerprints([a, b])
+    assert a.fingerprint != b.fingerprint
