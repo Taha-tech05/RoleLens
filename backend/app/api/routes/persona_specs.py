@@ -1,5 +1,5 @@
 """Persona-spec drafting endpoint (T5): owner form -> unconfirmed persona drafts."""
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from app.schemas.persona import Level
@@ -18,5 +18,8 @@ class DraftRequest(BaseModel):
 
 @router.post("/draft", response_model=DraftResponse)
 def draft_persona_specs(req: DraftRequest):
-    return draft_all(form=req.form, crawl_summary=req.crawl_summary, levels=req.levels,
-                     suggest_tasks=req.suggest_tasks)
+    try:
+        return draft_all(form=req.form, crawl_summary=req.crawl_summary, levels=req.levels,
+                         suggest_tasks=req.suggest_tasks)
+    except (ValueError, RuntimeError) as exc:  # model reply still invalid after repair, or the LLM call failed
+        raise HTTPException(502, detail=str(exc)) from exc

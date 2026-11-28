@@ -101,6 +101,7 @@ def _retrieve_postgres(session: Session, query_vector: list[float], k: int) -> l
         rows = session.execute(statement, {"q": _vector_literal(query_vector), "k": k}).mappings().all()
     except Exception as exc:  # pgvector unavailable/extension missing -> Python fallback
         log.warning("pgvector_retrieval_failed", extra={"error": str(exc)[:300]})
+        session.rollback()  # a failed statement aborts the PostgreSQL transaction; the fallback query needs a clean one
         return None
     return [
         RetrievedChunk(
