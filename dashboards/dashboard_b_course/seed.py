@@ -26,6 +26,7 @@ CREATE TABLE submissions (id INTEGER PRIMARY KEY, assignment_id INTEGER NOT NULL
 CREATE TABLE announcements (id INTEGER PRIMARY KEY, course_id INTEGER NOT NULL REFERENCES courses(id),
                             title TEXT NOT NULL, body TEXT NOT NULL, posted_at TEXT NOT NULL);
 """
+TABLES = ("announcements", "submissions", "assignments", "enrollments", "courses", "users")
 
 # Test accounts: password for every account is "password123" (synthetic data only).
 USERS = [
@@ -61,10 +62,12 @@ ANNOUNCEMENTS = [
 
 
 def seed(db_path: Path = DB_PATH) -> None:
-    db_path.unlink(missing_ok=True)
+    # Drop tables instead of deleting the file: on Windows the file cannot be deleted while the
+    # running app or the backend's reset hasher still holds a connection to it.
     con = sqlite3.connect(db_path)
     with con:
-        con.executescript(SCHEMA)
+        con.executescript("PRAGMA foreign_keys = OFF;" + "".join(
+            f"DROP TABLE IF EXISTS {t};" for t in TABLES) + SCHEMA)
         # Fixed salt keeps hashes identical across resets so table hashes match (test accounts only).
         salt = "rolelens"
         digest = hashlib.pbkdf2_hmac("sha256", b"password123", salt.encode(), 1000).hex()
