@@ -70,7 +70,7 @@ Task tracking for the three team members. Based on `RoleLens_Team_Task_Guide.pdf
 
 - [x] Taha: T5 draft endpoint + owner-form/crawl-summary service; `scripts/build_persona_specs.py confirm` filters confirmed low/high specs and url/text-only task suggestions. See `docs/integration_guide.md`.
 - [ ] Taha: unmarked jargon list and API routes for synthesis/diff (T7a/T8). Dashboard A reset command + task validation/loading are done (T1b/T3).
-- [ ] Hasan: Dashboard B tasks/personas for the clean version and its `dashboards.json` entry (db_url, hash_tables). Real LLM judge and `POST /labels` are wired.
+- [x] Hasan: Dashboard B registered: `dashboards.example.json` entry (db outcomes, hash tables), 10 tasks and 6 personas with loaders. Real experiment still needs `run_experiment.py` to accept real dashboards (A6).
 - [ ] Ali: freeze Persona Engine parameters (`scripts/freeze_persona_config.py`), then request planted labels; real pilot on Dashboard B/A; paid/higher-limit LLM tier for the 300-run experiment.
 - [ ] Second annotation: Ali for Taha's persona-spec set and Hasan's recommendation set (`scripts/annotate.py`); Hasan/Taha for Ali's judge and UX sets.
 - Report: `docs/RoleLens_Ali_Implementation_Report.pdf`.

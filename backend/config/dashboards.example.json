@@ -8,15 +8,23 @@
       "reset_command": "python seed.py",
       "reset_cwd": "../dashboards/dashboard_b_course",
       "reset_env": {"COURSEHUB_FLAGS": ""},
-      "db_url": "sqlite:///../dashboards/dashboard_b_course/REPLACE_WITH_REAL_DB_FILE.db",
-      "hash_tables": ["REPLACE_WITH_KEY_TABLES"],
-      "volatile_columns": ["created_at"],
+      "db_url": "sqlite:///../dashboards/dashboard_b_course/coursehub.db",
+      "hash_tables": ["users", "courses", "enrollments", "assignments", "submissions", "announcements"],
+      "volatile_columns": [],
       "session_tables": [],
       "logins": {
         "student": {"url": "/login", "fields": {"username": "s.ahmed", "password": "password123"}, "submit": "button[type=submit]"},
         "teacher": {"url": "/login", "fields": {"username": "t.khan", "password": "password123"}, "submit": "button[type=submit]"}
       },
-      "verification_queries": {}
+      "start_paths": {"student": "/student", "teacher": "/teacher"},
+      "verification_queries": {
+        "submission": "SELECT 1 FROM submissions WHERE assignment_id = :assignment_id AND student_id = :student_id",
+        "enrollment": "SELECT 1 FROM enrollments WHERE student_id = :student_id AND course_id = :course_id",
+        "graded": "SELECT 1 FROM submissions WHERE id = :submission_id AND grade IS NOT NULL",
+        "announcement": "SELECT 1 FROM announcements WHERE course_id = :course_id",
+        "due_date": "SELECT 1 FROM assignments WHERE id = :assignment_id AND due_date = :due_date",
+        "new_assignment": "SELECT 1 FROM assignments WHERE course_id = :course_id AND id > :last_seed_id"
+      }
     },
     {
       "name": "dashboard_a",

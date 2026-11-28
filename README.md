@@ -120,6 +120,11 @@ Test accounts (password `password123`): teachers `t.khan`, `t.malik`; students `
 Planted issues are switched by a JSON flags file at the path in `COURSEHUB_FLAGS`; with no file, the site is the clean version.
 Planted version: `COURSEHUB_FLAGS=private/flags_all.json`. The `private/` folder (flags and labels) is gitignored; share it only after the Persona Engine parameters are frozen (blinding rule).
 
+Register it with the backend (entry `dashboard_b` in `backend/config/dashboards.json`, copied from the example):
+
+    python scripts/load_tasks.py --file dashboards/dashboard_b_course/tasks.json        # 5 tasks per role
+    python scripts/load_personas.py --file dashboards/dashboard_b_course/personas.json  # low/medium/high per role
+
 ### Frontend
     cd frontend && npm run dev              # http://localhost:3000
 Reads and writes the backend at `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`); start the backend first.

@@ -1,0 +1,56 @@
+[
+  {
+    "dashboard": "dashboard_b",
+    "role": "student",
+    "literacy": "low",
+    "digital_skill": "low",
+    "constraints": [],
+    "narrative": "A student who reads slowly, knows only everyday words and avoids unfamiliar icons and menus.",
+    "confirmed_by_owner": true
+  },
+  {
+    "dashboard": "dashboard_b",
+    "role": "student",
+    "literacy": "medium",
+    "digital_skill": "medium",
+    "constraints": [],
+    "narrative": "A student who reads well but skips long text and uses only common controls.",
+    "confirmed_by_owner": true
+  },
+  {
+    "dashboard": "dashboard_b",
+    "role": "student",
+    "literacy": "high",
+    "digital_skill": "high",
+    "constraints": [],
+    "narrative": "A student who reads easily and is comfortable with icons, menus and multi-step forms.",
+    "confirmed_by_owner": true
+  },
+  {
+    "dashboard": "dashboard_b",
+    "role": "teacher",
+    "literacy": "low",
+    "digital_skill": "low",
+    "constraints": [],
+    "narrative": "A teacher who reads slowly, knows only everyday words and avoids unfamiliar icons and menus.",
+    "confirmed_by_owner": true
+  },
+  {
+    "dashboard": "dashboard_b",
+    "role": "teacher",
+    "literacy": "medium",
+    "digital_skill": "medium",
+    "constraints": [],
+    "narrative": "A teacher who reads well but skips long text and uses only common controls.",
+    "confirmed_by_owner": true
+  },
+  {
+    "dashboard": "dashboard_b",
+    "role": "teacher",
+    "literacy": "high",
+    "digital_skill": "high",
+    "constraints": [],
+    "narrative": "A teacher who reads easily and is comfortable with icons, menus and multi-step forms.",
+    "confirmed_by_owner": true
+  }
+]

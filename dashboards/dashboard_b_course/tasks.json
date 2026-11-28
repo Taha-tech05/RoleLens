@@ -1,0 +1,146 @@
+[
+  {
+    "task_id": "DB-STU-01",
+    "dashboard": "dashboard_b",
+    "role": "student",
+    "description": "Submit your answer for the Functions Quiz.",
+    "expected_outcome": {
+      "type": "db",
+      "value": {
+        "query_id": "submission",
+        "params": {
+          "assignment_id": 2,
+          "student_id": 3
+        }
+      }
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-STU-02",
+    "dashboard": "dashboard_b",
+    "role": "student",
+    "description": "Find the grade you got for the Limits Worksheet.",
+    "expected_outcome": {
+      "type": "text",
+      "value": "92"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-STU-03",
+    "dashboard": "dashboard_b",
+    "role": "student",
+    "description": "Register for the Technical Writing course.",
+    "expected_outcome": {
+      "type": "db",
+      "value": {
+        "query_id": "enrollment",
+        "params": {
+          "student_id": 3,
+          "course_id": 4
+        }
+      }
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-STU-04",
+    "dashboard": "dashboard_b",
+    "role": "student",
+    "description": "Find out which day the Calculus quiz was moved to.",
+    "expected_outcome": {
+      "type": "text",
+      "value": "Thursday 4 December"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-STU-05",
+    "dashboard": "dashboard_b",
+    "role": "student",
+    "description": "Read your teacher's feedback on the Limits Worksheet.",
+    "expected_outcome": {
+      "type": "text",
+      "value": "Excellent."
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-TEA-01",
+    "dashboard": "dashboard_b",
+    "role": "teacher",
+    "description": "Give Sara Ahmed a grade for her Loops Practice submission.",
+    "expected_outcome": {
+      "type": "db",
+      "value": {
+        "query_id": "graded",
+        "params": {
+          "submission_id": 3
+        }
+      }
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-TEA-02",
+    "dashboard": "dashboard_b",
+    "role": "teacher",
+    "description": "Tell the Databases students that the exam will be in Hall B.",
+    "expected_outcome": {
+      "type": "db",
+      "value": {
+        "query_id": "announcement",
+        "params": {
+          "course_id": 2
+        }
+      }
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-TEA-03",
+    "dashboard": "dashboard_b",
+    "role": "teacher",
+    "description": "Find out which students are registered for Databases.",
+    "expected_outcome": {
+      "type": "text",
+      "value": "Omar Raza"
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-TEA-04",
+    "dashboard": "dashboard_b",
+    "role": "teacher",
+    "description": "Move the due date of Loops Practice to 15 December 2026.",
+    "expected_outcome": {
+      "type": "db",
+      "value": {
+        "query_id": "due_date",
+        "params": {
+          "assignment_id": 1,
+          "due_date": "2026-12-15"
+        }
+      }
+    },
+    "max_steps": 35
+  },
+  {
+    "task_id": "DB-TEA-05",
+    "dashboard": "dashboard_b",
+    "role": "teacher",
+    "description": "Create a new assignment for the Databases course.",
+    "expected_outcome": {
+      "type": "db",
+      "value": {
+        "query_id": "new_assignment",
+        "params": {
+          "course_id": 2,
+          "last_seed_id": 4
+        }
+      }
+    },
+    "max_steps": 35
+  }
+]
