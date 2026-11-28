@@ -122,6 +122,7 @@ Planted version: `COURSEHUB_FLAGS=private/flags_all.json`. The `private/` folder
 
 ### Frontend
     cd frontend && npm run dev              # http://localhost:3000
+Reads and writes the backend at `NEXT_PUBLIC_API_URL` (default `http://localhost:8000`); start the backend first.
 
 ### Deterministic checks (H2)
     cd backend && python -m app.services.deterministic_checks.run URL [URL ...] --login USER:PASS --role student --out findings.json \
