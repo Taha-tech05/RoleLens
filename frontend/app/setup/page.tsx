@@ -92,6 +92,8 @@ export default function Setup() {
   const [nReset, setNReset] = useState("");
   const [nRoles, setNRoles] = useState<NewRole[]>([emptyNewRole("user"), emptyNewRole("admin")]);
   const [regMsg, setRegMsg] = useState("");
+  const [fixReset, setFixReset] = useState("");
+  const [fixMsg, setFixMsg] = useState("");
 
   const reload = useCallback(async (pick?: string) => {
     try {
@@ -153,9 +155,15 @@ export default function Setup() {
     }
   };
 
-  const draftSpecs = () => setSpecs(roles.map(r => ({ role: r.role, literacy: r.literacy, digital_skill: r.digital_skill,
-    constraints: r.constraints.split(",").map(s => s.trim()).filter(Boolean),
-    narrative: `A ${r.role} with ${r.literacy} literacy and ${r.digital_skill} digital skill.`, confirmed_by_owner: false })));
+  // The experiment contrasts a low-literacy/low-skill persona with a high/high one for every role, so both are always
+  // drafted; the level chosen on the Roles step is added as a third persona when it differs from those two.
+  const draftSpecs = () => setSpecs(roles.flatMap(r => {
+    const constraints = r.constraints.split(",").map(s => s.trim()).filter(Boolean);
+    const pairs: [Level, Level][] = [["low", "low"], ["high", "high"]];
+    if (!pairs.some(([l, d]) => l === r.literacy && d === r.digital_skill)) pairs.push([r.literacy, r.digital_skill]);
+    return pairs.map(([literacy, digital_skill]) => ({ role: r.role, literacy, digital_skill, constraints,
+      narrative: `A ${r.role} with ${literacy} literacy and ${digital_skill} digital skill.`, confirmed_by_owner: false }));
+  }));
 
   const save = async (thenRun: boolean) => {
     try {
@@ -176,6 +184,11 @@ export default function Setup() {
         roles: nRoles.filter(r => r.role.trim()).map(r => ({ ...r, role: r.role.trim(), username_field: "username", password_field: "password" })) });
       await reload(nName.trim());
     } catch (e) { setRegMsg(String(e)); }
+  };
+  const patchDash = async (body: { reset_url?: string; base_url?: string }) => {
+    setFixMsg("");
+    try { await api(`/dashboards/${selected}`, { method: "PATCH", body: JSON.stringify(body) }); setFixReset(""); await reload(selected); setFixMsg("Saved."); }
+    catch (e) { setFixMsg(String(e)); }
   };
   const setNRole = (i: number, patch: Partial<NewRole>) => setNRoles(rs => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
 
@@ -245,6 +258,23 @@ export default function Setup() {
                 )}
               </div>
               {dash && !dash.up && <p className="hint" style={{ marginTop: 14 }}>{dash.name} is not reachable right now. You can still configure it, but outcome tests and runs need it started (<code>npm run dev</code>).</p>}
+
+              {dash && (!dash.can_reset || !dash.up) && (
+                <div className={css.card} style={{ marginTop: 18 }}>
+                  <h3 style={{ margin: 0 }}>Make {dash.name} ready to run</h3>
+                  {!dash.up && <p className="hint" style={{ margin: 0 }}>Nothing answers at <code>{dash.base_url}</code>. Start the site, or correct its address below.</p>}
+                  {!dash.can_reset && <p className="hint" style={{ margin: 0 }}>No reset URL is configured. Every run must start from the same clean data, so runs cannot start until this site exposes a reset endpoint (called with POST) and you enter it here.</p>}
+                  <div className={css.two} style={{ gridTemplateColumns: "1fr 1fr" }}>
+                    <label className={css.field}><span>Base URL</span><input defaultValue={dash.base_url} key={dash.base_url} onBlur={e => { if (e.target.value.trim() && e.target.value.trim() !== dash.base_url) patchDash({ base_url: e.target.value.trim() }); }} /></label>
+                    <label className={css.field}><span>Reset URL</span><input value={fixReset} onChange={e => setFixReset(e.target.value)} placeholder={`${dash.base_url}/api/reset`} /></label>
+                  </div>
+                  <div className={css.toolbar} style={{ marginTop: 0 }}>
+                    <button type="button" className="secondary" onClick={() => patchDash({ reset_url: fixReset.trim() })} disabled={!/^https?:\/\/.+/.test(fixReset.trim())}>Save reset URL</button>
+                    <button type="button" className="secondary" onClick={() => reload(selected)}>Re-check</button>
+                    {fixMsg && <span className="hint" style={{ margin: 0 }} role="status">{fixMsg}</span>}
+                  </div>
+                </div>
+              )}
 
               {registering && (
                 <div className={css.card} style={{ marginTop: 18 }}>
@@ -388,7 +418,7 @@ export default function Setup() {
           {step === 3 && dash && (
             <section className="panel">
               <div className={css.head}><h2>Confirm the personas</h2></div>
-              <p className={css.lede}>Each persona combines the role with its literacy and digital-skill level. Tick every card to confirm it is a fair description. The narrative is a template placeholder until the persona-spec builder is connected.</p>
+              <p className={css.lede}>Every role gets a low-literacy/low-skill and a high/high persona, the pair the experiment compares, plus your chosen level if it differs. Tick every card to confirm it is a fair description. The narrative is a template placeholder until the persona-spec builder is connected.</p>
               <div className={css.grid}>
                 {specs?.map((s, i) => (
                   <TiltCard key={i} className={css.card} intensity={4}>
@@ -421,6 +451,19 @@ export default function Setup() {
             <section className="panel">
               <div className={css.head}><h2>Review and launch</h2></div>
               <p className={css.lede}>Check the summary, save it, and continue to the run launcher.</p>
+              <div className={css.card} style={{ marginBottom: 16 }}>
+                <h3 style={{ margin: 0 }}>Before you run</h3>
+                <div className={css.chips}>
+                  <span className={`${css.chip} ${dash.up ? css.ok : css.bad}`}>{dash.up ? "Site is running" : "Site is not running"}</span>
+                  <span className={`${css.chip} ${dash.can_reset ? css.ok : css.bad}`}>{dash.can_reset ? "Reset configured" : "No reset URL: runs cannot start"}</span>
+                  <span className={`${css.chip} ${testedCount === tasks.length ? css.ok : css.warn}`}>{testedCount}/{tasks.length} outcomes tested</span>
+                </div>
+                <ol className={css.explain} style={{ margin: 0, paddingLeft: 18, minHeight: 0 }}>
+                  <li>Save here, then open <strong>Runs</strong> and press Launch. Each run resets the site, logs in as the role and lets the persona agent try the task through the Persona Engine.</li>
+                  <li>Every step is recorded with a screenshot. Success is judged from the end state.</li>
+                  <li>Results appear on <strong>Runs</strong> (status, cost) and <strong>Results</strong>; problems the agent reported appear on <strong>Review</strong> with a replay.</li>
+                </ol>
+              </div>
               <table className={css.review}>
                 <thead><tr><th>Task</th><th>Role</th><th>Outcome</th><th>Steps</th><th>Tested</th></tr></thead>
                 <tbody>

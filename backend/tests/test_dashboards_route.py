@@ -82,3 +82,13 @@ def test_check_outcome_guards(client):
     down = {"role": "student", "expected_outcome": {"type": "text", "value": "Done"}}
     assert client.post(url, json=down).json()["status"] == "site_down"   # demo points at an unreachable port
     assert client.post("/dashboards/ghost/check-outcome", json=down).status_code == 404
+
+
+def test_patch_adds_reset_url_and_rejects_bad_input(client):
+    r = client.patch("/dashboards/demo", json={"reset_url": "http://localhost:9/api/reset"})
+    assert r.status_code == 200
+    saved = json.loads(open(get_settings().dashboards_config, encoding="utf-8").read())["dashboards"][0]
+    assert saved["reset_url"] == "http://localhost:9/api/reset"
+    assert da.get_dashboard("demo").cfg["reset_url"] == "http://localhost:9/api/reset"
+    assert client.patch("/dashboards/demo", json={"base_url": "nope"}).status_code == 422
+    assert client.patch("/dashboards/ghost", json={"reset_url": "http://x"}).status_code == 404

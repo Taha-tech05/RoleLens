@@ -132,6 +132,27 @@ def register(body: NewDashboard):
     return _public(entry, _is_up(base))
 
 
+class DashboardPatch(BaseModel):
+    base_url: str | None = None
+    reset_url: str | None = None
+
+
+@router.patch("/{name}")
+def update_dashboard(name: str, body: DashboardPatch):
+    """Fix a registered site's address or add its HTTP reset URL (needed before runs can start from a clean state)."""
+    cfg = _read_config()
+    entry = next((d for d in cfg["dashboards"] if d["name"] == name), None)
+    if entry is None:
+        raise HTTPException(404, f"dashboard {name!r} is not registered")
+    if body.base_url:
+        entry["base_url"] = _validate_url(body.base_url, "base_url")
+    if body.reset_url:
+        entry["reset_url"] = _validate_url(body.reset_url, "reset_url")
+    _write_config(cfg)
+    register_dashboard(ExternalDashboardAdapter(entry))
+    return _public(entry, _is_up(entry["base_url"]))
+
+
 @router.post("/{name}/check-outcome")
 def check_outcome(name: str, probe: OutcomeProbe):
     """Dry run: open the site as ``role`` at its start page (no agent, no LLM, read-only) and evaluate the expected
