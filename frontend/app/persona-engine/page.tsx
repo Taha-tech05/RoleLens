@@ -52,11 +52,11 @@ export default function PersonaEngine() {
       {out && (
         <div className="cols">
           {["low", "medium", "high"].map(lv => (
-            <TiltCard key={lv} className="panel" intensity={5}>
+            <TiltCard key={lv} className="panel" intensity={3}>
               <section aria-label={`${lv} level`}>
                 <div className="tags" style={{ justifyContent: "space-between" }}>
                   <h2 style={{ margin: 0, textTransform: "capitalize" }}>{lv} literacy</h2>
-                  <span className="tag">Budget {out[lv].observation.budget_left}</span>
+                  <span className="tag gold">Budget {out[lv].observation.budget_left}</span>
                 </div>
                 <h3 style={{ marginTop: 14 }}>Text the agent reads</h3>
                 {out[lv].observation.text_blocks.map((t, i) => <p key={i} className="card">{t}</p>)}
@@ -64,7 +64,7 @@ export default function PersonaEngine() {
                 <ul className="clean-list">
                   {out[lv].observation.elements.map(e => (
                     <li key={e.id}>
-                      <span className="mono" style={{ color: "var(--cyan)" }}>{e.id}</span>{" "}
+                      <span className="mono" style={{ color: "var(--gold-700)", fontWeight: 600 }}>{e.id}</span>{" "}
                       <span>{e.role}: {e.visible_text}</span>
                       {e.masked && <span className="tag warn" style={{ marginLeft: 8 }}>masked</span>}
                     </li>

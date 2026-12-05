@@ -46,7 +46,7 @@ export default async function Report() {
         </div>
         <div className="kpi-card">
           <div className="kpi-label">High Severity</div>
-          <div className="kpi-value" style={{ color: "#fb923c" }}>{highCount}</div>
+          <div className="kpi-value" style={{ color: "#c2410c" }}>{highCount}</div>
         </div>
       </div>
 
@@ -54,7 +54,7 @@ export default async function Report() {
         const items = findings.filter(f => f.category === s.category).sort((a, b) => rank(b) - rank(a));
         return (
           <section key={s.category} className="panel">
-            <h2>{s.title} <span className="tag">{items.length}</span></h2>
+            <h2>{s.title} <span className="tag gold">{items.length}</span></h2>
             {s.note && <p className="hint">{s.note}</p>}
             {items.length === 0 && <p className="hint">None found.</p>}
             {items.map(f => {

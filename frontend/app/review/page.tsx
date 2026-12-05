@@ -6,6 +6,14 @@ import type { Finding, Recommendation, ReviewLabel, TraceStep, Verdict } from "@
 
 const VERDICTS: [Verdict, string][] = [["valid", "Valid"], ["false_positive", "False positive"], ["resolved", "Resolved"]];
 
+// Shows the step screenshot, or says plainly when the image file is not on this machine (e.g. a cleaned-up fixture run).
+function Shot({ src, alt }: { src: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <span>Screenshot file not available for this step. Pick a finding from a real run to see its screens.</span>;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt={alt} onError={() => setFailed(true)} />;
+}
+
 function ReviewInner() {
   const params = useSearchParams();
   const [findings, setFindings] = useState<Finding[] | null>(null);
@@ -22,7 +30,8 @@ function ReviewInner() {
   useEffect(() => {
     api<Finding[]>("/findings").then(setFindings).catch(e => setError(`Could not load findings from ${API}: ${e}`));
   }, []);
-  const finding = findings?.find(f => f.finding_id === fid) ?? findings?.[0];
+  // Default to a real run: the synthetic SYN-* fixture runs have no screenshots on disk.
+  const finding = findings?.find(f => f.finding_id === fid) ?? findings?.find(f => !(f.task_id ?? "").startsWith("SYN-")) ?? findings?.[0];
   // Page scans (axe, detector) have no steps of their own, even when they carry a run_id.
   const runId = finding && (finding.source === "agent" || finding.source === "ux_agent") ? finding.run_id : null;
   useEffect(() => {
@@ -79,13 +88,12 @@ function ReviewInner() {
             <div className="cinema-frame" style={{ marginTop: 14 }}>
               <div className="cinema-bar">
                 <div className="cinema-dots" aria-hidden="true"><span /><span /><span /></div>
-                <span className="mono" style={{ color: "var(--muted)" }}>Step {current.step} · {current.action}</span>
-                <span className="tag">{finding.role ?? "agent"}</span>
+                <span className="mono" style={{ color: "var(--muted-on-dark)" }}>Step {current.step} · {current.action}</span>
+                <span className="tag gold">{finding.role ?? "agent"}</span>
               </div>
               <div className="shot" style={{ margin: 0, border: "none", borderRadius: 0 }}>
                 {current.screenshot_path && runId
-                  // eslint-disable-next-line @next/next/no-img-element
-                  ? <img src={screenshotUrl(runId, current.step)} alt={`Screen at step ${current.step}, target outlined`} />
+                  ? <Shot key={`${runId}-${current.step}`} src={screenshotUrl(runId, current.step)} alt={`Screen at step ${current.step}, target outlined`} />
                   : <span>Screenshot (target outlined) appears here</span>}
               </div>
             </div>

@@ -4,14 +4,14 @@ import type { Finding } from "@/lib/types";
 
 function List({ title, items, accent }: { title: string; items: Finding[]; accent: string }) {
   return (
-    <section className="panel" style={{ borderTopColor: accent }}>
-      <h2>{title} <span className="tag">{items.length}</span></h2>
+    <section className="panel" style={{ borderTop: `3px solid ${accent}` }}>
+      <h2>{title} <span className="tag gold">{items.length}</span></h2>
       {items.length === 0 ? <p className="hint">None.</p> : (
         <ul className="clean-list">
           {items.map(f => (
             <li key={f.fingerprint}>
               <b>{f.issue_type}</b> on <span style={{ color: "var(--ink)" }}>{f.page}</span>{" "}
-              <span className="mono" style={{ color: "var(--cyan)" }}>{f.element}</span>
+              <span className="mono" style={{ color: "var(--gold-700)" }}>{f.element}</span>
             </li>
           ))}
         </ul>
@@ -35,7 +35,7 @@ export default function Compare() {
         Run <code>{comparison.before_run}</code> compared with <code>{comparison.after_run}</code>. Issues are matched by fingerprint (role, task, page, element, issue type).
       </p>
 
-      <TiltCard className="panel" intensity={5}>
+      <TiltCard className="panel" intensity={3}>
         <div className="tags" style={{ justifyContent: "space-between" }}>
           <span className="eyebrow" style={{ margin: 0 }}>Task Success Delta</span>
           <span className="status success">{delta >= 0 ? "+" : ""}{delta} percentage points</span>
@@ -47,7 +47,7 @@ export default function Compare() {
           <div>
             <div className="kpi-label" style={{ marginBottom: 6 }}>Before ({beforePct}%)</div>
             <div className="progress-track">
-              <div className="progress-fill" style={{ width: `${beforePct}%`, background: "var(--muted)", boxShadow: "none" }} />
+              <div className="progress-fill" style={{ width: `${beforePct}%`, background: "var(--muted)" }} />
             </div>
           </div>
           <div>
@@ -59,9 +59,9 @@ export default function Compare() {
         </div>
       </TiltCard>
 
-      <List title="Resolved" items={comparison.resolved} accent="rgba(52, 211, 153, 0.5)" />
-      <List title="Still present" items={comparison.still_present} accent="rgba(251, 191, 36, 0.5)" />
-      <List title="New" items={comparison.new} accent="rgba(251, 113, 133, 0.5)" />
+      <List title="Resolved" items={comparison.resolved} accent="var(--emerald)" />
+      <List title="Still present" items={comparison.still_present} accent="var(--amber)" />
+      <List title="New" items={comparison.new} accent="var(--rose)" />
     </>
   );
 }

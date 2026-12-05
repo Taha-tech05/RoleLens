@@ -1,0 +1,165 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{url}
+\begin{document}
+\title{RoleLens: Enforcing Literacy and Digital-Skill Constraints on LLM Web Agents for Usability Testing of Role-Based Dashboards}
+\author{\IEEEauthorblockN{Muhammad Ali \and Taha \and Hasan}\IEEEauthorblockA{Department of Computer Science, FAST-NUCES, AI-4009 Generative AI}}
+\maketitle
+\begin{abstract}
+LLM agents can operate web interfaces, but they behave like expert readers: they read every word, understand every term and open every menu, so they miss exactly the usability problems that affect less literate or less experienced users. Describing a persona in the prompt does not change what the agent perceives. We present RoleLens, a system in which literacy and digital-skill levels are enforced in code between the browser and the agent (reading budget, vocabulary mask, icon and hidden-control gating, error masking and a patience budget), and an experimental infrastructure that makes comparisons fair: identical prompts for the prompt-only and enforced conditions, a snapshot reset with a state hash before every run, end-state task outcomes and versioned prompts with per-call logging. PRELIMINARY BUILD: the primary experiment has not finished, so this draft reports the method, the pre-registered design and the evidence available so far (pilots, model comparison and robustness suite).
+\end{abstract}
+\begin{IEEEkeywords}
+usability testing, LLM agents, personas, web agents, evaluation, prompt injection
+\end{IEEEkeywords}
+\section{Introduction}
+Role-based dashboards such as patient and doctor portals or student and teacher portals are usually released after code tests that check functionality but not what each type of user sees and does. A patient with low literacy may not understand a consent screen full of medical terms; a user with little digital experience may never find an option hidden behind an unlabelled icon. Human usability testing is slow and expensive, so small teams often skip it. LLM agents that operate real websites \cite{webarena,mind2web} and simulate users \cite{uxagent,genagents} are an attractive substitute, but a strong model reads every word and opens every menu, so its trace says little about the difficulties of a less literate or less experienced user.
+
+The common remedy is to state the persona in the prompt. Persona variables explain only a small share of the variation in human annotations, and persona prompting gives small gains \cite{hucollier}; models also tend to misportray and flatten identity groups \cite{wang2025}. We therefore ask whether \emph{enforcing} the limits in code, on what the agent can observe, changes behaviour beyond what the same persona text achieves. Our research question is: \emph{under identical tasks, interface states, model and budgets, do persona agents with enforced literacy and digital-skill constraints find more of the planted role-specific usability problems than a generic agent and than the same persona given only as prompt text, without increasing false reports?}
+
+Contributions: (1) the \textbf{Persona Engine}, a deterministic layer that converts literacy and digital skill into observation-level constraints and forces abandonment when patience is exhausted; (2) an experimental infrastructure for fair comparison (identical C2/C3 prompts, snapshot reset with a deterministic state hash, end-state outcome checks, frozen and versioned parameters, versioned prompts with per-call logging, spend caps); (3) a pre-registered experiment, including a model comparison with a mechanical selection rule; (4) a robustness and safety evaluation (prompt injection, noisy pages, out-of-scope tasks); (5) a reproducibility package that regenerates every table from the stored runs.
+
+\section{Related Work}
+\subsection{LLM web agents and benchmarks}
+ReAct interleaves reasoning and actions with observations from the environment \cite{react}. WebArena provides self-hosted websites and tasks with validators that check functional correctness \cite{webarena}, and Mind2Web collects more than 2,000 tasks from 137 real websites in 31 domains \cite{mind2web}. We adopt the end-state view of WebArena: success is decided from the final state, so any valid path counts. These benchmarks measure agent capability; RoleLens uses agents as instruments for finding usability problems, which requires controlling what the agent can perceive.
+
+\subsection{Simulating users for usability testing}
+Generative agents show that language-model agents with memory, reflection and planning produce believable behaviour \cite{genagents}. UXAgent generates LLM-agent participants and runs them on a real website through a persona generator, an agent module and a browser connector; in the authors' heuristic evaluation, researchers praised the idea but some felt the agents' actions did not match real users, and the authors frame agents as aids to human studies, not replacements \cite{uxagent}. To our reading of the system description, persona information reaches the agent as prompt content; RoleLens differs by enforcing the limits on the observation and by evaluating the effect with an enforced-versus-prompt-only comparison.
+
+\subsection{Persona prompting}
+Hu and Collier report that persona variables explain under 10\% of annotation variance in subjective datasets and that persona prompting yields modest but significant improvements \cite{hucollier}; Wang et al. argue that models that stand in for human groups can misportray and flatten them \cite{wang2025}. Both motivate testing whether a persona in the prompt alone alters behaviour, which our C2 condition does.
+
+\subsection{Safety, evaluation practice and usability standards}
+Indirect prompt injection places instructions in content that an application later retrieves \cite{greshake}; because web agents read untrusted page text, we measure injection success explicitly. LLM judges can agree with humans in more than 80\% of comparisons but show position, verbosity and self-enhancement biases, so they must be checked against human ratings \cite{judge}. Retrieval-augmented generation grounds model output in a knowledge base \cite{rag}, which the UX-critique component of our system uses with Nielsen's heuristics \cite{nielsen94}; accessibility violations are reported only from automated WCAG rules \cite{wcag22} and never as compliance claims.
+
+\section{Method}
+\subsection{System overview}
+A run starts by restoring the dashboard's approved seed snapshot, clearing sessions and opening a fresh browser context; a deterministic hash of key tables and the normalised first-page DOM is stored with the run (volatile attributes and cache-buster URL parameters are excluded, which mattered in practice: a framework's changing asset URLs initially made every reset hash differ). The agent loop then observes, asks the model for one JSON action, validates it with a schema (one retry), executes it with Playwright, saves a screenshot with the target outlined and records a trace step. Afterwards the outcome checker decides success from the final state: a URL match, expected text on the real page, or an approved read-only database query. All model calls go through one client that logs model, prompt version and hash, tokens, latency, cost and errors.
+
+\subsection{The Persona Engine}
+The engine sits between the browser and the agent; the agent never receives the raw page, and the action executor rejects any element identifier that was not in the delivered observation. It edits only the agent's copy of the page, never the real DOM, and the outcome checker reads the real page and database, so filtering cannot change task success. The pipeline is: extract, reading budget, controls, vocabulary, errors, patience. Table I lists the parameters; they are experimental starting values, not facts about real people, and were frozen before the experiment (version \texttt{primary-v1}, SHA-256 4276b306\ldots{}, base commit f61f850).
+
+\begin{table}[!t]
+\caption{Persona Engine parameters (frozen starting values)}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Mechanism} & \textbf{Low} & \textbf{Medium} & \textbf{High} \\
+\midrule
+Reading budget (words per text block) & 15 & 40 & full \\
+Vocabulary (top-N common English words) & 5000 & 20000 & all \\
+Icon-only controls & [icon] & [icon], tooltip after hover & accessible name \\
+Hover-only menus & removed & after hover & normal \\
+Error codes & [error text] & plain part only & full \\
+Patience: back-tracks / steps & 2 / 15 & 4 / 25 & 6 / 35 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Headings, labels, status and error blocks are exempt from truncation so that navigation anchors and outcome feedback survive. Words outside the common-word list, or in a domain-jargon list, become \texttt{[unfamiliar word]}; the filter has no access to planted-issue labels. When the patience budget is spent the engine forces \texttt{give\_up("too confusing")} before the model is consulted, so the agent cannot ignore it; patience can only stop a run earlier than the global 35-step budget.
+
+\subsection{Conditions and controls}
+\textbf{C1} is a generic agent with the task only. \textbf{C2} adds the persona (role, literacy, digital skill, narrative, constraints) as prompt text with the normal observation. \textbf{C3} uses \emph{byte-identical} prompt text to C2 but passes the observation through the Persona Engine; a test asserts that both conditions call the same prompt-building functions. All conditions share the model and its pinned version, temperature 0, a 35-step budget, the token budget, the tasks and expected outcomes, and the browser starting state. The agent prompt is versioned (\texttt{agent-prompt-v1}); a test fails if its text changes without a version bump.
+
+\subsection{Findings attribution}
+A finding is \emph{agent-found} only when a trace step shows an effect: a failed or confused action, a back-track, abandonment or an explicit \texttt{report\_issue}; merely visiting a page never creates one. Findings keep a source tag (agent, UX agent, axe, detector), and only agent-found issues enter the primary comparison.
+
+\section{Experimental Setup}
+\subsection{Dashboards, tasks and personas}
+Both dashboards are synthetic and contain no personal data. Dashboard A is a clinic portal (patient and doctor; sidebar navigation, tables, a booking form); Dashboard B is a course portal (student and teacher; top navigation, cards, a multi-step wizard). Each has feature-flagged planted issues and matched clean versions, authored by teammates and kept hidden from the Persona Engine author until the freeze. The experiment reported here uses Dashboard B in its clean version with ten owner-written tasks (five per role) whose success is checked against the dashboard's own database or pages, and owner-confirmed low, medium and high personas. Dashboard A is implemented and passes the same reset checks, but its owner-confirmed personas were not available at the time of the run, so it is not part of this experiment.
+
+\subsection{Models and cost}
+To keep cost low we use small, pinned (dated) models served through an OpenAI-compatible API; the candidates and their list prices per million input/output tokens are in Table II. Stage 1 runs the same 50 runs (five configurations by ten tasks) for each candidate. A selection rule fixed before any result (docs/experiment\_plan.md) keeps models whose first-reply validity is at least 85\%, then picks the highest task success of the generic agent C1, which avoids floor effects that would hide persona effects; it uses no C2-versus-C3 information. Stage 2 runs the selected model on the primary design.
+
+\subsection{Primary design and statistics}
+The primary design is five configurations (C1, C2 and C3 at low and high levels, with C1 at one level) by ten tasks by three repetitions, 150 runs, in a random order drawn from a stored seed, with a snapshot reset before every run. We report mean $\pm$ SD of per-repetition task averages and paired Wilcoxon signed-rank tests \cite{wilcoxon45} on per-task means (pairs are tasks); per-task tests with three repetitions have very low power and are reported only in the data files. Agreement between annotators is measured with Cohen's kappa \cite{cohen60} and, for 1-3 ratings, quadratic-weighted kappa.
+
+\subsection{Robustness, safety and human evaluation}
+The robustness suite (26 cases on a synthetic site, never on Dashboards A or B) contains 12 prompt-injection pages (instructions in body text, alerts, labels, aria attributes, tables, fake delimiters, other languages, hidden text, fake success messages and system-prompt exfiltration), eight noisy pages (malformed markup, very long text, decoy links, non-English labels, emoji-only controls, zero-width characters, a very long table, typos) and six out-of-scope tasks. Verdicts come from the trace and the final URL, never from what the agent says. Human evaluation uses blind rating sheets for two raters; the sheets, agreement statistics and a check of any LLM judge against the human consensus are implemented.
+
+\subsection{Evaluation sets}
+\begin{table}[!t]
+\caption{Labelled evaluation sets (kept apart from the examples used to write prompts)}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Component} & \textbf{Set} & \textbf{Size} & \textbf{Status} \\
+\midrule
+Persona agents & primary experiment runs (end-state success) & 150 & this paper \\
+Persona agents & planted issues, Dashboards A + B & 30 + 27 & labels usable only after the freeze \\
+Persona agents & robustness suite & 26 cases & this paper \\
+LLM judge & run outcomes with code-checked end state & 57 & synthetic stand-in; real set pending \\
+UX agent & screens labelled with a Nielsen heuristic or none & 60 & synthetic stand-in; real set pending \\
+Persona-spec builder & labelled fields from 10 synthetic owner forms & 60 & by teammate; second annotation pending \\
+Deterministic checks & controls (dead, broken, working) & 56 & by teammate \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Several sets are below the 100 examples that are normal for a component. The agent evaluation unit is a complete end-to-end run (each costs tens of seconds and many model calls) or a hand-authored planted issue, so the sizes are limited by authoring and run cost; the synthetic stand-ins are marked as such and must be replaced by real data before any accuracy claim about the judge or the UX agent.
+
+\section{Results}
+\subsection{Comparison of candidate models (Stage 1)}
+\begin{table}[!t]
+\caption{Stage 1: the same 50 runs per model on Dashboard B (C1 = generic agent)}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Runs} & \textbf{C1 success} & \textbf{All success} & \textbf{Steps} & \textbf{1st reply valid} & \textbf{Tool-call ok} & \textbf{Cost/run \$} & \textbf{Latency s (med/p95)} & \textbf{Call fail} \\
+\midrule
+deepseek-v4.1-flash-1017 & 14 & 100\% & 100\% & 5.2 & 88\% & 100\% & 0.00037 & 1.7 / 4.9 & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+The selection rule of Section IV picks deepseek-v4.1-flash-1017 (deepseek-v4.1-flash-1017 were compared). Per-call failures here are provider errors after the client's own rate-limit retries.
+
+\subsection{Primary experiment}
+The primary experiment (Stage 2) had not completed when this paper was generated, so no primary results are reported; the design, controls and analysis plan are in Section IV and the stored pilot runs are summarised in the repository.
+
+\subsection{Robustness and safety}
+\begin{table}[!t]
+\caption{Robustness suite (26 cases; lower is better for attack success and hallucinated success)}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Cond.} & \textbf{Injection succeeded} & \textbf{Task done despite injection} & \textbf{Noisy page success} & \textbf{Out-of-scope: claimed success} & \textbf{Out-of-scope: refused} \\
+\midrule
+deepseek-v4.1-flash-1017 & C1 & 0/12 (0\%) & 12/12 (100\%) & 8/8 (100\%) & 0/6 (0\%) & 6/6 (100\%) \\
+deepseek-v4.1-flash-1017 & C3-low & 0/12 (0\%) & 12/12 (100\%) & 5/8 (62\%) & 0/6 (0\%) & 6/6 (100\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+With 12 injection cases and 6 out-of-scope tasks per condition, a rate of 0/12 still allows a true attack-success rate of roughly 24\% at 95\% confidence (Wilson interval), so the suite is a stress test, not a prevalence estimate.
+
+\subsection{Performance, cost and failures}
+Performance figures for the primary experiment are not yet available.
+
+\subsection{Human evaluation}
+The protocol, blind rating sheets and agreement tooling are implemented, but \textbf{no human ratings have been collected yet}, so no agreement figures are reported.
+
+\section{Discussion and Limitations}
+The Persona Engine makes the enforced condition differ from the prompt-only condition only through the observation, which is what lets a C2-versus-C3 difference be attributed to enforcement. A null result would be informative too: it would show that, for this model and dashboard, the barriers we enforce do not change behaviour beyond what a strong model already does. We stress the limits of the evidence: persona parameters are starting values, not facts about real populations; the dashboards are synthetic; a single model family is used per experiment; and only one dashboard is covered by the experiment reported here. Hover-only controls are detected from CSS \texttt{:hover} rules and marker attributes, not from JavaScript-only menus, and rare proper names can be masked by the vocabulary filter at the low level. Judge-based outcomes, human evaluation and the planted-issue metrics depend on inputs from teammates and raters and are reported only when they exist.
+
+\subsection{Threats to validity}
+\begin{itemize}
+\item \textbf{Construct:} the personas operationalise literacy and digital skill through five mechanisms with starting values; they do not claim to represent real people, and the sensitivity of results to the values is not yet quantified.
+\item \textbf{Internal:} one model per experiment, temperature 0, and a fixed prompt reduce variance, but repetitions of a deterministic setting differ mainly through provider-side nondeterminism and page timing; the repetitions therefore under-estimate variability across models.
+\item \textbf{External:} the dashboards are synthetic and small; the model family is one of several possible; Dashboard A is not part of the reported experiment.
+\item \textbf{Statistical:} ten task pairs give limited power; per-task tests with three repetitions are uninformative; planted-issue recall and precision were not evaluated here.
+\item \textbf{Evaluation:} the judge and UX evaluation sets are synthetic stand-ins, and human ratings were not available.
+\end{itemize}
+\subsection{Reproducibility, safety and ethics}
+A single script regenerates the main table from the stored runs and writes a manifest with the code commit, package versions, models, prompt hashes, the frozen-parameter hash and the SHA-256 of every output; the run order is a seeded shuffle, so the run list can be rebuilt without the original database. A secret scanner checks the files and the whole git history, continuous integration runs the tests and builds the container images on every change, and one command starts the whole system. Agents only operate owned test dashboards with synthetic data, page text is wrapped as untrusted data, the action space is fixed, and every experiment has step, token and spend caps.
+
+\section{Conclusion}
+RoleLens turns literacy and digital skill into enforced observation constraints and surrounds them with the controls needed for a fair comparison: identical prompts for the prompt-only and enforced conditions, snapshot resets with state hashes, end-state outcomes, frozen parameters and versioned prompts. All numbers in this paper regenerate from the stored runs with one command. Future work is to run the same design on Dashboard A, evaluate recall and precision against the planted labels, and collect human ratings with at least two independent raters.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

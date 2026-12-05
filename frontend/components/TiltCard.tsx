@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from "react";
 export function TiltCard({
   children,
   className = "",
-  intensity = 6,
+  intensity = 3,
 }: {
   children: ReactNode;
   className?: string;
@@ -22,13 +22,13 @@ export function TiltCard({
     const ry = (px - 0.5) * intensity;
     el.style.setProperty("--mx", `${px * 100}%`);
     el.style.setProperty("--my", `${py * 100}%`);
-    el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+    el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
   };
 
   const onLeave = () => {
     const el = ref.current;
     if (!el) return;
-    el.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+    el.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
   };
 
   return (

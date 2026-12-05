@@ -30,7 +30,7 @@ export default function Dashboards() {
             {s.label}
           </button>
         ))}
-        <a href={site.url} target="_blank" rel="noreferrer" className="btn" style={{ marginLeft: "auto" }}>
+        <a href={site.url} target="_blank" rel="noreferrer" className="btn gold" style={{ marginLeft: "auto" }}>
           Open in new tab ↗
         </a>
       </div>
@@ -42,8 +42,8 @@ export default function Dashboards() {
           <div className="cinema-dots" aria-hidden="true">
             <span /><span /><span />
           </div>
-          <span className="mono" style={{ color: "var(--muted)" }}>{site.url}</span>
-          <span className="tag">{site.label}</span>
+          <span className="mono" style={{ color: "var(--muted-on-dark)" }}>{site.url}</span>
+          <span className="tag gold">{site.label}</span>
         </div>
         <iframe
           key={site.id}

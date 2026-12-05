@@ -15,6 +15,7 @@ export default async function Runs() {
       <>
         <div className="eyebrow">Experiment Telemetry</div>
         <h1>Runs</h1>
+      <LaunchRun />
         <p role="alert">Could not load runs from {API}: {String(e)}</p>
       </>
     );
@@ -27,7 +28,6 @@ export default async function Runs() {
     <>
       <div className="eyebrow">Experiment Telemetry</div>
       <h1>Runs</h1>
-      <LaunchRun />
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Total Runs</div>
@@ -43,7 +43,7 @@ export default async function Runs() {
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Total Cost</div>
-          <div className="kpi-value" style={{ color: "var(--cyan)" }}>${cost.toFixed(2)}</div>
+          <div className="kpi-value" style={{ color: "var(--gold-700)" }}>${cost.toFixed(2)}</div>
         </div>
       </div>
 
@@ -62,7 +62,7 @@ export default async function Runs() {
                   <td>{r.dashboard}</td>
                   <td>{r.role}</td>
                   <td className="mono">{r.task_id}</td>
-                  <td><span className="tag">{r.condition}</span></td>
+                  <td><span className="tag gold">{r.condition}</span></td>
                   <td>{r.literacy_level ?? "-"}</td>
                   <td><span className={`status ${label(r)}`}>{label(r)}</span></td>
                   <td>{r.total_steps ?? "-"}</td>
