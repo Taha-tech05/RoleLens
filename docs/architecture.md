@@ -1,43 +1,96 @@
 # Architecture
 
-```
-            +-----------------------------+        +------------------------+
- Task API ->|  ExperimentRunner (A6)      |------->|  PostgreSQL / SQLite   |
- Personas   |  matrix, seed, resume       |        |  runs trace_steps tasks|
-            +--------------+--------------+        |  personas findings     |
-                           | per run               |  labels llm_calls ...  |
-            +--------------v--------------+        +-----------^------------+
-            | ResetManager (A2)           |                    |
-            | restore snapshot, clear     |                    |
-            | sessions, FRESH context,    |                    |
-            | hash tables + DOM           |                    |
-            +--------------+--------------+                    |
-                           | page                              |
-   +-----------------------v--------------------------+        |
-   | PersonaAgent loop (A3)                           |--------+ trace_steps, screenshots,
-   |  observe -> LLM(one action) -> validate(retry 1) |          llm_calls (shared client)
-   |  -> execute (Playwright) -> screenshot -> trace  |
-   +--------------+-----------------------------------+
-                  | observation ONLY via a provider
-     +------------+--------------+
-     | C1/C2: FullObservation    |   C3: PersonaEngine (A4)
-     |  (normal view)            |   extract -> reading -> controls -> vocabulary -> errors -> patience
-     +---------------------------+   => ConstrainedObservation (+ forced give_up)
-                  |
-        OutcomeChecker (A5): URL | text | DB(approved read-only queries) | judge adapter (Hasan)
+RoleLens audits role-based web dashboards with LLM persona agents whose literacy and digital skill are **enforced in code** on what
+they can observe. This document covers the whole system: diagram, components and responsibilities, data model, and which parts use AI
+and which are deterministic code.
+
+## 1. System diagram
+
+```mermaid
+flowchart LR
+  Owner([Owner / evaluator]) --> UI[Next.js UI<br/>setup, runs, report, review, results]
+  UI -->|REST| API[FastAPI backend]
+  API <--> DB[(PostgreSQL + pgvector)]
+  API --> Runner[Experiment runner<br/>seeded order, resume, spend cap]
+  Runner --> Reset[Snapshot reset<br/>restore seed, fresh browser, state hash]
+  Reset --> Sites[[Dashboard A clinic<br/>Dashboard B course]]
+  Runner --> Agent[Persona agent loop]
+  Agent -->|only this view| Engine{{Persona Engine<br/>reading, controls, vocabulary,<br/>errors, patience}}
+  Engine --> Browser[Playwright browser]
+  Browser --> Sites
+  Agent -->|prompt + observation| LLM[Shared LLM client<br/>logs model, prompt version,<br/>tokens, latency, cost]
+  LLM --> Provider[(Model provider<br/>OpenRouter / Groq)]
+  Runner --> Outcome[Outcome checker<br/>URL, text, DB query, judge fallback]
+  Outcome --> Sites
+  Crawler[Crawler + nav graph] --> Sites
+  Det[Deterministic checks<br/>axe-core, dead controls] --> Sites
+  UXA[UX agent + RAG] --> LLM
+  Agent --> Trace[Trace + screenshots]
+  Trace --> DB
+  Synth[Synthesis, severity, run diff] --> DB
+  Eval[Evaluation: metrics, stats, plots,<br/>error analysis] --> DB
 ```
 
-Key design decisions
-* **One observation path.** The agent receives only what an `ObservationProvider` returns. The raw extraction (`RawPage`) is internal;
-  the action executor additionally rejects any element id that was not in the delivered observation, so the agent cannot reach filtered controls.
-* **The real DOM is never modified by the engine** (a test compares `page.content()` before/after). The outcome checker reads the real page/DB, never the
-  constrained observation, so filtering cannot change task success.
-* **Experimental controls live in one place:** model/temperature/token & step budget come from settings and are identical for all conditions; C2 and C3
-  share `build_system_prompt`/`build_user_message` (no argument distinguishes them).
-* **Sync SQLAlchemy + sync Playwright**: the runner is a sequential batch process; async would add complexity with no benefit. FastAPI endpoints are sync.
-* **SQLite for local/tests, PostgreSQL + pgvector in Docker**: models use portable types (JSON). The Alembic migration enables `vector` on PostgreSQL.
-* **Provider-independent LLM client** (`services/llm/client.py`): every call is logged (model, version, tokens + `tokens_source` provider|estimated, cost, latency, status, error, run id, component).
-* **Snapshots/adapters**: `DashboardAdapter` isolates how each site restores state; `ExternalDashboardAdapter` is config-driven (reset command, DB URL, logins).
+## 2. Components and responsibilities
 
-Folder mapping to the Team Guide: `services/persona_agents`, `services/persona_engine`, `services/outcome_checker` match Taha's skeleton names; `app/schemas`
-holds the shared Pydantic contracts (guide: `backend/schemas/`).
+| Component | Responsibility | Owner | AI? |
+|---|---|---|---|
+| Persona Engine (`services/persona_engine`) | Turns literacy/digital skill into enforced limits on the observation (reading budget, vocabulary mask, icon/hover gating, error masking, patience); forced `give_up`; frozen, versioned parameters | Ali | **No** (deterministic) |
+| Persona agent (`services/persona_agents`) | LLM loop: observation, one JSON action (fixed action space), validate and retry once, execute, screenshot, trace | Ali | **Yes** |
+| Shared LLM client (`services/llm`) | Single entry for every model call; retries rate limits; logs model, prompt hash/version, tokens, cost, latency, errors | Ali | wrapper |
+| Snapshot reset (`services/reset`) | Restore seed snapshot, clear sessions, fresh browser context, deterministic hash of tables + DOM | Ali | No |
+| Outcome checker (`services/outcome_checker`) | End-state success: URL, text, approved read-only DB query; LLM judge only when no code check exists | Ali (+ Hasan judge) | No (judge fallback: yes) |
+| Experiment runner (`services/experiments`) | Run matrix, seeded randomisation, reset before every run, resumable, retries, spend cap, CSV/trace export | Ali | No |
+| Evaluation (`services/evaluation`) | Metrics, Wilcoxon tests, plots, performance, error analysis, CSV-driven analysis | Ali | No |
+| Dashboards A and B (`dashboards/`) | Synthetic test sites with feature-flagged planted issues | Taha / Hasan | No |
+| Crawler + navigation graph | BFS crawl, shortest valid paths (efficiency metric) | Taha | No |
+| Persona spec builder | Draft persona specs from owner form + crawl summary | Taha | **Yes** |
+| UX agent with RAG | VLM critique grounded in Nielsen chunks, groundedness check | Taha | **Yes** (embedder is a deterministic hash) |
+| Deterministic checks | axe-core, dead-control probe, broken flows | Hasan | No |
+| Recommendation writer, LLM judge | Interface-level fixes; task-success fallback judge | Hasan | **Yes** |
+| Synthesis, run diff | Source tagging, dedup, severity, ranking, before/after by fingerprint | Taha | No |
+| Frontend | Setup, run status, report, review/replay, before/after, dashboards, Persona Engine view, results | Hasan (+ Ali pages) | No |
+
+**Design rules that matter:** the agent receives only what an observation provider returns, and the executor rejects any element id not in
+that observation; the Persona Engine edits the agent's copy and never the real page; the outcome checker reads the real page/DB, so
+filtering cannot change success; agent-found findings are tagged `source=agent` and never merged with detector findings; C2 and C3 share
+the same prompt-building code.
+
+## 3. Data model
+
+```mermaid
+erDiagram
+  experiments ||--o{ runs : contains
+  runs ||--o{ trace_steps : has
+  runs ||--o{ findings : yields
+  runs }o--|| tasks : "task_id"
+  runs }o--o| personas : "level"
+  runs ||--o{ llm_calls : "run_id (no FK)"
+  findings ||--o{ labels : "review labels"
+  snapshots ||--o{ runs : "start state"
+  persona_engine_configs ||--o{ runs : "frozen version"
+  kb_chunks }o--o{ findings : "ux_agent citations"
+```
+
+| Table | Purpose / key columns |
+|---|---|
+| `tasks`, `personas` | Owner-authored tasks (expected outcome type/value) and owner-confirmed persona specs |
+| `experiments` | seed, full run-matrix config, model, status; reconstructs the run order |
+| `runs` | condition, level, status, success, outcome JSON, steps, back-tracks, abandoned, cost, latency, `initial_state_hash`, persona config version |
+| `trace_steps` | per step: action, target, reasoning, observation the agent saw, screenshots, validation, execution, effects, engine debug |
+| `findings`, `labels` | tagged findings (`agent`, `ux_agent`, `axe`, `detector`) and review verdicts (valid / false_positive / resolved) |
+| `llm_calls` | every model call: model, model version, **prompt hash and version**, tokens (+ source: provider or estimated), cost, latency, status, error |
+| `snapshots`, `persona_engine_configs` | approved seed snapshots; frozen parameter versions (hash, git commit, timestamp) |
+| `evaluation_items`, `kb_chunks` | labelled evaluation sets; RAG knowledge-base chunks with pgvector embeddings |
+
+## 4. Deployment
+
+`docker compose up --build` starts PostgreSQL+pgvector, the backend (migrations and task/persona bootstrap run first), the UI, Dashboard A and
+Dashboard B. Dockerfiles exist for each service. Configuration is environment-based (`.env`, never committed); CI scans files and history for
+secrets. See `docs/deployment.md`.
+
+## 5. Observability
+
+Every model call is stored in `llm_calls` (model, prompt hash/version, tokens, latency, cost, error). `GET /evaluation/llm-calls` lists recent
+calls; `GET /evaluation/summary` and the UI Results tab show median/p95 latency, cost per request, failure and fallback rates, and the
+requirement checklist. The experiment runner also enforces a per-experiment spend cap (`EXPERIMENT_COST_CAP_USD`).

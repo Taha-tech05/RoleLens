@@ -1,38 +1,65 @@
-# RoleLens - research backend (Muhammad Ali, i230008)
+# RoleLens
 
-## Quick start: the whole UI with one command
+**Literacy-aware persona agents for usability testing of role-based web dashboards** (AI-4009 Generative AI, R&D Product track).
+LLM agents operate real dashboards in a browser, but what each agent can *see* is limited in code by its persona's literacy and digital
+skill (the **Persona Engine**), instead of only being described in the prompt. The key experiment compares **C1** a generic agent,
+**C2** a prompt-only persona and **C3** an enforced persona (same prompt as C2, constrained observation) on end-state task success and on
+the usability problems found.
+
+* Deployed link: **not yet deployed** (task H6, Hasan); see [docs/deployment.md](docs/deployment.md)
+* Architecture: [docs/architecture.md](docs/architecture.md) · AI card: [docs/AI_CARD.md](docs/AI_CARD.md) · Rubric tracking: [docs/assignment4_compliance.md](docs/assignment4_compliance.md) · Tasks: [docs/pending.md](docs/pending.md)
+* AI tools declaration: [docs/ai_tools_declaration.md](docs/ai_tools_declaration.md)
+
+## Run everything with Docker (one command)
 
 ```bash
-npm run setup     # once: installs root, frontend and Dashboard A packages, Python requirements, Chromium
-cp .env.example .env   # once: set DATABASE_URL and the LLM key (never commit .env)
-npm run dev       # starts everything below; open http://localhost:3000
+cp .env.example .env              # set LLM_PROVIDER / OPENAI_BASE_URL / OPENAI_API_KEY / LLM_MODEL (never commit .env)
+docker compose up --build         # database, backend, UI, Dashboard A, Dashboard B
+```
+UI http://localhost:3000 · API docs http://localhost:8000/docs · Dashboard A http://localhost:3001 · Dashboard B http://localhost:5002.
+The backend applies the database migrations and loads Dashboard B's tasks and confirmed personas on start.
+
+## Run without Docker (development)
+
+```bash
+npm run setup                     # once: Node packages, Python requirements, Chromium
+cp .env.example .env
+npm run dev                       # UI, API, Dashboard A and Dashboard B together; open http://localhost:3000
 ```
 
-| Service | URL | Started by |
-|---|---|---|
-| RoleLens UI (Next.js; Dashboards + Persona Engine + Setup/Runs/Report/Review tabs) | http://localhost:3000 | `dev:ui` |
-| Research backend API (FastAPI, `/docs`) | http://localhost:8000 | `dev:api` |
-| Dashboard A (clinic) | http://localhost:3001 | `dev:dash-a` |
-| Dashboard B (course, clean version, re-seeded on every start) | http://localhost:5002 | `dev:dash-b` |
+## Tests and checks
 
-Ctrl+C stops all four. Each service can also be started alone (`npm run dev:api`, `dev:ui`, `dev:dash-a`, `dev:dash-b`).
-The Dashboards tab embeds A, B and the API docs; the Persona Engine tab shows any HTML at low / medium / high. Running an
-experiment is still a script: `python scripts/run_experiment.py --dashboards dashboard_b --pilot 10 --name <new-name> --allow-unfrozen`
-(needs the dashboards above running, tasks/personas loaded, and a valid LLM key).
+```bash
+cd backend && python -m pytest -q                       # backend suite (browser tests need Chromium: python -m playwright install chromium)
+python -m pytest -q -m "not browser"                    # fast subset (this is what CI runs first)
+(cd frontend && npx tsc --noEmit && npm run lint)       # UI
+(cd dashboards/dashboard_a_clinic && npm test)          # Dashboard A
+python scripts/scan_secrets.py                          # no keys/passwords in files or git history
+```
+GitHub Actions (`.github/workflows/ci.yml`) runs all of these on every push and pull request, plus a Docker image build.
 
-RoleLens tests role-based web dashboards with LLM **persona agents** whose literacy and digital skill are *enforced in code*
-on what they can observe (the **Persona Engine**), not merely described in a prompt. The key experiment compares
-**C1** generic agent, **C2** prompt-only persona and **C3** enforced persona (identical prompt to C2, constrained observation).
+## Reproduce the main results
 
-This repository part implements **Muhammad Ali's tasks A1-A8 only**: setup/logging, snapshot reset, persona agents, Persona Engine,
-outcome checker, experiment runner, labelled sets (judge + UX critique), statistics/writing.
-Taha's (Dashboard A, crawler, spec builder, UX agent, synthesis) and Hasan's (Dashboard B, deterministic checks, frontend,
-recommendation writer, LLM judge) components are **not** implemented here; only interfaces, adapters and clearly labelled
-development fixtures exist. See [docs/integration_guide.md](docs/integration_guide.md).
+```bash
+python scripts/reproduce_results.py                     # regenerates the main results tables and figures from the stored runs
+```
+See [docs/reproducibility.md](docs/reproducibility.md). Experiments: `python scripts/run_experiment.py --dashboards dashboard_b --name <new-name>`;
+robustness suite: `python scripts/run_robustness.py`; human evaluation: `python scripts/human_eval.py`.
 
-> **Real vs fixture.** Everything under `services/dashboards/synthetic_clinic.py`, `persona_agents/mock_policy.py`,
-> `MockJudge`, `MockProvider` and `eval/datasets/*_synthetic*` is a **development fixture**. Results produced with the mock
-> LLM policy are pipeline demonstrations, **not research results**.
+## Status
+
+See the live checklist on the UI **Results** tab (`GET /evaluation/summary`) and [docs/assignment4_compliance.md](docs/assignment4_compliance.md).
+
+> **Real vs fixture.** `services/dashboards/synthetic_clinic.py`, `persona_agents/mock_policy.py`, `MockJudge`, `MockProvider` and the
+> `*_synthetic*` datasets are development fixtures. Results produced with the mock policy are pipeline demonstrations, **not research results**.
+
+---
+
+# Research backend details (Muhammad Ali, i230008)
+
+The sections below describe the research backend: setup/logging, snapshot reset, persona agents, Persona Engine, outcome checker,
+experiment runner, evaluation and statistics. Taha's (Dashboard A, crawler, spec builder, UX agent, synthesis) and Hasan's (Dashboard B,
+deterministic checks, frontend, recommendation writer, LLM judge) components are described in [docs/integration_guide.md](docs/integration_guide.md).
 
 ## Layout
 
