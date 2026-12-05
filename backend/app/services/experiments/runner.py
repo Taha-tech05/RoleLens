@@ -49,11 +49,16 @@ class DbTaskProvider:
                         max_steps=r.max_steps)
 
 
+CUSTOM_LEVEL = "custom"
+
+
 class DbPersonaProvider:
     def get(self, dashboard: str, role: str, level: str) -> PersonaSpec:
         with session_scope() as s:
             q = s.query(PersonaRow).filter(PersonaRow.role == role, PersonaRow.literacy == level,
                                            PersonaRow.digital_skill == level)
+            if level == CUSTOM_LEVEL:   # a person described by the owner (any literacy / digital-skill combination)
+                q = s.query(PersonaRow).filter(PersonaRow.role == role, PersonaRow.persona_id.like("custom-%"))
             rows = [r for r in q.all() if r.dashboard in (dashboard, None)]
             if not rows:
                 raise KeyError(f"no persona for {dashboard}/{role}/{level}")

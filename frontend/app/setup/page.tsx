@@ -14,11 +14,14 @@ type OutcomeType = "url" | "text" | "db" | "judge";
 type TaskDraft = { task_id: string; role: string; description: string; type: OutcomeType; value: string; max_steps: number; ai?: boolean };
 type Probe = { ok: boolean; status: string; message: string };
 type Found = { address: string; port: number; name: string; description: string; has_login: boolean; roles: string[] };
+type Question = { id: string; text: string; options: { id: string; label: string }[] };
+type Described = { persona: PersonaSpec & { persona_id: string }; explanation: { literacy: string; digital_skill: string } };
 type NewRole = { role: string; username: string; password: string };
 type Suggest = { tasks: { role: string; description: string; criteria: string }[]; roles_failed: Record<string, string>; model: string };
 type ExpStatus = { status: string; run_counts: Record<string, number>; cost_so_far: number | null };
 
 const NEW = "__new__";
+const isLocalAddress = (a: string) => /^(https?:\/\/)?(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[\w-]+\.local)/i.test(a.trim());
 const emptyNewRole = (role = ""): NewRole => ({ role, username: "", password: "" });
 
 function toTask(d: TaskDraft, dashboard: string): Task {
@@ -41,6 +44,7 @@ function fromTask(t: Task, task_id: string): TaskDraft {
 
 const STEPS = [
   { t: "Site", s: "What to test" },
+  { t: "Testers", s: "Who tests it" },
   { t: "Tasks", s: "What users try" },
   { t: "Launch", s: "Confirm and run" },
 ] as const;
@@ -86,6 +90,12 @@ export default function Setup() {
   const [looking, setLooking] = useState(false);
   const [pick, setPick] = useState<Found | null>(null);
   const [manual, setManual] = useState(false);
+  const [permission, setPermission] = useState(false);
+  const [mode, setMode] = useState<"pair" | "described">("pair");
+  const [questions, setQuestions] = useState<Question[] | null>(null);
+  const [answers, setAnswers] = useState<Record<string, Record<string, string>>>({});
+  const [goals, setGoals] = useState<Record<string, string>>({});
+  const [described, setDescribed] = useState<Record<string, Described | null>>({});
   const [nRoles, setNRoles] = useState<NewRole[]>([emptyNewRole("user")]);
   const [regMsg, setRegMsg] = useState("");
   const [connecting, setConnecting] = useState(false);
@@ -107,7 +117,7 @@ export default function Setup() {
 
   // Choosing a different dashboard clears everything that belonged to the previous one.
   useEffect(() => {
-    setTasks([]); setProbes({}); setAdvanced({}); setConfirmed(false); setSuggestMsg(""); setLaunchErr(""); setEid(null); setStatus(null);
+    setTasks([]); setProbes({}); setAdvanced({}); setConfirmed(false); setSuggestMsg(""); setAnswers({}); setGoals({}); setDescribed({}); setMode("pair"); setLaunchErr(""); setEid(null); setStatus(null);
   }, [selected]);
 
   useEffect(() => {
@@ -130,6 +140,24 @@ export default function Setup() {
     setPick(f); setNUrl(f.address); setRegMsg("");
     setNRoles(f.has_login ? (f.roles.length ? f.roles : ["user"]).map(r => emptyNewRole(r.toLowerCase())) : [emptyNewRole("visitor")]);
   };
+
+  useEffect(() => {
+    if (mode === "described" && !questions) api<{ questions: Question[] }>("/personas/interview/questions").then(r => setQuestions(r.questions)).catch(() => undefined);
+  }, [mode, questions]);
+  const answersKey = JSON.stringify([answers, goals]);
+  useEffect(() => {
+    if (mode !== "described" || !questions || !selected || selected === NEW) return;
+    let stale = false;
+    for (const role of roleNames) {
+      const a = answers[role] ?? {};
+      if (questions.some(q => !a[q.id])) { setDescribed(d => (d[role] ? { ...d, [role]: null } : d)); continue; }
+      post<Described>("/personas/interview", { name: role, answers: a, goal: goals[role] ?? "", dashboard: selected })
+        .then(r => { if (!stale) setDescribed(d => ({ ...d, [role]: r })); })
+        .catch(() => { if (!stale) setDescribed(d => ({ ...d, [role]: null })); });
+    }
+    return () => { stale = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answersKey, mode, questions, selected]);
 
   // A site without a reset setting simply runs without a data reset (labelled as such in results); the owner is not asked.
   useEffect(() => {
@@ -184,9 +212,12 @@ export default function Setup() {
   };
 
   // The experiment contrasts a low-literacy/low-skill persona with a high/high one for every role.
-  const personas: PersonaSpec[] = roleNames.flatMap(role =>
+  const pairPersonas: PersonaSpec[] = roleNames.flatMap(role =>
     (["low", "high"] as Level[]).map(level => ({ role, literacy: level, digital_skill: level, constraints: [],
       narrative: `A ${role} with ${level} literacy and ${level} digital skill.`, confirmed_by_owner: true })));
+  const describedList = roleNames.map(r => described[r]).filter((d): d is Described => !!d);
+  const testersReady = mode === "pair" || (roleNames.length > 0 && describedList.length === roleNames.length);
+  const personas: PersonaSpec[] = mode === "pair" ? pairPersonas : describedList.map(d => ({ ...d.persona, confirmed_by_owner: true }));
 
   const launch = async () => {
     setLaunching(true); setLaunchErr("");
@@ -195,7 +226,7 @@ export default function Setup() {
       for (const p of personas) await post("/personas", { ...p, dashboard: selected });
       const r = await post<{ experiment_id: string; planned_runs: number }>("/experiments/launch", {
         dashboards: [selected], name: `setup-${selected}-${Date.now().toString(36)}`.replace(/[^A-Za-z0-9._-]/g, "-").slice(0, 60),
-        repetitions: 1, pilot_limit: 30 });
+        repetitions: 1, pilot_limit: 30, custom_persona: mode === "described" });
       setEid({ id: r.experiment_id, planned: r.planned_runs }); setStatus(null);
       router.push(`/dashboards?site=${encodeURIComponent(selected)}&exp=${encodeURIComponent(r.experiment_id)}`);
     } catch (e) { setLaunchErr(String(e)); }
@@ -211,7 +242,7 @@ export default function Setup() {
   const connect = async () => {
     setRegMsg(""); setConnecting(true);
     try {
-      const r = await post<Dash>("/dashboards/connect", { address: nUrl.trim(), display_name: pick?.name || undefined,
+      const r = await post<Dash>("/dashboards/connect", { address: nUrl.trim(), display_name: pick?.name || undefined, permission_confirmed: permission,
         roles: nRoles.filter(r => r.role.trim()).map(r => ({ role: r.role.trim(), username: r.username.trim(), password: r.password })) });
       await reload(r.name);
     } catch (e) { setRegMsg(String(e).replace(/^Error: \d+ /, "")); }
@@ -220,10 +251,12 @@ export default function Setup() {
   const setNRole = (i: number, patch: Partial<NewRole>) => setNRoles(rs => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
 
   const tasksValid = tasks.length > 0 && tasks.every(t => t.description.trim() && t.value.trim() && !jsonError(t) && t.role && t.max_steps >= 5 && t.max_steps <= 35);
-  const regValid = /^(https?:\/\/)?[\w.-]+\.?[\w-]*(:\d+)?(\/.*)?$/.test(nUrl.trim()) && nUrl.trim().length > 3 && nRoles.some(r => r.role.trim()) && nRoles.every(r => !r.role.trim() || (!!r.username.trim() === !!r.password));
+  const needsPermission = !!nUrl.trim() && !isLocalAddress(nUrl);
+  const regValid = (!needsPermission || permission) && /^(https?:\/\/)?[\w.-]+\.?[\w-]*(:\d+)?(\/.*)?$/.test(nUrl.trim()) && nUrl.trim().length > 3 && nRoles.some(r => r.role.trim()) && nRoles.every(r => !r.role.trim() || (!!r.username.trim() === !!r.password));
   const siteReady = !!dash && dash.can_reset && roleNames.length > 0;
-  const stepOk = [siteReady, tasksValid, !!eid];
-  const maxOpen = !siteReady ? 0 : !tasksValid ? 1 : 2;
+  const stepOk = [siteReady, siteReady && testersReady, tasksValid, !!eid];
+  const stepReady = step === 0 ? siteReady : step === 1 ? testersReady : tasksValid;
+  const maxOpen = !siteReady ? 0 : !testersReady ? 1 : !tasksValid ? 2 : 3;
   const canLaunch = !!dash && dash.up && dash.can_reset && tasksValid && confirmed && !launching && !eid;
   const counts = status?.run_counts ?? {};
   const finished = (counts.completed ?? 0) + (counts.failed ?? 0);
@@ -319,11 +352,17 @@ export default function Setup() {
                   )}
                   <div className={css.toolbar} style={{ marginTop: 0 }}>
                     <button type="button" className="secondary" onClick={look} disabled={looking}>{looking ? "Looking…" : "Look again"}</button>
-                    <button type="button" className="secondary" onClick={() => setManual(m => !m)}>{manual ? "Hide" : "My site is not listed"}</button>
+                    <button type="button" className="secondary" onClick={() => setManual(m => !m)}>{manual ? "Hide" : "Test another website (on the internet)"}</button>
                   </div>
                   {manual && (
-                    <label className={css.field}><span>Type the address of your site, just as you would in a browser</span>
+                    <label className={css.field}><span>Type the website address, just as you would in a browser. It can be any site you have permission to test</span>
                       <input value={nUrl} onChange={e => { setNUrl(e.target.value); setPick(p => p ?? { address: e.target.value, port: 0, name: "", description: "", has_login: true, roles: [] }); }} placeholder="www.mysite.com or localhost:2099" /></label>
+                  )}
+                  {needsPermission && (
+                    <label className="inline">
+                      <input type="checkbox" checked={permission} onChange={e => setPermission(e.target.checked)} />
+                      I own this website or have permission to test it. The testers really click buttons and fill in forms, so use a test account, not real customer data.
+                    </label>
                   )}
                   {pick && (
                     <>
@@ -345,7 +384,7 @@ export default function Setup() {
                           </div>
                         ))}
                       </div>
-                      <p className="hint" style={{ margin: 0 }}>Use accounts made for testing. We find the login page, sign in and set everything else up ourselves. Passwords stay on this computer only.</p>
+                      <p className="hint" style={{ margin: 0 }}>Use accounts made for testing. If the site is open to everyone, leave username and password empty: the tester simply visits it. We find the login page, sign in and set everything else up ourselves. Passwords stay on this computer only.</p>
                       <div className={css.toolbar}>
                         <button type="button" className="secondary" onClick={() => setNRoles(rs => [...rs, emptyNewRole()])}>+ Another kind of user</button>
                         <button type="button" onClick={connect} disabled={!regValid || connecting}>{connecting ? "Signing in to check…" : "Connect my site"}</button>
@@ -359,8 +398,74 @@ export default function Setup() {
             </section>
           )}
 
-          {/* STEP 2: tasks */}
+          {/* STEP 2: testers */}
           {step === 1 && dash && (
+            <section className="panel">
+              <div className={css.head}><h2>Who is testing {dash.label}?</h2></div>
+              <p className={css.lede}>The tester is an AI that really behaves like the person you describe: what it can read and understand is limited in code, not just in the instructions. Choose the quick comparison, or describe the person in your own words.</p>
+              <Seg label="Tester type" value={mode} options={["pair", "described"] as const} names={{ pair: "Typical users: easy vs hard", described: "Describe a specific person" }} onChange={setMode} />
+              {mode === "pair" && (
+                <div className={css.grid} style={{ marginTop: 16 }}>
+                  {(["low", "high"] as const).map(level => (
+                    <div key={level} className={css.card}>
+                      <div className={css.cardHead}>
+                        <span className={css.avatar} aria-hidden="true">{level === "low" ? "L" : "H"}</span>
+                        <h3 style={{ margin: 0 }}>{level === "low" ? "Low literacy and digital skill" : "High literacy and digital skill"}</h3>
+                      </div>
+                      <p className={css.explain}>{PERSONA_INFO[level]}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {mode === "described" && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 16 }}>
+                  {!questions && <div className={css.empty}>Loading questions…</div>}
+                  {questions && roleNames.map(role => {
+                    const a = answers[role] ?? {};
+                    const d = described[role];
+                    const left = questions.filter(q => !a[q.id]).length;
+                    return (
+                      <div key={role} className={css.card}>
+                        <div className={css.cardHead}>
+                          <span className={css.avatar} aria-hidden="true">{role[0]}</span>
+                          <h3 style={{ margin: 0 }}>Tell us about {role}</h3>
+                        </div>
+                        {questions.map(q => (
+                          <div key={q.id} className={css.field}>
+                            <span>{q.text.replace("{name}", role)}</span>
+                            <div className={css.seg} role="radiogroup" aria-label={q.text.replace("{name}", role)}>
+                              {q.options.map(o => (
+                                <button key={o.id} type="button" role="radio" aria-checked={a[q.id] === o.id}
+                                  onClick={() => setAnswers(all => ({ ...all, [role]: { ...(all[role] ?? {}), [q.id]: o.id } }))}>{o.label}</button>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                        <label className={css.field}><span>What does {role} want to do on this site? (optional)</span>
+                          <input value={goals[role] ?? ""} maxLength={240} onChange={e => setGoals(g => ({ ...g, [role]: e.target.value }))} placeholder="Find a chemistry course and sign up" /></label>
+                        {d ? (
+                          <div className={`${css.result} ${css.ok}`} role="status">
+                            <div>
+                              <div className={css.chips}>
+                                <span className={`${css.chip} ${css.gold}`}>Reading: {d.persona.literacy}</span>
+                                <span className={`${css.chip} ${css.gold}`}>Digital skill: {d.persona.digital_skill}</span>
+                                {d.persona.constraints.map(c => <span key={c} className={css.chip}>{c}</span>)}
+                              </div>
+                              <p className={css.explain} style={{ marginTop: 8 }}>{d.explanation.literacy}. {d.explanation.digital_skill}.</p>
+                              <p className={css.explain} style={{ minHeight: 0 }}>{d.persona.narrative}</p>
+                            </div>
+                          </div>
+                        ) : <p className="hint" style={{ margin: 0 }}>{left > 0 ? `${left} question${left === 1 ? "" : "s"} left.` : "Working it out…"}</p>}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* STEP 3: tasks */}
+          {step === 2 && dash && (
             <section className="panel">
               <div className={css.head}>
                 <h2>What should users try?</h2>
@@ -453,12 +558,22 @@ export default function Setup() {
           )}
 
           {/* STEP 3: launch */}
-          {step === 2 && dash && (
+          {step === 3 && dash && (
             <section className="panel">
               <div className={css.head}><h2>Confirm and launch</h2></div>
-              <p className={css.lede}>For every role we test two kinds of user, the pair the study compares. Confirm they fairly describe who you mean, then launch. Tasks and personas are saved, the run starts, and you land on your site\u2019s dashboard to watch it.</p>
+              <p className={css.lede}>{mode === "pair" ? "For every role we test two kinds of user, the pair the study compares." : "Each person you described is tested three ways: a plain AI with no limits, an AI told to act like them, and an AI that is truly limited like them. That shows how much the limits matter."} Confirm they fairly describe who you mean, then launch. Tasks and personas are saved, the run starts, and you land on your site\u2019s dashboard to watch it.</p>
               <div className={css.grid}>
-                {(["low", "high"] as const).map(level => (
+                {mode === "described" && describedList.map(d => (
+                  <div key={d.persona.persona_id} className={css.card}>
+                    <div className={css.cardHead}><span className={css.avatar} aria-hidden="true">{d.persona.role[0]}</span><h3 style={{ margin: 0 }}>{d.persona.role}</h3></div>
+                    <div className={css.chips}>
+                      <span className={`${css.chip} ${css.gold}`}>Reading: {d.persona.literacy}</span>
+                      <span className={`${css.chip} ${css.gold}`}>Digital skill: {d.persona.digital_skill}</span>
+                    </div>
+                    <p className={css.explain} style={{ minHeight: 0 }}>{d.persona.narrative}</p>
+                  </div>
+                ))}
+                {mode === "pair" && (["low", "high"] as const).map(level => (
                   <div key={level} className={css.card}>
                     <div className={css.cardHead}>
                       <span className={css.avatar} aria-hidden="true">{level === "low" ? "L" : "H"}</span>
@@ -511,8 +626,8 @@ export default function Setup() {
           <div className={css.actions}>
             <button type="button" className="secondary" onClick={() => setStep(s => Math.max(0, s - 1))} disabled={step === 0}>← Back</button>
             <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-              {step < 2 && !(step === 0 ? siteReady : tasksValid) && <span className="hint" style={{ margin: 0 }}>{step === 0 ? "Pick a site that is set up to run." : "Add at least one complete task."}</span>}
-              {step < 2 && <button type="button" onClick={() => setStep(s => s + 1)} disabled={!(step === 0 ? siteReady : tasksValid) || (step === 0 && registering)}>Continue →</button>}
+              {step < 3 && !stepReady && <span className="hint" style={{ margin: 0 }}>{step === 0 ? "Pick a site that is set up to run." : step === 1 ? "Answer every question for each kind of user." : "Add at least one complete task."}</span>}
+              {step < 3 && <button type="button" onClick={() => setStep(s => s + 1)} disabled={!stepReady || (step === 0 && registering)}>Continue →</button>}
             </div>
           </div>
         </div>

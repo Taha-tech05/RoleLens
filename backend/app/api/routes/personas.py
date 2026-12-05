@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.database.models import Persona as PersonaRow
 from app.schemas.persona import PersonaSpec
+from app.services import persona_interview as interview
 
 router = APIRouter(prefix="/personas", tags=["personas"])
 
@@ -44,3 +45,26 @@ def engine_preview(req: PreviewRequest):
         return preview_html(req.html, req.levels)
     except ValueError as exc:
         raise HTTPException(400, str(exc))
+
+
+class InterviewRequest(BaseModel):
+    name: str
+    answers: dict[str, str]
+    goal: str = ""
+    dashboard: str | None = None
+
+
+@router.get("/interview/questions")
+def interview_questions():
+    """The plain-language questions that describe one kind of user."""
+    return {"questions": interview.questions_for_ui(), "goal_max": interview.GOAL_MAX}
+
+
+@router.post("/interview")
+def interview_persona(req: InterviewRequest):
+    """Turn answers into a persona draft with an explanation of the levels (pure rules, no model, nothing is saved)."""
+    try:
+        spec, why = interview.build_persona(req.name, req.answers, req.goal, dashboard=req.dashboard)
+    except interview.InterviewError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"persona": spec.model_dump(), "explanation": why}

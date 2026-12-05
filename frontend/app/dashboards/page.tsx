@@ -80,7 +80,7 @@ function Workspace() {
   const expDone = (counts.completed ?? 0) + (counts.failed ?? 0);
   const expTotal = Object.values(counts).reduce((a, b) => a + b, 0);
 
-  const levels = ["low", "high"].map(l => {
+  const levels = ["low", "high", "custom"].map(l => {
     const rs = done.filter(r => r.literacy_level === l);
     return { level: l, n: rs.length, ok: rs.filter(r => r.success && !r.abandoned).length, gave: rs.filter(r => r.abandoned).length,
       steps: rs.length ? rs.reduce((s, r) => s + (r.total_steps ?? 0), 0) / rs.length : 0 };
@@ -190,7 +190,7 @@ function Workspace() {
                       <tbody>
                         {levels.map(l => (
                           <tr key={l.level}>
-                            <td style={{ textTransform: "capitalize" }}>{l.level} literacy and digital skill</td>
+                            <td style={{ textTransform: "capitalize" }}>{l.level === "custom" ? "The person you described" : `${l.level} literacy and digital skill`}</td>
                             <td>{l.n}</td><td>{pct(l.ok, l.n)}</td><td>{l.gave}</td><td>{l.steps.toFixed(1)}</td>
                           </tr>
                         ))}

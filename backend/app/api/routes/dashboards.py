@@ -81,7 +81,7 @@ def _public(cfg: dict, up: bool) -> dict:
     logins = cfg.get("logins", {})
     roles = sorted(set(logins) | set(cfg.get("start_paths", {})))
     return {
-        "name": cfg["name"], "label": cfg.get("display_name") or cfg["name"], "base_url": cfg["base_url"], "up": up,
+        "name": cfg["name"], "label": cfg.get("display_name") or cfg["name"], "external": bool(cfg.get("external")), "base_url": cfg["base_url"], "up": up,
         "snapshot_label": cfg.get("snapshot_label", ""),
         "can_reset": bool(cfg.get("reset_url") or cfg.get("reset_command") or cfg.get("no_reset")),
         "reset_mode": "url" if cfg.get("reset_url") else "command" if cfg.get("reset_command") else "none" if cfg.get("no_reset") else "missing",
@@ -103,6 +103,12 @@ def _normalize_address(url: str) -> str:
         local = host in ("localhost", "127.0.0.1", "0.0.0.0") or re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", host) is not None
         url = ("http://" if local else "https://") + url
     return url
+
+
+def _is_local(url: str) -> bool:
+    host = (urlparse(_normalize_address(url)).hostname or "").lower()
+    return host in ("localhost", "0.0.0.0") or host.endswith(".local") or re.fullmatch(
+        r"127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+", host) is not None
 
 
 def _validate_url(url: str, what: str) -> str:
@@ -367,6 +373,7 @@ class ConnectRequest(BaseModel):
     roles: list[ConnectRole] = Field(min_length=1, max_length=8)
     name: str | None = None
     display_name: str | None = Field(default=None, max_length=60)   # friendly name shown in the UI
+    permission_confirmed: bool = False   # required for sites that are not on this computer
 
 
 def _slug(text: str) -> str:
@@ -418,8 +425,11 @@ def connect(req: ConnectRequest):
     roles = [r.role.strip() for r in req.roles]
     if len(set(roles)) != len(roles) or not all(roles):
         raise HTTPException(422, "each role needs a unique name")
+    if not _is_local(base) and not req.permission_confirmed:
+        raise HTTPException(422, "Please confirm that you own this website or have permission to test it. The testers really click buttons and submit forms.")
     if not _is_up(base):
-        raise HTTPException(409, f"Nothing answers at {base}. Start the site first, then try again.")
+        raise HTTPException(409, f"Nothing answers at {base}. Start the site first, then try again." if _is_local(base)
+                            else f"Could not reach {base}. Check the address and your internet connection.")
     from playwright.sync_api import sync_playwright
     results: dict[str, dict] = {}
     title = ""
@@ -453,6 +463,9 @@ def connect(req: ConnectRequest):
                    "logins": {}, "start_paths": {}}
     if req.display_name:
         entry["display_name"] = req.display_name.strip()
+    if not _is_local(base):
+        entry["external"] = True
+        entry["permission_confirmed"] = True
     for role, v in results.items():
         entry["start_paths"][role] = v["start_path"]
         if v.get("fields"):

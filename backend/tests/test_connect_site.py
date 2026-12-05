@@ -87,3 +87,14 @@ def test_connect_uses_the_friendly_name(client, site):
     r = client.post("/dashboards/connect", json={"address": site, "display_name": "Iron Gym",
                                                  "roles": [{"role": "member", "username": "a@b.c", "password": "secret"}]}).json()
     assert r["name"] == "iron_gym" and r["label"] == "Iron Gym"
+
+
+def test_outside_sites_need_a_permission_confirmation(client, monkeypatch):
+    from app.api.routes import dashboards as r
+    monkeypatch.setattr(r, "_is_up", lambda url: False)
+    body = {"address": "www.example.com", "roles": [{"role": "ali"}]}
+    resp = client.post("/dashboards/connect", json=body)
+    assert resp.status_code == 422 and "permission" in resp.json()["detail"]
+    resp = client.post("/dashboards/connect", json=dict(body, permission_confirmed=True))
+    assert resp.status_code == 409 and "internet" in resp.json()["detail"]      # confirmed, but nothing answers
+    assert r._is_local("localhost:2099") and r._is_local("192.168.1.5:80") and not r._is_local("www.example.com")

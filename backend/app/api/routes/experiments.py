@@ -25,6 +25,7 @@ class LaunchRequest(BaseModel):
     pilot_limit: int | None = Field(default=10, ge=1, le=300, description="run only the first N runs of the randomised order; null = the full design (needs a frozen config)")
     seed: int = 2026
     tasks_per_role: int | None = Field(default=None, ge=1, le=20)
+    custom_persona: bool = Field(default=False, description="use the persona(s) the owner described instead of the low/high pair")
 
 
 def _start_background(experiment_id: str, allow_unfrozen: bool, config_version: str | None) -> bool:
@@ -81,7 +82,8 @@ def launch(req: LaunchRequest):
         raise HTTPException(400, "the full design needs frozen Persona Engine parameters (scripts/freeze_persona_config.py); use a pilot limit")
     try:
         cfg = build_real_matrix(req.dashboards, seed=req.seed, name=req.name, repetitions=req.repetitions,
-                                tasks_per_role=req.tasks_per_role, persona_config_version=version if frozen else None)
+                                tasks_per_role=req.tasks_per_role, persona_config_version=version if frozen else None,
+                                custom_persona=req.custom_persona)
     except MatrixError as exc:
         raise HTTPException(400, str(exc))
     st = get_settings()
