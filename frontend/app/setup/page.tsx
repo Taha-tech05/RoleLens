@@ -483,6 +483,12 @@ export default function Setup() {
                 </div>
                 <p className={css.explain} style={{ minHeight: 0 }}>Each run logs in as the role and lets the persona agent try the task through the Persona Engine. Every step is recorded with a screenshot. Up to 30 runs, capped by a spend limit.</p>
               </div>
+              {!dash.up && (
+                <p role="alert" className="hint" style={{ marginTop: 12 }}>
+                  <strong>{dash.label} is not running.</strong> Start it the way you normally do, then{" "}
+                  <button type="button" className="secondary" onClick={() => reload(selected)}>check again</button>. You can launch once it is running.
+                </p>
+              )}
               <div className={css.toolbar}>
                 <button type="button" onClick={launch} disabled={!canLaunch}>{launching ? "Saving and starting…" : eid ? "Launched" : "Save and launch →"}</button>
               </div>

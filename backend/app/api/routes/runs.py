@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
-from app.database.models import LLMCall, Run
+from app.database.models import Experiment, LLMCall, Run
 
 router = APIRouter(prefix="/runs", tags=["runs"])
 
@@ -17,7 +17,7 @@ def run_dict(r: Run) -> dict:
 
 
 @router.get("")
-def list_runs(experiment_id: str | None = None, status: str | None = None, dashboard: str | None = None, limit: int = 200,
+def list_runs(experiment_id: str | None = None, status: str | None = None, dashboard: str | None = None, latest: bool = False, limit: int = 200,
               db: Session = Depends(get_db)):
     q = db.query(Run)
     if experiment_id:
@@ -26,6 +26,10 @@ def list_runs(experiment_id: str | None = None, status: str | None = None, dashb
         q = q.filter(Run.status == status)
     if dashboard:
         q = q.filter(Run.dashboard == dashboard)
+    if latest and dashboard and not experiment_id:   # only the most recent batch started for this site
+        newest = (db.query(Experiment.experiment_id).join(Run, Run.experiment_id == Experiment.experiment_id)
+                  .filter(Run.dashboard == dashboard).order_by(Experiment.created_at.desc()).first())
+        q = q.filter(Run.experiment_id == (newest[0] if newest else None))
     return [run_dict(r) for r in q.order_by(Run.order_index, Run.run_id).limit(limit).all()]
 
 

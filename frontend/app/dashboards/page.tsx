@@ -9,6 +9,7 @@ import type { Finding, Run } from "@/lib/types";
 type Dash = { name: string; label: string; base_url: string; up: boolean; roles: { role: string; has_login: boolean; username: string }[] };
 type Exp = { status: string; run_counts: Record<string, number>; cost_so_far: number | null };
 type Tab = "live" | "runs" | "report";
+type RunRow = Run & { termination_reason?: string | null };
 
 const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}%` : "-");
 const label = (r: Run) => (r.status === "completed" ? (r.abandoned ? "abandoned" : r.success ? "success" : "failure") : r.status);
@@ -21,7 +22,8 @@ function Workspace() {
   const site = params.get("site") ?? "";
   const exp = params.get("exp") ?? "";
   const [tab, setTab] = useState<Tab>(exp ? "runs" : "live");
-  const [runs, setRuns] = useState<Run[]>([]);
+  const [runs, setRuns] = useState<RunRow[]>([]);
+  const [showAll, setShowAll] = useState(false);
   const [findings, setFindings] = useState<Finding[]>([]);
   const [expStatus, setExpStatus] = useState<Exp | null>(null);
   const [busy, setBusy] = useState(false);
@@ -29,15 +31,22 @@ function Workspace() {
 
   const go = useCallback((s: string, e?: string) => router.replace(`/dashboards?site=${encodeURIComponent(s)}${e ? `&exp=${encodeURIComponent(e)}` : ""}`), [router]);
 
-  useEffect(() => {
-    api<Dash[]>("/dashboards").then(d => { setDashes(d); if (!site && d[0]) go(d[0].name); }).catch(e => setErr(String(e)));
+  const loadDashes = useCallback(() => {
+    api<Dash[]>("/dashboards").then(d => { setDashes(d); setErr(""); if (!site && d[0]) go(d[0].name); }).catch(e => setErr(String(e)));
   }, [site, go]);
+  useEffect(() => {
+    loadDashes();
+    const t = setInterval(loadDashes, 6000);   // the "not running" notice clears by itself once the site is started
+    return () => clearInterval(t);
+  }, [loadDashes]);
 
   const loadRuns = useCallback(() => {
     if (!site) return;
-    api<Run[]>(`/runs?dashboard=${encodeURIComponent(site)}&limit=500`).then(setRuns).catch(() => undefined);
+    // By default only the most recent test is shown, so it is clear what just passed or failed; "all earlier runs" is a toggle.
+    const scope = exp ? `&experiment_id=${encodeURIComponent(exp)}` : showAll ? "" : "&latest=true";
+    api<RunRow[]>(`/runs?dashboard=${encodeURIComponent(site)}&limit=500${scope}`).then(setRuns).catch(() => undefined);
     if (exp) api<Exp>(`/experiments/${exp}`).then(setExpStatus).catch(() => undefined);
-  }, [site, exp]);
+  }, [site, exp, showAll]);
   const active = runs.some(r => ["pending", "running"].includes(r.status)) || (!!exp && !["completed", "complete", "done"].includes(expStatus?.status ?? ""));
   useEffect(() => {
     setRuns([]); setExpStatus(null);
@@ -50,7 +59,7 @@ function Workspace() {
   useEffect(() => {
     if (!site || tab !== "report") return;
     api<Finding[]>(`/findings?dashboard=${encodeURIComponent(site)}`).then(setFindings).catch(() => undefined);
-  }, [site, tab, finishedCount]);
+  }, [site, tab, finishedCount, showAll, exp]);
 
   const runAgain = async () => {
     setBusy(true); setRunErr("");
@@ -76,7 +85,8 @@ function Workspace() {
     return { level: l, n: rs.length, ok: rs.filter(r => r.success && !r.abandoned).length, gave: rs.filter(r => r.abandoned).length,
       steps: rs.length ? rs.reduce((s, r) => s + (r.total_steps ?? 0), 0) / rs.length : 0 };
   }).filter(x => x.n > 0);
-  const agentFindings = findings.filter(f => f.source === "agent");
+  const shown = new Set(runs.map(r => r.run_id));
+  const agentFindings = findings.filter(f => f.source === "agent" && f.run_id && shown.has(f.run_id));
   const siteUrl = dash?.base_url ?? "";
 
   return (
@@ -99,6 +109,12 @@ function Workspace() {
         </span>
       </div>
       {runErr && <p role="alert">{runErr}</p>}
+      {dash && !dash.up && (
+        <div className="panel" role="alert" style={{ marginTop: 14, borderLeft: "4px solid var(--amber)" }}>
+          <strong>{dash.label} is not running right now.</strong> Start it the way you normally do. Runs and the live view need it. This page checks again by itself.
+          <div className="buttons" style={{ marginTop: 10 }}><button type="button" className="secondary" onClick={loadDashes}>Check again</button></div>
+        </div>
+      )}
 
       {exp && active && (
         <div className="panel" aria-live="polite" style={{ marginTop: 14 }}>
@@ -130,19 +146,25 @@ function Workspace() {
             <div className="kpi-card"><div className="kpi-label">Gave up</div><div className="kpi-value">{abandoned.length}</div></div>
             <div className="kpi-card"><div className="kpi-label">Cost</div><div className="kpi-value" style={{ color: "var(--gold-700)" }}>${cost.toFixed(2)}</div></div>
           </div>
+          <label className="inline" style={{ marginTop: 12 }}>
+            <input type="checkbox" checked={showAll && !exp} disabled={!!exp} onChange={e => setShowAll(e.target.checked)} />
+            {exp ? "Showing the test you just started. " : showAll ? "Showing every run ever made for this site. " : "Showing your most recent test only. "}
+            {!exp && "Include earlier runs"}
+          </label>
           {runs.length === 0 ? (
             <div className="panel"><p className="hint">No runs for this site yet. Press <strong>Run again</strong> or go through Setup.</p></div>
           ) : (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Task</th><th>Role</th><th>User type</th><th>Status</th><th>Steps</th><th>Cost</th></tr></thead>
+                <thead><tr><th>Task</th><th>Role</th><th>User type</th><th>Result</th><th>Why</th><th>Steps</th><th>Cost</th></tr></thead>
                 <tbody>
                   {runs.map(r => (
                     <tr key={r.run_id}>
                       <td className="mono">{r.task_id}</td>
                       <td>{r.role}</td>
                       <td><span className="tag gold">{r.condition}{r.literacy_level ? ` · ${r.literacy_level}` : ""}</span></td>
-                      <td><span className={`status ${label(r)}`}>{label(r)}</span></td>
+                      <td><span className={`status ${label(r)}`}>{label(r) === "success" ? "✓ passed" : label(r) === "failure" ? "✗ failed" : label(r) === "abandoned" ? "gave up" : label(r)}</span></td>
+                      <td className="hint">{(r.termination_reason ?? "").replace(/_/g, " ") || "-"}</td>
                       <td>{r.total_steps ?? "-"}</td>
                       <td>${(r.total_cost ?? 0).toFixed(4)}</td>
                     </tr>
@@ -157,7 +179,7 @@ function Workspace() {
       {tab === "report" && (
         <>
           <div className="panel" style={{ marginTop: 14 }}>
-            <h2>What happened</h2>
+            <h2>What happened{exp ? " in your latest test" : showAll ? " across all runs" : " in your most recent test"}</h2>
             {done.length === 0 ? <p className="hint">No finished runs yet. The report fills in as runs complete.</p> : (
               <>
                 <p>{done.length} test run{done.length === 1 ? "" : "s"} finished. <strong>{pct(succeeded.length, done.length)}</strong> reached the goal and {abandoned.length} gave up.</p>

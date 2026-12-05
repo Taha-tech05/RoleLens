@@ -105,3 +105,17 @@ def test_runs_and_findings_can_be_filtered_by_dashboard(client):
             s.add(Finding(finding_id=fid, run_id=rid, source="agent", category="usability", evidence={}))
     assert [r["run_id"] for r in client.get("/runs?dashboard=site_b").json()] == ["rb"]
     assert [f["finding_id"] for f in client.get("/findings?dashboard=site_a").json()] == ["fa"]
+
+
+def test_latest_batch_only(client):
+    from datetime import datetime, timedelta, timezone
+    from app.database.models import Experiment
+    t0 = datetime.now(timezone.utc)
+    with session_scope() as s:
+        for eid, age in (("old", 5), ("new", 0)):
+            s.add(Experiment(experiment_id=eid, name=eid, seed=1, config={}, created_at=t0 - timedelta(hours=age)))
+        s.flush()
+        for rid, eid in (("r_old", "old"), ("r_new", "new")):
+            s.add(Run(run_id=rid, experiment_id=eid, dashboard="site_x", role="r", task_id="t", condition="C3", status="completed"))
+    assert [r["run_id"] for r in client.get("/runs?dashboard=site_x&latest=true").json()] == ["r_new"]
+    assert len(client.get("/runs?dashboard=site_x").json()) == 2
