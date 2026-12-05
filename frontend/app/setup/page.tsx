@@ -8,7 +8,7 @@ import type { Level, PersonaSpec, Task } from "@/lib/types";
 import css from "./setup.module.css";
 
 type DashRole = { role: string; has_login: boolean; username: string; start_path: string };
-type Dash = { name: string; label: string; base_url: string; up: boolean; can_reset: boolean; reset_mode: string; verification_queries: string[]; roles: DashRole[] };
+type Dash = { results?: Record<string, { ok: boolean; message: string; created?: { username: string; password: string } }>; name: string; label: string; base_url: string; up: boolean; can_reset: boolean; reset_mode: string; verification_queries: string[]; roles: DashRole[] };
 type OutcomeType = "url" | "text" | "db" | "judge";
 // value is plain text for url/text, JSON text for db ({"query_id": ..., "params": {...}}) and the criteria for judge.
 type TaskDraft = { task_id: string; role: string; description: string; type: OutcomeType; value: string; max_steps: number; ai?: boolean };
@@ -16,13 +16,13 @@ type Probe = { ok: boolean; status: string; message: string };
 type Found = { address: string; port: number; name: string; description: string; has_login: boolean; roles: string[] };
 type Question = { id: string; text: string; options: { id: string; label: string }[] };
 type Described = { persona: PersonaSpec & { persona_id: string }; explanation: { literacy: string; digital_skill: string } };
-type NewRole = { role: string; username: string; password: string };
+type NewRole = { role: string; username: string; password: string; signup: boolean };
 type Suggest = { tasks: { role: string; description: string; criteria: string }[]; roles_failed: Record<string, string>; model: string };
 type ExpStatus = { status: string; run_counts: Record<string, number>; cost_so_far: number | null };
 
 const NEW = "__new__";
 const isLocalAddress = (a: string) => /^(https?:\/\/)?(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[\w-]+\.local)/i.test(a.trim());
-const emptyNewRole = (role = ""): NewRole => ({ role, username: "", password: "" });
+const emptyNewRole = (role = ""): NewRole => ({ role, username: "", password: "", signup: true });
 
 function toTask(d: TaskDraft, dashboard: string): Task {
   let value: unknown = d.value;
@@ -99,6 +99,7 @@ export default function Setup() {
   const [nRoles, setNRoles] = useState<NewRole[]>([emptyNewRole("user")]);
   const [regMsg, setRegMsg] = useState("");
   const [connecting, setConnecting] = useState(false);
+  const [created, setCreated] = useState<string[]>([]);
   const [fixMsg, setFixMsg] = useState("");
   const taskSeq = useRef(0);
 
@@ -243,7 +244,9 @@ export default function Setup() {
     setRegMsg(""); setConnecting(true);
     try {
       const r = await post<Dash>("/dashboards/connect", { address: nUrl.trim(), display_name: pick?.name || undefined, permission_confirmed: permission,
-        roles: nRoles.filter(r => r.role.trim()).map(r => ({ role: r.role.trim(), username: r.username.trim(), password: r.password })) });
+        roles: nRoles.filter(r => r.role.trim()).map(r => ({ role: r.role.trim(), username: r.signup ? "" : r.username.trim(), password: r.signup ? "" : r.password, signup: r.signup && !!(pick?.has_login || manual) })) });
+      const made = Object.entries(r.results || {}).filter(([, v]) => v.created).map(([k, v]) => `${k}: ${v.created!.username} / ${v.created!.password}`);
+      setCreated(made);
       await reload(r.name);
     } catch (e) { setRegMsg(String(e).replace(/^Error: \d+ /, "")); }
     finally { setConnecting(false); }
@@ -252,7 +255,7 @@ export default function Setup() {
 
   const tasksValid = tasks.length > 0 && tasks.every(t => t.description.trim() && t.value.trim() && !jsonError(t) && t.role && t.max_steps >= 5 && t.max_steps <= 35);
   const needsPermission = !!nUrl.trim() && !isLocalAddress(nUrl);
-  const regValid = (!needsPermission || permission) && /^(https?:\/\/)?[\w.-]+\.?[\w-]*(:\d+)?(\/.*)?$/.test(nUrl.trim()) && nUrl.trim().length > 3 && nRoles.some(r => r.role.trim()) && nRoles.every(r => !r.role.trim() || (!!r.username.trim() === !!r.password));
+  const regValid = (!needsPermission || permission) && /^(https?:\/\/)?[\w.-]+\.?[\w-]*(:\d+)?(\/.*)?$/.test(nUrl.trim()) && nUrl.trim().length > 3 && nRoles.some(r => r.role.trim()) && nRoles.every(r => !r.role.trim() || (r.signup || !!r.username.trim() === !!r.password));
   const siteReady = !!dash && dash.can_reset && roleNames.length > 0;
   const stepOk = [siteReady, siteReady && testersReady, tasksValid, !!eid];
   const stepReady = step === 0 ? siteReady : step === 1 ? testersReady : tasksValid;
@@ -375,6 +378,12 @@ export default function Setup() {
                               <label className={css.field} style={{ flex: 1 }}><span>Kind of user</span><input value={r.role} onChange={e => setNRole(i, { role: e.target.value })} /></label>
                             </div>
                             {(pick.has_login || manual) && (
+                              <div className={css.seg} role="radiogroup" aria-label="Account">
+                                <button type="button" role="radio" aria-checked={r.signup} onClick={() => setNRole(i, { signup: true })}>Create a test account for me</button>
+                                <button type="button" role="radio" aria-checked={!r.signup} onClick={() => setNRole(i, { signup: false })}>I already have one</button>
+                              </div>
+                            )}
+                            {(pick.has_login || manual) && !r.signup && (
                               <>
                                 <label className={css.field}><span>Test username or email</span><input value={r.username} onChange={e => setNRole(i, { username: e.target.value })} autoComplete="off" /></label>
                                 <label className={css.field}><span>Test password</span><input type="password" value={r.password} onChange={e => setNRole(i, { password: e.target.value })} autoComplete="new-password" /></label>
@@ -393,6 +402,7 @@ export default function Setup() {
                     </>
                   )}
                   {regMsg && <p role="alert" style={{ margin: 0 }}>{regMsg}</p>}
+                  {created.length > 0 && <p className="hint" style={{ margin: 0 }}>Test account created and saved on this computer. Keep it if you want to sign in yourself: {created.join("; ")}</p>}
                 </div>
               )}
             </section>

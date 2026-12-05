@@ -366,6 +366,7 @@ class ConnectRole(BaseModel):
     role: str = Field(min_length=1, max_length=40)
     username: str = ""
     password: str = ""
+    signup: bool = False   # no account yet: create a test account on the site first
 
 
 class ConnectRequest(BaseModel):
@@ -417,6 +418,149 @@ def _probe_login(browser, base: str, username: str, password: str) -> dict:
         ctx.close()
 
 
+# --------------------------------------------------- sign up: create a test account when the owner has none --------------
+_SIGNUP_PATHS = ("/signup", "/register", "/sign-up", "/join", "/create-account", "/account/register", "/users/sign_up", "/auth/register")
+_SIGNUP_LINK = re.compile(r"sign\s*-?up|register|create (an )?account|join( now| us)?|get started", re.I)
+_ANALYSE_SIGNUP_JS = """() => {
+  const pws = [...document.querySelectorAll('input[type=password]')].filter(i => i.offsetParent !== null);
+  if (!pws.length) return null;
+  const form = pws[0].closest('form') || document;
+  const skip = ['hidden','submit','button','image','file','radio','reset'];
+  let n = 0, fields = [];
+  for (const el of form.querySelectorAll('input, select, textarea')) {
+    if (el.offsetParent === null || skip.includes((el.type || '').toLowerCase())) continue;
+    el.setAttribute('data-rl-i', String(n));
+    const lab = (el.labels && el.labels[0] ? el.labels[0].innerText : '') || el.getAttribute('aria-label') || '';
+    fields.push({i: n, tag: el.tagName.toLowerCase(), type: (el.type || 'text').toLowerCase(), name: el.name || '', id: el.id || '',
+      placeholder: el.placeholder || '', label: lab,
+      required: !!el.required, options: el.tagName === 'SELECT' ? [...el.options].map(o => ({v: o.value, t: o.text})) : []});
+    n++;
+  }
+  const btn = form.querySelector('button[type=submit], input[type=submit]') || form.querySelector('button');
+  if (btn) btn.setAttribute('data-rl-submit', '1');
+  const captcha = !!document.querySelector('iframe[src*=recaptcha], iframe[src*=hcaptcha], iframe[src*=turnstile], .g-recaptcha, .h-captcha, .cf-turnstile');
+  return {fields, passwords: pws.length, submit: btn ? '[data-rl-submit="1"]' : null, captcha, path: location.pathname};
+}"""
+
+
+def _hint(f: dict) -> str:
+    return " ".join([f.get("name", ""), f.get("id", ""), f.get("placeholder", ""), f.get("label", "")]).lower()
+
+
+def _value_for(f: dict, ident: dict) -> str | None:
+    """A synthetic value for one signup field, or None to leave it empty. Only fake data: never real personal details."""
+    h, t = _hint(f), f["type"]
+    if t == "password":
+        return ident["password"]
+    if t == "email" or "email" in h or "e-mail" in h:
+        return ident["email"]
+    if t == "checkbox":
+        return "check" if re.search(r"terms|agree|accept|conditions|privacy|consent|18", h) else None   # not newsletters or marketing
+    if f["tag"] == "select":
+        opts = [o for o in f["options"] if o["v"] and not re.search(r"select|choose|please|--", o["t"], re.I)]
+        return opts[0]["v"] if opts else None
+    if t in ("tel",) or re.search(r"phone|mobile|tel\b", h):
+        return "5550100"
+    if t == "date" or re.search(r"birth|dob", h):
+        return "1990-01-01"
+    if t == "number" or re.search(r"\bage\b", h):
+        return "30"
+    if re.search(r"first|given", h):
+        return "Test"
+    if re.search(r"last|sur|family", h):
+        return "Tester"
+    if re.search(r"user ?name|login|handle|nick", h):
+        return ident["username"]
+    if re.search(r"name", h):
+        return "Test Tester"
+    if re.search(r"zip|postal", h):
+        return "10001"
+    if re.search(r"city|town", h):
+        return "Testville"
+    return "Test" if f["tag"] != "textarea" else "Test account created by an automated usability test."
+
+
+def _new_identity(role: str) -> dict:
+    import secrets
+    tag = secrets.token_hex(3)
+    slug = re.sub(r"[^a-z0-9]+", "", role.lower())[:12] or "tester"
+    return {"email": f"rolelens.{slug}.{tag}@example.com", "username": f"rl_{slug}_{tag}",
+            "password": f"Rl-{secrets.token_urlsafe(9)}9a!"}
+
+
+def _find_signup_form(page, base: str) -> dict | None:
+    candidates = [base + p for p in _SIGNUP_PATHS]
+    try:   # a visible "Sign up" link on the home page is the most reliable pointer
+        page.goto(base, wait_until="domcontentloaded", timeout=15000)
+        for a in page.query_selector_all("a[href]")[:150]:
+            if _SIGNUP_LINK.search((a.inner_text() or "").strip()[:40]):
+                href = a.get_attribute("href") or ""
+                if href and not href.startswith(("mailto:", "javascript:", "#")):
+                    candidates.insert(0, page.evaluate("h => new URL(h, location.href).href", href))
+                    break
+    except Exception:
+        pass
+    seen = set()
+    for url in candidates:
+        if url in seen:
+            continue
+        seen.add(url)
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=15000)
+            page.wait_for_timeout(400)
+            info = page.evaluate(_ANALYSE_SIGNUP_JS)
+        except Exception:
+            continue
+        if info and (info["passwords"] >= 2 or len(info["fields"]) >= 3) and info["submit"]:
+            return info
+    return None
+
+
+def _probe_signup(browser, base: str, role: str) -> dict:
+    """Create a test account: find the sign-up form, fill it with synthetic data, submit, then sign in with it."""
+    ident = _new_identity(role)
+    ctx = browser.new_context()
+    try:
+        page = ctx.new_page()
+        info = _find_signup_form(page, base)
+        if not info:
+            return {"ok": False, "message": "I could not find a sign-up form on this site. Create a test account yourself and enter it instead."}
+        if info["captcha"]:
+            return {"ok": False, "message": "This site asks to prove you are human (a captcha), which cannot be automated. Create a test account yourself and enter it instead."}
+        for f in info["fields"]:
+            v = _value_for(f, ident)
+            sel = f'[data-rl-i="{f["i"]}"]'
+            if v is None:
+                continue
+            if v == "check":
+                page.check(sel)
+            elif f["tag"] == "select":
+                page.select_option(sel, v)
+            else:
+                page.fill(sel, v)
+        page.click(info["submit"])
+        try:
+            page.wait_for_load_state("networkidle", timeout=8000)
+        except Exception:
+            pass
+        page.wait_for_timeout(600)
+        body = (page.inner_text("body") or "")[:3000].lower()
+        if re.search(r"verify your (e-?mail|account)|check your (e-?mail|inbox)|confirmation (e-?mail|link)|we('ve| have) sent", body):
+            return {"ok": False, "message": "The site wants to verify the e-mail address before the account works, which cannot be done automatically. Create a test account yourself and enter it instead."}
+        if re.search(r"already (exists|registered|taken|in use)|invalid|required|too (short|weak)|do(es)? not match", body) and page.query_selector("input[type=password]"):
+            return {"ok": False, "message": "The site did not accept the automatic sign-up (it asked for something I could not fill in). Create a test account yourself and enter it instead."}
+    finally:
+        ctx.close()
+    # Prefer the e-mail as the login name (most sites), fall back to the username
+    for login_name in (ident["email"], ident["username"]):
+        probe = _probe_login(browser, base, login_name, ident["password"])
+        if probe["ok"]:
+            probe["created"] = {"username": login_name, "password": ident["password"]}
+            probe["message"] = f"Created a test account ({login_name}) and signed in. Landed on {probe['start_path']}"
+            return probe
+    return {"ok": False, "message": "The account may have been created, but I could not sign in with it afterwards. Create a test account yourself and enter it instead."}
+
+
 @router.post("/connect")
 def connect(req: ConnectRequest):
     """The simple way to add a site: an address and a test login per role. The login page, field names, submit button
@@ -442,7 +586,9 @@ def connect(req: ConnectRequest):
                 title = probe.title()
                 probe.close()
                 for r in req.roles:
-                    if r.username and r.password:
+                    if r.signup:
+                        results[r.role.strip()] = _probe_signup(browser, base, r.role)
+                    elif r.username and r.password:
                         results[r.role.strip()] = _probe_login(browser, base, r.username, r.password)
                     else:
                         results[r.role.strip()] = {"ok": True, "message": "No login given: the role starts at the home page.", "start_path": "/"}
@@ -473,7 +619,9 @@ def connect(req: ConnectRequest):
     cfg["dashboards"].append(entry)
     _write_config(cfg)
     register_dashboard(ExternalDashboardAdapter(entry))
-    return {**_public(entry, True), "title": title, "results": {r: {"ok": v["ok"], "message": v["message"]} for r, v in results.items()}}
+    # a generated password is shown once (it is the owner's own test account); typed ones are never echoed
+    return {**_public(entry, True), "title": title,
+            "results": {r: {"ok": v["ok"], "message": v["message"], **({"created": v["created"]} if v.get("created") else {})} for r, v in results.items()}}
 
 
 # ------------------------------------------------ discover: find the owner's running sites, AI names and describes them ---
