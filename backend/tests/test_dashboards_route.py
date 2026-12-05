@@ -1,0 +1,84 @@
+"""Setup-page dashboard registry: list, register (safely), and the outcome dry-run guards."""
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.api.routes import dashboards as route
+from app.core.config import get_settings
+from app.main import app
+from app.services.browser import dashboard_adapter as da
+
+
+@pytest.fixture()
+def client(db, tmp_path, monkeypatch):
+    cfg = tmp_path / "dashboards.json"
+    cfg.write_text(json.dumps({"dashboards": [{
+        "name": "demo", "base_url": "http://127.0.0.1:9", "reset_command": "echo secret-command",
+        "logins": {"student": {"url": "/login", "fields": {"username": "s1", "password": "pw-secret"}}},
+        "start_paths": {"student": "/s", "teacher": "/t"},
+        "verification_queries": {"submission": "SELECT 1"}}]}), encoding="utf-8")
+    monkeypatch.setattr(get_settings(), "dashboards_config", str(cfg))
+    monkeypatch.setattr(route, "_is_up", lambda url: url.endswith(":9") is False)
+    da.clear_registry()
+    yield TestClient(app)
+    da.clear_registry()
+
+
+def test_list_never_leaks_passwords_or_commands(client):
+    r = client.get("/dashboards")
+    assert r.status_code == 200
+    body = r.text
+    assert "pw-secret" not in body and "secret-command" not in body
+    d = r.json()[0]
+    assert d["name"] == "demo" and d["up"] is False and d["can_reset"] is True
+    roles = {x["role"]: x for x in d["roles"]}
+    assert roles["student"]["has_login"] and roles["student"]["username"] == "s1"
+    assert not roles["teacher"]["has_login"] and roles["teacher"]["start_path"] == "/t"
+
+
+def _new(**kw):
+    base = {"name": "shop_admin", "base_url": "http://localhost:4000/", "reset_url": "http://localhost:4000/api/reset",
+            "roles": [{"role": "owner", "username": "o", "password": "p", "start_path": "/owner"},
+                      {"role": "buyer", "start_path": "/buy"}]}
+    base.update(kw)
+    return base
+
+
+def test_register_persists_and_is_listed(client):
+    r = client.post("/dashboards", json=_new())
+    assert r.status_code == 200 and r.json()["base_url"] == "http://localhost:4000"
+    saved = json.loads(open(get_settings().dashboards_config, encoding="utf-8").read())["dashboards"][-1]
+    assert saved["reset_url"] == "http://localhost:4000/api/reset" and "reset_command" not in saved
+    assert saved["logins"]["owner"]["fields"] == {"username": "o", "password": "p"}
+    assert "buyer" not in saved["logins"] and saved["start_paths"]["buyer"] == "/buy"
+    assert [d["name"] for d in client.get("/dashboards").json()] == ["demo", "shop_admin"]
+    assert da.get_dashboard("shop_admin").base_url == "http://localhost:4000"
+
+
+@pytest.mark.parametrize("patch,code", [
+    ({"name": "Bad Name"}, 422), ({"name": "demo"}, 409), ({"base_url": "ftp://x"}, 422),
+    ({"reset_url": "javascript:1"}, 422), ({"roles": []}, 422),
+    ({"roles": [{"role": "a"}, {"role": "a"}]}, 422),
+])
+def test_register_validation(client, patch, code):
+    assert client.post("/dashboards", json=_new(**patch)).status_code == code
+
+
+def test_register_has_no_shell_command_path(client):
+    # extra field is ignored; the entry can never carry a reset_command
+    client.post("/dashboards", json=_new(reset_command="rm -rf /"))
+    saved = json.loads(open(get_settings().dashboards_config, encoding="utf-8").read())["dashboards"][-1]
+    assert "reset_command" not in saved
+
+
+def test_check_outcome_guards(client):
+    url = "/dashboards/demo/check-outcome"
+    judge = {"role": "student", "expected_outcome": {"type": "judge", "value": {"criteria": "x"}}}
+    assert client.post(url, json=judge).json()["status"] == "judge"
+    bad_q = {"role": "student", "expected_outcome": {"type": "db", "value": {"query_id": "nope", "params": {}}}}
+    r = client.post(url, json=bad_q).json()
+    assert r["ok"] is False and r["status"] == "unknown_query" and "submission" in r["message"]
+    down = {"role": "student", "expected_outcome": {"type": "text", "value": "Done"}}
+    assert client.post(url, json=down).json()["status"] == "site_down"   # demo points at an unreachable port
+    assert client.post("/dashboards/ghost/check-outcome", json=down).status_code == 404
