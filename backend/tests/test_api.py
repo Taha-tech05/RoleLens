@@ -119,3 +119,19 @@ def test_latest_batch_only(client):
             s.add(Run(run_id=rid, experiment_id=eid, dashboard="site_x", role="r", task_id="t", condition="C3", status="completed"))
     assert [r["run_id"] for r in client.get("/runs?dashboard=site_x&latest=true").json()] == ["r_new"]
     assert len(client.get("/runs?dashboard=site_x").json()) == 2
+
+
+def test_ttl_cache_reuses_results_per_database():
+    from app.core.ttl_cache import clear_cache, ttl_cached
+    clear_cache()
+    calls = []
+
+    @ttl_cached(60)
+    def slow(x):
+        calls.append(x)
+        return x * 2
+    assert slow(2) == 4 and slow(2) == 4 and calls == [2]
+    assert slow(3) == 6 and calls == [2, 3]
+    clear_cache()
+    slow(2)
+    assert calls == [2, 3, 2]

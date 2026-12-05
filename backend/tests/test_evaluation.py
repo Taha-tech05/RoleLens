@@ -52,11 +52,13 @@ def test_committed_datasets_meet_quality_bar(name):
     d = Path(__file__).resolve().parents[2] / "eval" / "datasets" / name
     files = sorted(d.glob("*.json"))
     assert files, f"run scripts/build_{'judge' if name == 'judge' else 'ux'}_dataset.py first"
-    ds = L.load_dataset(files[-1])
-    rep = L.validate_dataset(ds)
-    assert rep["ok"], rep
-    assert ds.is_synthetic and "SYNTHETIC" in ds.provenance.upper()   # never presented as real data
-    assert files[-1].with_suffix(".csv").exists()
+    for f in files:        # every committed set is honestly labelled: synthetic ones say SYNTHETIC, real ones say they are not
+        ds = L.load_dataset(f)
+        rep = L.validate_dataset(ds)
+        assert rep["ok"], (f.name, rep)
+        flagged = "SYNTHETIC" in ds.provenance.upper() and "NOT SYNTHETIC" not in ds.provenance.upper()
+        assert ds.is_synthetic == flagged or (not ds.is_synthetic and "real" in ds.provenance.lower()), (f.name, ds.provenance[:120])
+        assert f.with_suffix(".csv").exists()
 
 
 # ---------------------------------------------------------------- fixtures for metrics

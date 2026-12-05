@@ -68,8 +68,10 @@ def _write_config(cfg: dict) -> None:
 
 
 def _is_up(url: str) -> bool:
+    # "localhost" can resolve to IPv6 first on Windows and stall for seconds when nothing listens; use the IPv4 loopback
+    url = re.sub(r"//localhost(?=[:/]|$)", "//127.0.0.1", url)
     try:
-        return httpx.get(url, timeout=1.5, follow_redirects=True).status_code < 500
+        return httpx.get(url, timeout=1.0, follow_redirects=True).status_code < 500
     except Exception:
         return False
 

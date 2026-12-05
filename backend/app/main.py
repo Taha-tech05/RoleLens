@@ -31,6 +31,19 @@ def create_app() -> FastAPI:
         log.error("unhandled_error", exc_info=exc)
         return JSONResponse(status_code=500, content={"error": "internal_error", "detail": type(exc).__name__})
 
+    @app.on_event("startup")
+    def _warm_report_cache() -> None:
+        """Pre-compute the slow report summaries in the background so the first visit to Results is not the slow one."""
+        import threading
+
+        def work() -> None:
+            try:
+                evaluation.summary(None)
+                evaluation.robustness()
+            except Exception as exc:  # a cold cache is only slower, never wrong
+                log.warning("cache_warmup_failed", extra={"error": type(exc).__name__})
+        threading.Thread(target=work, daemon=True).start()
+
     for r in (health, dashboards, evaluation, tasks, personas, persona_specs, runs, experiments, traces, outcomes, labels, findings,
               ux_agent):
         app.include_router(r.router)

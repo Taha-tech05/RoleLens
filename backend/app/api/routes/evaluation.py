@@ -5,6 +5,7 @@ The checklist is computed from the data, not hand-ticked: an item is `done` only
 from fastapi import APIRouter
 from fastapi.responses import PlainTextResponse
 
+from app.core.ttl_cache import ttl_cached
 from app.core.config import get_settings
 from app.database.connection import session_scope
 from app.database.models import EvaluationItem, LLMCall, Run
@@ -69,6 +70,7 @@ def _checklist(perf: dict, err: dict, experiment_id: str | None) -> list[dict]:
 
 
 @router.get("/summary")
+@ttl_cached(30)   # ~20 database queries; reused for 30 s so the Results page opens fast
 def summary(experiment_id: str | None = None):
     perf = performance_report(experiment_id)
     err = error_analysis(experiment_id)
@@ -99,6 +101,7 @@ def llm_calls(limit: int = 50, component: str | None = None, status: str | None 
 
 
 @router.get("/robustness")
+@ttl_cached(30)
 def robustness():
     """Robustness and safety results (prompt injection, noisy pages, out-of-scope tasks) per stored robustness experiment."""
     from app.database.models import Experiment

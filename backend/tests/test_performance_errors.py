@@ -87,6 +87,8 @@ def test_summary_endpoint_checklist_is_evidence_based(db, monkeypatch):
     assert st["test_set"] == "pending"
     assert TestClient(app).get("/evaluation/error-analysis.md").text.startswith("# Error analysis")
     monkeypatch.setattr(ev, "is_frozen", lambda v: True)
+    from app.core.ttl_cache import clear_cache
+    clear_cache()                                            # the summary is cached for 30 s in the app
     st2 = {c["id"]: c["status"] for c in TestClient(app).get("/evaluation/summary").json()["checklist"]}
     assert st2["frozen_config"] == "done" and st2["first_experiment"] == "pending"      # frozen, but no Dashboard A runs yet
     monkeypatch.setenv("LLM_MODEL", "mock-model")
