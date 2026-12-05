@@ -1,0 +1,91 @@
+{
+  "config": {
+    "description": "Starting values from Proposal v2 Section 5 (not claims about real people).",
+    "domain_jargon_file": "C:\\Users\\KENKINIKI\\Desktop\\New folder (2)\\backend\\data\\domain_jargon_dev.txt",
+    "error_mode": {
+      "high": "full",
+      "low": "mask_codes",
+      "medium": "plain_only"
+    },
+    "error_text_token": "[error text]",
+    "forced_give_up_reason": "too confusing",
+    "global_step_budget": 35,
+    "hover_action_allowed": {
+      "high": true,
+      "low": false,
+      "medium": true
+    },
+    "hover_menu_mode": {
+      "high": "normal",
+      "low": "remove",
+      "medium": "after_hover"
+    },
+    "icon_placeholder": "[icon]",
+    "lay_terms_exempt": {
+      "high": true,
+      "low": false,
+      "medium": true
+    },
+    "lay_terms_file": "C:\\Users\\KENKINIKI\\Desktop\\New folder (2)\\backend\\data\\lay_terms_dev.txt",
+    "mask_icon_only": {
+      "high": false,
+      "low": true,
+      "medium": true
+    },
+    "mask_jargon": {
+      "high": false,
+      "low": true,
+      "medium": true
+    },
+    "min_word_len": 3,
+    "patience_backtracks": {
+      "high": 6,
+      "low": 2,
+      "medium": 4
+    },
+    "patience_steps": {
+      "high": 35,
+      "low": 15,
+      "medium": 25
+    },
+    "pipeline_order": [
+      "reading",
+      "controls",
+      "vocabulary",
+      "errors",
+      "patience"
+    ],
+    "reading_budget_words": {
+      "high": null,
+      "low": 15,
+      "medium": 40
+    },
+    "reading_exempt_kinds": [
+      "heading",
+      "label",
+      "status",
+      "error"
+    ],
+    "repeat_fail_threshold": 2,
+    "tooltip_mode": {
+      "high": "always",
+      "low": "never",
+      "medium": "after_hover"
+    },
+    "truncation_marker": "\u2026",
+    "unfamiliar_token": "[unfamiliar word]",
+    "version": "primary-v1",
+    "vocab_source": "wordfreq",
+    "vocab_top_n": {
+      "high": null,
+      "low": 5000,
+      "medium": 20000
+    },
+    "vocab_wordlist_file": null
+  },
+  "config_sha256": "4276b306f4532371c7e370809e78d18c5ab7490924c469361a7616819e5fa012",
+  "frozen_at": "2026-12-05T13:09:55.839826+00:00",
+  "git_commit": "f61f8509a0b6aff469255f02d1dd6079ee526739",
+  "note": "Assignment 4 primary-experiment freeze (parameters unchanged since proposal v2 Section 5; vocab cut-offs 5000/20000; pipeline order controls before vocabulary)",
+  "version": "primary-v1"
+}
