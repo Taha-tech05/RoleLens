@@ -1,3 +1,4 @@
+import { LaunchRun } from "@/components/LaunchRun";
 import { API, api } from "@/lib/api";
 import type { Run } from "@/lib/types";
 
@@ -26,6 +27,7 @@ export default async function Runs() {
     <>
       <div className="eyebrow">Experiment Telemetry</div>
       <h1>Runs</h1>
+      <LaunchRun />
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Total Runs</div>

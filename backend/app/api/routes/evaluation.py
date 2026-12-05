@@ -96,3 +96,19 @@ def llm_calls(limit: int = 50, component: str | None = None, status: str | None 
                  "input_tokens": c.input_tokens, "output_tokens": c.output_tokens, "tokens_source": c.tokens_source,
                  "latency_ms": c.latency_ms, "cost_usd": c.cost_usd, "status": c.status,
                  "error": (c.error or "")[:200] or None, "created_at": c.created_at.isoformat()} for c in rows]
+
+
+@router.get("/robustness")
+def robustness():
+    """Robustness and safety results (prompt injection, noisy pages, out-of-scope tasks) per stored robustness experiment."""
+    from app.database.models import Experiment
+    from app.services.evaluation import robustness as rob
+    with session_scope() as db:
+        exps = db.query(Experiment).filter(Experiment.experiment_id.like("robustness-%")).all()
+        ids = [(e.experiment_id, e.llm_model) for e in exps]
+    out = []
+    for eid, model in ids:
+        rows = rob.load_rows(eid)
+        if rows:
+            out.append({"experiment_id": eid, "model": model, "runs": len(rows), "summary": rob.summarize(rows)})
+    return out

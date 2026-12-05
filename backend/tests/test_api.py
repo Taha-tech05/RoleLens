@@ -67,3 +67,29 @@ def test_engine_preview_endpoint_low_vs_high(client):
     r = client.post("/personas/engine-preview", json={"html": DEMO_HTML, "levels": ["low", "high"]}).json()
     assert r["low"]["observation"] != r["high"]["observation"]
     assert client.post("/personas/engine-preview", json={"html": "<p>x</p>", "levels": ["bogus"]}).status_code == 400
+
+
+def test_launch_validates_input_and_creates_the_experiment(client, monkeypatch):
+    """B2: an experiment can be launched from the UI. The background thread is stubbed so no browser or model is used."""
+    from app.api.routes import experiments as exp_routes
+    from app.api.routes.tasks import upsert_task
+    from app.database.models import Persona as PersonaRow
+    from app.schemas.task import ExpectedOutcome, Task
+    started = []
+    monkeypatch.setattr(exp_routes, "_start_background", lambda eid, allow_unfrozen, config_version: started.append((eid, allow_unfrozen, config_version)) or True)
+    body = {"dashboards": ["dx"], "name": "ui-pilot", "repetitions": 1, "pilot_limit": 4}
+    assert client.post("/experiments/launch", json=body).status_code == 400                 # no tasks loaded yet
+    with session_scope() as s:
+        for role in ("r1", "r2"):
+            for i in range(5):
+                upsert_task(s, Task(task_id=f"dx-{role}-{i}", dashboard="dx", role=role, description="d", expected_outcome=ExpectedOutcome(type="url", value="/x")))
+            for lvl in ("low", "high"):
+                s.merge(PersonaRow(persona_id=f"dx-{role}-{lvl}", dashboard="dx", role=role, literacy=lvl, digital_skill=lvl, constraints=[], narrative="n", confirmed_by_owner=True))
+    opts = client.get("/experiments/options").json()
+    assert opts["dashboards"]["dx"]["roles"] == {"r1": 5, "r2": 5} and opts["dashboards"]["dx"]["personas"] == 4
+    r = client.post("/experiments/launch", json=body).json()
+    assert r["planned_runs"] == 4 and r["started"] is True and len(started) == 1
+    st = client.get(f"/experiments/{r['experiment_id']}").json()
+    assert st["run_counts"] == {"pending": 4}
+    assert client.post("/experiments/launch", json={**body, "name": "bad name!"}).status_code == 422          # name pattern
+    assert client.post("/experiments/launch", json={**body, "pilot_limit": None}).status_code in (200, 400)   # full design needs a frozen config

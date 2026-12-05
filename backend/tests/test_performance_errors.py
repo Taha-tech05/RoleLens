@@ -74,6 +74,8 @@ def test_summary_endpoint_checklist_is_evidence_based(db, monkeypatch):
     monkeypatch.setenv("LLM_MODEL", "model-without-a-price")
     reset_settings_cache()
     seed()
+    from app.api.routes import evaluation as ev
+    monkeypatch.setattr(ev, "is_frozen", lambda v: False)      # independent of the real freeze file in the repo
     r = TestClient(app).get("/evaluation/summary").json()
     st = {c["id"]: c["status"] for c in r["checklist"]}
     assert st["metrics"] == "done" and st["latency"] == "done" and st["live_results"] == "done"
@@ -84,5 +86,8 @@ def test_summary_endpoint_checklist_is_evidence_based(db, monkeypatch):
     assert st["real_dashboards"] == "partial"                # only dashboard_b
     assert st["test_set"] == "pending"
     assert TestClient(app).get("/evaluation/error-analysis.md").text.startswith("# Error analysis")
+    monkeypatch.setattr(ev, "is_frozen", lambda v: True)
+    st2 = {c["id"]: c["status"] for c in TestClient(app).get("/evaluation/summary").json()["checklist"]}
+    assert st2["frozen_config"] == "done" and st2["first_experiment"] == "pending"      # frozen, but no Dashboard A runs yet
     monkeypatch.setenv("LLM_MODEL", "mock-model")
     reset_settings_cache()

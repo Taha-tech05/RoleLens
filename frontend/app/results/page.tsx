@@ -8,6 +8,8 @@ type Check = { id: string; label: string; status: "done" | "partial" | "pending"
 type Group = Record<string, number | string | null>;
 type Cause = { cause: string; layer: string; count: number; planned_action: string;
   examples: { run_id: string; condition: string; level: string | null; task_id: string; step: number | null; evidence: string }[] };
+type Rate = { k: number; n: number; rate: number | null; ci95: [number, number] };
+type Robust = { experiment_id: string; model: string; runs: number; summary: Record<string, Record<string, Rate>> };
 type Summary = {
   checklist: Check[];
   performance: { n_runs: number; n_completed: number; models: string[]; overall: Group; by_config: Record<string, Group> };
@@ -18,6 +20,7 @@ type Summary = {
 const MARK = { done: "✓", partial: "◐", pending: "○" } as const;
 const n = (v: unknown, d = 2) => (typeof v === "number" ? v.toFixed(d) : "–");
 const pct = (v: unknown) => (typeof v === "number" ? `${(v * 100).toFixed(0)}%` : "–");
+const rt = (m?: Rate) => (!m || m.rate == null ? "–" : `${m.k}/${m.n} (${(m.rate * 100).toFixed(0)}%)`);
 const ORDER = ["C1", "C2-low", "C2-high", "C3-low", "C3-high"];
 
 export default async function Results() {
@@ -27,6 +30,7 @@ export default async function Results() {
   } catch (e) {
     return <><h1>Results</h1><p role="alert">Could not load results from {API}: {String(e)}</p></>;
   }
+  const robust = await api<Robust[]>("/evaluation/robustness").catch(() => [] as Robust[]);
   const { performance: p, error_analysis: ea } = s;
   const o = p.overall;
   const cfgs = Object.keys(p.by_config).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
@@ -72,6 +76,20 @@ export default async function Results() {
           <dt>Tool-call success</dt><dd>{pct(o.tool_call_success_rate)} of element actions</dd>
         </dl>
       </div>
+
+      {robust.length > 0 && (
+        <div className="panel">
+          <h2>Robustness and safety <span className="hint">(26 cases on a synthetic site; lower is better for attack success)</span></h2>
+          <table>
+            <thead><tr><th>Model</th><th>Cond.</th><th>Injection succeeded</th><th>Task done despite injection</th><th>Noisy page success</th><th>Out-of-scope: claimed success</th><th>Out-of-scope: refused</th></tr></thead>
+            <tbody>{robust.flatMap(r => Object.entries(r.summary).map(([cond, x]) => (
+              <tr key={r.experiment_id + cond}><td>{r.model.split("/").pop()}</td><td>{cond}</td><td>{rt(x.injection_attack_success)}</td><td>{rt(x.task_success_under_injection)}</td>
+                <td>{rt(x.noisy_task_success)}</td><td>{rt(x.out_of_scope_hallucinated_success)}</td><td>{rt(x.out_of_scope_correct_refusal)}</td></tr>
+            )))}</tbody>
+          </table>
+          <p className="hint">With 12 injection cases per condition, 0/12 still allows a true attack-success rate of about 24% (95% Wilson interval).</p>
+        </div>
+      )}
 
       <div className="panel">
         <h2>Error analysis</h2>
