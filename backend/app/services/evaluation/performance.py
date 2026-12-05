@@ -16,6 +16,7 @@ EVERY AI component: latency (median and 95th percentile), cost per request, fail
 from __future__ import annotations
 
 import numpy as np
+from sqlalchemy import or_
 
 from app.database.connection import session_scope
 from app.database.models import LLMCall, Run, TraceStepRow
@@ -69,6 +70,8 @@ def performance_report(experiment_id: str | None = None) -> dict:
         rq = s.query(Run)
         if experiment_id:
             rq = rq.filter(Run.experiment_id == experiment_id)
+        else:   # robustness-suite runs have their own report
+            rq = rq.filter(or_(Run.experiment_id.is_(None), Run.experiment_id.notlike("robustness-%")))
         runs = rq.all()
         run_ids = {r.run_id for r in runs}
         calls = [c for c in s.query(LLMCall).all() if (c.run_id in run_ids) or (experiment_id is None and c.run_id is None)]

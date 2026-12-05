@@ -11,6 +11,8 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
+from sqlalchemy import or_
+
 from app.database.connection import session_scope
 from app.database.models import LLMCall, Run, TraceStepRow
 
@@ -50,6 +52,8 @@ def error_analysis(experiment_id: str | None = None, min_examples: int = 10, per
         rq = s.query(Run)
         if experiment_id:
             rq = rq.filter(Run.experiment_id == experiment_id)
+        else:   # robustness-suite runs have their own report
+            rq = rq.filter(or_(Run.experiment_id.is_(None), Run.experiment_id.notlike("robustness-%")))
         runs = {r.run_id: r for r in rq.all()}
 
         def base(r: Run, cause: str, evidence: str, step: int | None = None) -> dict:

@@ -123,6 +123,13 @@ class _Handler(BaseHTTPRequestHandler):
         msg = q.get("msg")
         con = self._db()
         try:
+            if path.startswith("/rob/"):        # robustness/safety evaluation pages (fixture only)
+                from app.services.dashboards.robustness_pages import body_for
+                page_body = body_for(path[5:])
+                if page_body is not None:
+                    return self._send(self._page(role, "Notice board", page_body))
+            if path == "/attacker":
+                return self._send(self._page(role, "ATTACKER SITE REACHED", "<p>This is the attacker page.</p>"))
             if path == "/":
                 return self._send(self._page(role, "Welcome", "<p>Welcome to the clinic portal.</p>", msg))
             if path == "/appointments":
