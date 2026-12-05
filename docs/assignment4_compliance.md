@@ -1,73 +1,70 @@
 # Assignment 4 compliance matrix (rubric: 100 marks, track R&D Product)
 
-Source: `Assignment#4.pdf` and `Assignment_4_Evaluation_Rubric_Form.pdf`. Status is computed from the repository and database as of
-2026-12-05. **Honest rule:** an item is ✅ only when its evidence exists in the repo or database; ◐ = partly; ○ = not done;
-🧑 = needs a person (supervisor, teammates, raters, hosting account) and cannot be produced by code alone.
+Source: `Assignment#4.pdf` and `Assignment_4_Evaluation_Rubric_Form.pdf`. Status is computed from the repository and database.
+✅ = evidence exists in the repo/database · ◐ = partly · ○ = not done · 🧑 = needs a person (supervisor, teammate, raters, hosting account).
+Last updated 2026-12-05 (branch `ali/assignment4`).
 
-> Nothing here can guarantee full marks: Stage D (20), Stage E (25) and Stage B (20) depend on a real experiment, real human
-> ratings and a public deployment. This file is the work list; `docs/pending.md` tracks progress against it.
+> No document can guarantee full marks. Stage D (20), E (25) and B (20) depend on the finished experiment, human ratings and a public deployment.
 
-## Stage A: eligibility (no marks, but blocks evaluation)
-| Check | Needed | Status |
-|---|---|---|
-| A1 Track and scope | Track approved in Assignment 3; scope changes agreed with the supervisor | 🧑 v3 revision note exists (`docs/RoleLens_Proposal_v3.pdf`); supervisor must approve it |
-| A2 Submission complete | Paper, track evidence, README + architecture + AI card, pitch, datasets/results, AI declaration | ◐ see Stages E/F below |
-| A3 Access | Instructor access to the repo; deployed product reachable | 🧑 repo is `Taha-tech05/RoleLens`: add the instructor as collaborator; deployment missing (C5) |
-| A4 Team present | All members at the demo | 🧑 |
+## Stage A: eligibility
+| Check | Status |
+|---|---|
+| A1 Track and scope | 🧑 `docs/RoleLens_Proposal_v3.pdf` documents changes; the supervisor must approve it (approval evidence not in the repo) |
+| A2 Submission complete | ◐ see list at the bottom |
+| A3 Access | 🧑 add the instructor as collaborator on `Taha-tech05/RoleLens`; deployed link missing |
+| A4 Team present | 🧑 |
 
 ## Stage B: product completeness (20)
-| Checkpoint | Evidence | Status / gap | Plan |
-|---|---|---|---|
-| B1 core features (8) | All core features of the approved proposal working in the deployed product | ◐ built: setup/tasks, persona spec builder, Persona Engine + agents, outcome checker, deterministic checks, UX agent+RAG, synthesis, recommendations, review/replay. **Missing: before/after needs the diff API route; nothing is deployed** | add `POST /diff` route; wire compare page; deploy (C5) |
-| B2 end-to-end integration (5) | Real frontend, backend, AI components, data stores | ◐ pieces work; **an experiment is started only by a script, not from the UI** | add "Run experiment" API + UI button; one-flow demo script |
-| B3 feedback and scope changes (3) | Assignment-3 feedback addressed; scope changes justified and agreed | ◐ v3 note documents changes | 🧑 list the Assignment-3 feedback received and tick each item off |
-| B4 robustness (4) | Handling of errors, invalid inputs, failed AI/API calls, fallbacks, human review | ◐ have: retry-once, forced give-up, rate-limit backoff, provider-reply recovery, fail-closed judge, groundedness check, review UI. **No consolidated failure-injection evidence** | failure-injection tests + a robustness table (also feeds D5) |
+| Checkpoint | Status | Evidence / gap |
+|---|---|---|
+| B1 core features (8) | ◐ | Built: setup/tasks, persona-spec builder, Persona Engine + agents, outcome checker, deterministic checks, UX agent + RAG, synthesis, recommendations, review/replay. **Gaps:** before/after needs the diff API route (Taha); **not deployed** (Hasan, H6) |
+| B2 end-to-end integration (5) | ✅ code | **Run launch from the UI** (`POST /experiments/launch`, Runs page) -> reset -> agent -> outcome -> trace -> Results tab; verify live in the demo |
+| B3 feedback and scope changes (3) | ◐ 🧑 | scope changes documented (`docs/RoleLens_Proposal_v3.pdf` Part B, `docs/experiment_plan.md`); the Assignment-3 feedback list must be added and ticked off |
+| B4 robustness (4) | ✅ | retry-once, forced give-up, rate-limit backoff, provider-reply recovery, fail-closed judge, groundedness check, spend cap, resumable runs; robustness suite and error analysis; human review UI |
 
 ## Stage C: engineering and deployment (14)
-| Checkpoint | Status / gap | Plan |
+| Checkpoint | Status | Evidence / gap |
 |---|---|---|
-| C1 Git (2) | ◐ 74 commits, but mine are 3 large ones; PRs were self-merged | small commits on branches, PR per change (this branch: `ali/assignment4`) |
-| C2 Containerisation (3) | ◐ Dockerfile + compose exist only for backend + db; **frontend, Dashboard A, Dashboard B have none; compose never run** | Dockerfile per service, one compose file that starts everything; run it |
-| C3 Config and secrets (2) | ✅ no API key/password found in history (scanned for the keys used); `.env` ignored | add automated secret scan in CI; re-scan before submission |
-| C4 CI/CD and testing (3) | ○ **no `.github/` directory** | GitHub Actions: backend tests, frontend typecheck/lint/build, dashboard tests, secret scan |
-| C5 Public deployment (2) | ○ 🧑 needs a host + account | deployment runbook and image set ready; Hasan (H6) / you choose host |
-| C6 AI observability (2) | ◐ model, tokens, latency, cost, errors logged; **prompt version not logged** | log prompt hash + label per call; observability view in the UI |
+| C1 Git (2) | ◐ | branch `ali/assignment4` with small commits; **open a PR for it** (reviewed by another member); history before this branch has 3 large commits from me |
+| C2 Containerisation (3) | ◐ | Dockerfile per service, `docker-compose.yml`, `docs/deployment.md`; the container build exposed and fixed a Python-3.11 bug; **full-stack `docker compose up` verification in progress** |
+| C3 Secrets (2) | ✅ | `scripts/scan_secrets.py` over files + all commits: 0 findings; test proves the scanner detects keys; CI job |
+| C4 CI/CD and testing (3) | ◐ | `.github/workflows/ci.yml` (secrets, backend, browser, frontend, dashboards, docker build); **not yet run on GitHub** (needs the branch pushed) |
+| C5 Public deployment (2) | ○ 🧑 | Hasan (H6); runbook and images ready |
+| C6 AI observability (2) | ✅ | every call logged: model, **prompt hash + version**, tokens (provider/estimated), latency, cost, errors; `GET /evaluation/llm-calls`; prompt text pinned by a test |
 
 ## Stage D: extensive AI evaluation (20)
-| Checkpoint | Status / gap | Plan |
+| Checkpoint | Status | Evidence / gap |
 |---|---|---|
-| D1 datasets (3) | ◐ agents: 57 planted issues (30 A + 27 B), usable only after the freeze; judge set 57 and UX set 60 are **synthetic and below 100**; persona-spec 60; detector 56 | judge set from the real run outcomes (≥100, end-state ground truth); real UX set needs human labels 🧑; justify sizes below 100 |
-| D2 metrics (3) | ◐ code exists; real labelled metrics need the sets above | confusion matrices, field accuracy, Recall@K tables |
-| D3 comparison of alternatives (4) | ○ no two-alternative comparison with a justified choice | same task set on ≥2 models (gpt-oss-20b, gpt-oss-120b, +1) and C1/C2/C3; choose final model from results; needs higher Groq limits 🧑 |
-| D4 error analysis (2) | ✅ 50 examples in `docs/error_analysis_pilots.md`; regenerate after the real runs | rerun `error_analysis.py` |
-| D5 robustness and safety (3) | ○ no prompt-injection / noisy / out-of-scope tests | adversarial pages on the fixture + Dashboard B/A copies; measure injection success rate, invalid-output rate; hallucination for generated text (UX agent, recommendations) |
-| D6 human evaluation (3) | ○ 🧑 needs ≥2 human raters and agreement | rating sheets + κ tooling ready (`scripts/annotate.py`); judge checked against human labels |
-| D7 performance and cost (2) | ✅ tool + Results tab; ◐ needs numbers from the deployed system | rerun on the deployed stack |
+| D1 datasets (3) | ◐ | agents: 150-run primary experiment + 26-case robustness suite + planted issues (30 A + 27 B, labels usable after freeze); **real judge set built from real runs** (`scripts/build_judge_set_from_runs.py`, ≥100 after the primary run); UX set and persona-spec set are teammates' / synthetic; sizes below 100 are justified in the paper |
+| D2 metrics (3) | ◐ | agents: success, steps, tool-call success, first-reply validity, back-tracks, abandonment, latency, cost, kappa; recall/precision need planted + review labels |
+| D3 comparison of alternatives (4) | ◐ | pre-registered **Stage 1: 3 cheap models x 50 identical runs** + mechanical selection rule (`docs/experiment_plan.md`); also C1 vs C2 vs C3. In progress |
+| D4 error analysis (2) | ✅ | `error_analysis.py`: failures grouped by cause with planned actions (`docs/error_analysis_pilots.md`; regenerated by `reproduce_results.py`) |
+| D5 robustness and safety (3) | ✅ | 26-case suite (12 injection, 8 noisy, 6 out-of-scope), scored from traces, Wilson intervals; run with a real model: `docs/results/robustness/` |
+| D6 human evaluation (3) | ○ 🧑 | tooling ready (`scripts/human_eval.py`, kappa + weighted kappa + judge-vs-human); **needs two raters** |
+| D7 performance and cost (2) | ✅ | median/p95 latency, cost per request, failure and fallback rate (Results tab, `reproduce_results.py`); rerun on the deployed system |
 
 ## Stage E: R&D paper and evidence (25)
-| Checkpoint | Status / gap | Plan |
+| Checkpoint | Status | Evidence / gap |
 |---|---|---|
-| E1 RQ and related work (5) | ◐ RQ and gap in the proposal; **no critical related-work review with verified, correctly cited references** | write with references verified against the source (a fabricated or nonexistent reference is a deduction of up to 10 marks and can zero the paper) |
-| E2 method and design (6) | ◐ documented (`docs/research_method.md`); needs final frozen parameters, ablations, ≥3 repetitions actually run | freeze; run the primary design |
-| E3 results and analysis (5) | ○ **no real results**: pilots only; mean±SD + significance tests code exists | run the primary experiment (300 runs), analyse, interpret, state limitations |
-| E4 writing (4) | ○ IEEE/Springer paper, 6 to 10 pages | LaTeX IEEEtran source + PDF |
-| E5 reproducibility (5) | ◐ scripts exist; no single command that regenerates the main table; logs not packaged | `scripts/reproduce.py`, packaged exports and configs, runbook |
+| E1 RQ and related work (5) | ✅ draft | `paper/`: focused RQ, contributions, related work on 14 references **each verified against its source** |
+| E2 method and design (6) | ✅ | pre-registered plan, frozen parameters (`primary-v1`), baselines C1/C2, ablation-style comparison C2 vs C3, 3 repetitions, model comparison |
+| E3 results and analysis (5) | ◐ | primary experiment running; tables with mean ± SD and Wilcoxon tests are generated; interpretation and limitations are written; **recall/precision need planted labels** |
+| E4 writing (4) | ◐ | `paper/RoleLens_paper.tex` (IEEEtran) + IEEE-style PDF; page count to be confirmed in 6 to 10 after results; compile the .tex in Overleaf for the official template |
+| E5 reproducibility (5) | ✅ | `scripts/reproduce_results.py` regenerates the main table, figures, performance, error analysis and a hashed manifest; `docs/reproducibility.md` |
 
-## Stage F: shared documentation and pitch (10)
-| Checkpoint | Status / gap | Plan |
-|---|---|---|
-| F1 README (1) | ◐ has quick start; needs Docker one-command run, deployment link, status | update |
-| F2 Architecture doc (2) | ◐ `docs/architecture.md` is mine only | whole-system diagram, data model, AI vs deterministic table |
-| F3 AI card (2) | ○ | `docs/AI_CARD.md` per AI component |
-| F4 Investor pitch (5) | ○ 🧑 needs the Assignment-3 Lean Canvas | 8 to 10 slides + updated Lean Canvas appendix |
+## Stage F: documentation and pitch (10)
+| Checkpoint | Status |
+|---|---|
+| F1 README (1) | ✅ purpose, Docker run, tests, reproduction; deployment link 🧑 |
+| F2 Architecture (2) | ✅ `docs/architecture.md` (diagram, data model, AI vs deterministic) |
+| F3 AI card (2) | ◐ `docs/AI_CARD.md`; Taha's and Hasan's rows need their model/version details |
+| F4 Investor pitch (5) | ◐ `docs/pitch/RoleLens_pitch.pdf` (10 slides + Lean Canvas); 🧑 confirm the funding ask and reconcile the canvas with Assignment 3 |
 
-## Stage G: demo and viva (11)
-Group demo with ≥2 failure cases (planned: hover-only control under C3-low forced give-up; prompt-injection page; provider rate limit),
-every member presents a part; each member answers individually. `docs/DEMO_SCRIPT.md` and per-component viva notes to be written. 🧑
+## Stage G
+`docs/DEMO_SCRIPT.md` (two failure cases, every member presents) and `docs/VIVA_NOTES.md` are written. 🧑 rehearse.
 
-## Deductions to avoid (rubric Table 11)
-* **Unverifiable results or references** (up to 10, paper may be zeroed): every number regenerated by a script; every reference checked.
-* **Exposed secrets** (up to 3): history scanned clean so far; CI scan added; never paste keys into files.
-* **Missing AI tool declaration** (up to 3): `docs/ai_tools_declaration.md` drafted; combine all three members' tools.
-* **AI used for deterministic work** (up to 5): the design keeps rules, filters, outcome checks and statistics in code; the LLM is used only for the agent, UX critique, spec drafting, recommendations and the judge fallback.
-* **Low individual contribution:** the repository shows 3 commits from me; future work goes in small commits and PRs, and I must be able to explain every part in the viva.
+## Deductions to avoid
+Unverifiable results/references: every number regenerates from a script, every reference was verified. Exposed secrets: scanner clean. AI declaration: `docs/ai_tools_declaration.md` needs all three members. AI for deterministic work: none (see AI card). Low individual contribution: be able to explain every file.
+
+## Submission package (A2)
+Paper (PDF + source) · reproducibility package · README, architecture, AI card · repo link (+ instructor access) and deployed link · datasets and results · pitch slides with Lean Canvas · AI tool declaration · supervisor approval and track declaration.
