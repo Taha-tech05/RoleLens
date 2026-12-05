@@ -1,0 +1,157 @@
+{
+  "results_csv": "C:\\Users\\KENKINIKI\\Desktop\\New folder (2)\\docs\\results\\main\\results_all.csv",
+  "n_runs": 150,
+  "unavailable": {
+    "efficiency": "navigation graph not supplied (Taha); efficiency not computed, not invented",
+    "recall": "planted-issue labels not supplied (blinded until the parameter freeze)",
+    "precision": "review labels (Hasan) not supplied",
+    "false_alarm_rate": "clean-screen list and/or traces not supplied",
+    "h2_by_issue_group": "needs planted labels + clean screens + traces"
+  },
+  "warnings": [],
+  "llm_providers": [
+    "openai"
+  ],
+  "n_wilcoxon_rows": 396,
+  "key_comparison_C2_vs_C3": [
+    {
+      "A": "C2-low",
+      "B": "C3-low",
+      "metric": "success",
+      "n_pairs": 10,
+      "statistic": 2.0,
+      "p_value": 0.5,
+      "direction": "B<A (mean)",
+      "note": "limitation: only 4 non-zero pairs; smallest attainable two-sided exact p = 0.125"
+    },
+    {
+      "A": "C2-low",
+      "B": "C3-low",
+      "metric": "steps",
+      "n_pairs": 10,
+      "statistic": 5.0,
+      "p_value": 0.5625,
+      "direction": "B<A (mean)",
+      "note": "limitation: only 5 non-zero pairs; smallest attainable two-sided exact p = 0.062"
+    },
+    {
+      "A": "C2-low",
+      "B": "C3-low",
+      "metric": "backtracks",
+      "n_pairs": 10,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "direction": "B<A (mean)",
+      "note": "limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000"
+    },
+    {
+      "A": "C2-low",
+      "B": "C3-low",
+      "metric": "abandoned",
+      "n_pairs": 10,
+      "statistic": 0.0,
+      "p_value": 0.125,
+      "direction": "B>A (mean)",
+      "note": "limitation: only 4 non-zero pairs; smallest attainable two-sided exact p = 0.125"
+    },
+    {
+      "A": "C2-low",
+      "B": "C3-low",
+      "metric": "cost",
+      "n_pairs": 10,
+      "statistic": 6.0,
+      "p_value": 0.02734375,
+      "direction": "B>A",
+      "note": ""
+    },
+    {
+      "A": "C2-low",
+      "B": "C3-low",
+      "metric": "latency",
+      "n_pairs": 10,
+      "statistic": 10.0,
+      "p_value": 0.083984375,
+      "direction": "B>A",
+      "note": ""
+    },
+    {
+      "A": "C2-high",
+      "B": "C3-high",
+      "metric": "success",
+      "n_pairs": 10,
+      "statistic": 0.0,
+      "p_value": 0.5,
+      "direction": "B<A (mean)",
+      "note": "limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500"
+    },
+    {
+      "A": "C2-high",
+      "B": "C3-high",
+      "metric": "steps",
+      "n_pairs": 10,
+      "statistic": 0.0,
+      "p_value": 0.25,
+      "direction": "B<A (mean)",
+      "note": "limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250"
+    },
+    {
+      "A": "C2-high",
+      "B": "C3-high",
+      "metric": "backtracks",
+      "n_pairs": 10,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "direction": "B<A (mean)",
+      "note": "limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000"
+    },
+    {
+      "A": "C2-high",
+      "B": "C3-high",
+      "metric": "abandoned",
+      "n_pairs": 10,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "direction": "B>A (mean)",
+      "note": "limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000"
+    },
+    {
+      "A": "C2-high",
+      "B": "C3-high",
+      "metric": "cost",
+      "n_pairs": 10,
+      "statistic": 24.0,
+      "p_value": 0.76953125,
+      "direction": "B>A",
+      "note": ""
+    },
+    {
+      "A": "C2-high",
+      "B": "C3-high",
+      "metric": "latency",
+      "n_pairs": 10,
+      "statistic": 26.0,
+      "p_value": 0.921875,
+      "direction": "B>A",
+      "note": ""
+    }
+  ],
+  "findings_by_source": {
+    "agent": 66
+  },
+  "plots": [
+    "01_task_success_by_condition.png",
+    "05_low_vs_high_persona.png",
+    "06_steps_backtracks_by_condition.png",
+    "07_cost_latency_by_condition.png"
+  ],
+  "tables": [
+    "table_h2_run_level.csv",
+    "table_mean_sd_by_condition.csv",
+    "table_mean_sd_by_dashboard.csv",
+    "table_mean_sd_by_digital_skill.csv",
+    "table_mean_sd_by_literacy.csv",
+    "table_mean_sd_by_role.csv",
+    "table_mean_sd_by_task.csv",
+    "table_paired_wilcoxon.csv"
+  ]
+}

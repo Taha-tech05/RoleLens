@@ -1,0 +1,397 @@
+comparison,A,B,metric,scope,dashboard,role,task_id,n_pairs,n_nonzero,statistic,p_value,median_diff,direction,note
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,student,DB-STU-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,teacher,DB-TEA-02,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,success,across_tasks,all,all,all,10,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-3.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,student,DB-STU-04,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,student,DB-STU-05,3,3,2.0,0.75,-7.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,teacher,DB-TEA-02,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,steps,per_task,dashboard_b,teacher,DB-TEA-05,3,2,1.5,1.0,0.0,no difference,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C1 vs C2,C1,C2-low,steps,across_tasks,all,all,all,10,4,0.0,0.125,0.0,B<A (mean),limitation: only 4 non-zero pairs; smallest attainable two-sided exact p = 0.125
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,student,DB-STU-05,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,backtracks,across_tasks,all,all,all,10,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,student,DB-STU-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,abandoned,across_tasks,all,all,all,10,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-0.00021279999999999997,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,student,DB-STU-02,3,3,1.0,0.5,1.3039999999999997e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,student,DB-STU-03,3,3,0.0,0.25,-7.73999999999999e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,student,DB-STU-04,3,3,1.0,0.5,-4.5220000000000004e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,student,DB-STU-05,3,3,1.0,0.5,-0.0006428800000000001,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,teacher,DB-TEA-01,3,3,0.0,0.25,1.9780000000000004e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-0.00023009999999999996,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,-2.5159999999999996e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,teacher,DB-TEA-04,3,3,0.0,0.25,-4.320000000000013e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,per_task,dashboard_b,teacher,DB-TEA-05,3,3,0.0,0.25,-0.00038160000000000006,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,cost,across_tasks,all,all,all,10,10,7.0,0.037109375,-6.842333333333334e-05,B<A,
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-12.425,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,student,DB-STU-02,3,3,1.0,0.5,1.1109999999999989,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,student,DB-STU-03,3,3,3.0,1.0,0.6959999999999997,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,student,DB-STU-04,3,3,1.0,0.5,-2.7560000000000002,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,student,DB-STU-05,3,3,1.0,0.5,-25.67600000000001,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,teacher,DB-TEA-01,3,3,0.0,0.25,2.2570000000000014,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-8.637,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,teacher,DB-TEA-03,3,3,1.0,0.5,-0.5990000000000002,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,teacher,DB-TEA-04,3,3,2.0,0.75,0.30599999999999916,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,per_task,dashboard_b,teacher,DB-TEA-05,3,3,0.0,0.25,-2.860999999999997,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-low,latency,across_tasks,all,all,all,10,10,13.0,0.16015625,-1.6871666666666671,B<A,
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,student,DB-STU-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,success,across_tasks,all,all,all,10,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-4.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,student,DB-STU-04,3,2,1.5,1.0,0.0,no difference,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,student,DB-STU-05,3,3,1.0,0.5,-6.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,teacher,DB-TEA-02,3,2,1.5,1.0,0.0,no difference,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,steps,per_task,dashboard_b,teacher,DB-TEA-05,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C2,C1,C2-high,steps,across_tasks,all,all,all,10,3,0.0,0.25,0.0,B<A (mean),limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,student,DB-STU-05,3,2,1.5,1.0,0.0,no difference,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,backtracks,across_tasks,all,all,all,10,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,student,DB-STU-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,abandoned,across_tasks,all,all,all,10,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-0.00024423999999999995,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,student,DB-STU-02,3,3,3.0,1.0,3.639999999999999e-06,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,student,DB-STU-03,3,3,2.0,0.75,-4.540000000000007e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,student,DB-STU-04,3,3,2.0,0.75,-4.5220000000000004e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,student,DB-STU-05,3,3,1.0,0.5,-0.00062334,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,teacher,DB-TEA-01,3,3,3.0,1.0,-4.700000000000006e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-0.00021915999999999998,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,teacher,DB-TEA-03,3,3,1.0,0.5,-8.56e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,teacher,DB-TEA-04,3,3,3.0,1.0,1.2479999999999989e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,per_task,dashboard_b,teacher,DB-TEA-05,3,3,2.0,0.75,-0.00029162000000000003,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,cost,across_tasks,all,all,all,10,10,5.0,0.01953125,-5.746333333333333e-05,B<A,
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-16.863,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,student,DB-STU-02,3,3,1.0,0.5,0.4529999999999994,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,student,DB-STU-03,3,3,2.0,0.75,0.3070000000000004,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,student,DB-STU-04,3,3,1.0,0.5,-3.505,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,student,DB-STU-05,3,3,1.0,0.5,-31.264000000000003,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,teacher,DB-TEA-01,3,3,1.0,0.5,-0.33899999999999864,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-8.282,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,teacher,DB-TEA-03,3,3,2.0,0.75,0.08300000000000018,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,teacher,DB-TEA-04,3,3,2.0,0.75,0.26900000000000013,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,per_task,dashboard_b,teacher,DB-TEA-05,3,3,2.0,0.75,-6.032,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C2,C1,C2-high,latency,across_tasks,all,all,all,10,10,10.0,0.083984375,-2.598833333333334,B<A,
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,student,DB-STU-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,-1.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-04,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-05,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,success,across_tasks,all,all,all,10,3,0.0,0.25,0.0,B<A (mean),limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-3.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,student,DB-STU-04,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-15.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-01,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,2.0,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-04,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-05,3,3,3.0,1.0,1.0,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,steps,across_tasks,all,all,all,10,6,8.0,0.6875,0.0,B<A (mean),
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-05,3,2,0.0,0.5,-1.0,B<A,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,backtracks,across_tasks,all,all,all,10,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-01,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,1.0,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-04,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-05,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-low,abandoned,across_tasks,all,all,all,10,4,0.0,0.125,0.0,B>A (mean),limitation: only 4 non-zero pairs; smallest attainable two-sided exact p = 0.125
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-8.311999999999995e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,student,DB-STU-02,3,3,0.0,0.25,2.0460000000000004e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,student,DB-STU-03,3,3,1.0,0.5,4.679999999999989e-06,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,student,DB-STU-04,3,3,3.0,1.0,2.9479999999999996e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-0.0008916600000000001,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-01,3,3,0.0,0.25,0.0005922200000000001,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-0.00015346,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,0.00039163999999999996,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-04,3,3,0.0,0.25,0.00015173999999999998,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-05,3,3,3.0,1.0,-0.00045738000000000007,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,cost,across_tasks,all,all,all,10,10,24.0,0.76953125,-2.5453333333333336e-05,B<A,
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,student,DB-STU-01,3,3,1.0,0.5,-12.172999999999998,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,student,DB-STU-02,3,3,0.0,0.25,1.2910000000000004,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,student,DB-STU-03,3,3,0.0,0.25,0.24700000000000166,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,student,DB-STU-04,3,3,3.0,1.0,0.3219999999999992,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-47.53500000000001,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-01,3,3,0.0,0.25,16.255,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-6.510000000000002,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,16.107,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-04,3,3,0.0,0.25,8.116,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-05,3,3,3.0,1.0,-8.383000000000003,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-low,latency,across_tasks,all,all,all,10,10,27.0,1.0,0.9626666666666681,B>A,
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,student,DB-STU-05,3,2,0.0,0.5,-1.0,B<A,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-05,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-high,success,across_tasks,all,all,all,10,2,0.0,0.5,0.0,B<A (mean),limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-4.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-11.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-02,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-05,3,3,1.5,0.75,-1.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,steps,across_tasks,all,all,all,10,4,0.0,0.125,0.0,B<A (mean),limitation: only 4 non-zero pairs; smallest attainable two-sided exact p = 0.125
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-05,3,3,2.0,1.0,-1.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,backtracks,across_tasks,all,all,all,10,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-05,3,2,0.0,0.5,1.0,B>A,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C1 vs C3,C1,C3-high,abandoned,across_tasks,all,all,all,10,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,student,DB-STU-01,3,3,1.0,0.5,-0.00023743999999999995,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,student,DB-STU-02,3,3,3.0,1.0,4.24e-06,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,student,DB-STU-03,3,3,2.0,0.75,-1.3399999999999973e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,student,DB-STU-04,3,3,1.0,0.5,-4.462e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-0.0010022400000000002,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-01,3,3,3.0,1.0,-1.3200000000000023e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-0.00024764,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,2.2240000000000004e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-04,3,3,3.0,1.0,-6.720000000000017e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-05,3,3,0.0,0.25,-7.454e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,cost,across_tasks,all,all,all,10,10,12.0,0.130859375,-4.979333333333334e-05,B<A,
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,-16.968,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,student,DB-STU-02,3,3,0.0,0.25,0.23799999999999955,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,student,DB-STU-03,3,3,0.0,0.25,1.6110000000000007,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,student,DB-STU-04,3,3,0.0,0.25,-3.819,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-43.071000000000005,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-01,3,3,2.0,0.75,0.22100000000000009,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-10.213000000000001,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-03,3,3,1.0,0.5,0.17499999999999893,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-04,3,3,3.0,1.0,-0.7529999999999983,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-05,3,3,0.0,0.25,-5.215,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C1 vs C3,C1,C3-high,latency,across_tasks,all,all,all,10,10,15.0,0.232421875,-1.7341666666666669,B<A,
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,student,DB-STU-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-02,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,-1.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-04,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,success,per_task,dashboard_b,teacher,DB-TEA-05,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,success,across_tasks,all,all,all,10,4,2.0,0.5,0.0,B<A (mean),limitation: only 4 non-zero pairs; smallest attainable two-sided exact p = 0.125
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-9.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-01,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-02,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,2.0,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-04,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,steps,per_task,dashboard_b,teacher,DB-TEA-05,3,3,3.0,1.0,2.0,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,steps,across_tasks,all,all,all,10,5,5.0,0.5625,0.0,B<A (mean),limitation: only 5 non-zero pairs; smallest attainable two-sided exact p = 0.062
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-1.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,backtracks,across_tasks,all,all,all,10,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,student,DB-STU-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-01,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,1.0,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-04,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,abandoned,per_task,dashboard_b,teacher,DB-TEA-05,3,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-low,C3-low,abandoned,across_tasks,all,all,all,10,4,0.0,0.125,0.0,B>A (mean),limitation: only 4 non-zero pairs; smallest attainable two-sided exact p = 0.125
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,3.264000000000001e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,student,DB-STU-02,3,3,0.0,0.25,7.820000000000003e-06,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,student,DB-STU-03,3,3,0.0,0.25,1.341999999999999e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,student,DB-STU-04,3,3,0.0,0.25,7.370000000000002e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-0.00024878,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-01,3,3,0.0,0.25,0.0005495400000000001,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,8.722e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,0.00041799999999999997,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-04,3,3,0.0,0.25,0.00015606,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,per_task,dashboard_b,teacher,DB-TEA-05,3,3,1.0,0.5,0.0007287399999999999,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,cost,across_tasks,all,all,all,10,10,6.0,0.02734375,6.923666666666664e-05,B>A,
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,student,DB-STU-01,3,3,2.0,0.75,0.25200000000000244,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,student,DB-STU-02,3,3,0.0,0.25,0.1800000000000015,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,student,DB-STU-03,3,3,1.0,0.5,0.9850000000000012,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,student,DB-STU-04,3,3,0.0,0.25,1.9830000000000005,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,student,DB-STU-05,3,3,0.0,0.25,-21.858999999999998,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-01,3,3,0.0,0.25,13.997999999999998,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,2.126999999999999,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,16.912,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-04,3,3,0.0,0.25,7.8100000000000005,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,per_task,dashboard_b,teacher,DB-TEA-05,3,3,3.0,1.0,-5.522000000000006,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-low,C3-low,latency,across_tasks,all,all,all,10,10,10.0,0.083984375,2.4030000000000005,B>A,
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,student,DB-STU-05,3,2,0.0,0.5,-1.0,B<A,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,success,per_task,dashboard_b,teacher,DB-TEA-05,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-high,C3-high,success,across_tasks,all,all,all,10,2,0.0,0.5,0.0,B<A (mean),limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,student,DB-STU-04,3,2,1.5,1.0,0.0,no difference,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,student,DB-STU-05,3,3,2.0,0.75,-5.0,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-02,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,steps,per_task,dashboard_b,teacher,DB-TEA-05,3,2,1.0,1.0,0.0,B<A (mean),limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C2 vs C3 (key),C2-high,C3-high,steps,across_tasks,all,all,all,10,3,0.0,0.25,0.0,B<A (mean),limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,student,DB-STU-05,3,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,backtracks,across_tasks,all,all,all,10,1,0.0,1.0,0.0,B<A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,student,DB-STU-05,3,2,0.0,0.5,1.0,B>A,limitation: only 2 non-zero pairs; smallest attainable two-sided exact p = 0.500
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-01,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-02,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-03,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-04,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,per_task,dashboard_b,teacher,DB-TEA-05,3,0,,,0.0,no difference,not computable: all paired differences are zero
+C2 vs C3 (key),C2-high,C3-high,abandoned,across_tasks,all,all,all,10,1,0.0,1.0,0.0,B>A (mean),limitation: only 1 non-zero pairs; smallest attainable two-sided exact p = 1.000
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,student,DB-STU-01,3,3,0.0,0.25,6.800000000000003e-06,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,student,DB-STU-02,3,3,0.0,0.25,1.000000000000004e-06,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,student,DB-STU-03,3,3,3.0,1.0,-2.8000000000000003e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,student,DB-STU-04,3,3,2.0,0.75,6.00000000000001e-07,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,student,DB-STU-05,3,3,1.0,0.5,-0.0004288800000000001,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-01,3,3,3.0,1.0,-5.028000000000001e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-02,3,3,0.0,0.25,-2.848e-05,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-03,3,3,0.0,0.25,3.22e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-04,3,3,3.0,1.0,-9.899999999999997e-06,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,per_task,dashboard_b,teacher,DB-TEA-05,3,3,3.0,1.0,1.893999999999995e-05,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,cost,across_tasks,all,all,all,10,10,24.0,0.76953125,1.523333333333316e-06,B>A,
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,student,DB-STU-01,3,3,3.0,1.0,-0.10500000000000043,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,student,DB-STU-02,3,3,3.0,1.0,-0.3349999999999991,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,student,DB-STU-03,3,3,2.0,0.75,0.911999999999999,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,student,DB-STU-04,3,3,3.0,1.0,-0.31400000000000006,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,student,DB-STU-05,3,3,1.0,0.5,-19.104,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-01,3,3,2.0,0.75,0.5599999999999987,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-02,3,3,1.0,0.5,-1.684000000000001,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-03,3,3,1.0,0.5,0.29299999999999926,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-04,3,3,3.0,1.0,-0.4189999999999987,B<A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,per_task,dashboard_b,teacher,DB-TEA-05,3,3,3.0,1.0,2.2340000000000018,B>A,limitation: only 3 non-zero pairs; smallest attainable two-sided exact p = 0.250
+C2 vs C3 (key),C2-high,C3-high,latency,across_tasks,all,all,all,10,10,26.0,0.921875,0.05183333333333362,B>A,

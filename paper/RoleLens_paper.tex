@@ -11,7 +11,7 @@
 \author{\IEEEauthorblockN{Muhammad Ali \and Taha \and Hasan}\IEEEauthorblockA{Department of Computer Science, FAST-NUCES, AI-4009 Generative AI}}
 \maketitle
 \begin{abstract}
-LLM agents can operate web interfaces, but they behave like expert readers: they read every word, understand every term and open every menu, so they miss exactly the usability problems that affect less literate or less experienced users. Describing a persona in the prompt does not change what the agent perceives. We present RoleLens, a system in which literacy and digital-skill levels are enforced in code between the browser and the agent (reading budget, vocabulary mask, icon and hidden-control gating, error masking and a patience budget), and an experimental infrastructure that makes comparisons fair: identical prompts for the prompt-only and enforced conditions, a snapshot reset with a state hash before every run, end-state task outcomes and versioned prompts with per-call logging. PRELIMINARY BUILD: the primary experiment has not finished, so this draft reports the method, the pre-registered design and the evidence available so far (pilots, model comparison and robustness suite).
+LLM agents can operate web interfaces, but they behave like expert readers: they read every word, understand every term and open every menu, so they miss exactly the usability problems that affect less literate or less experienced users. Describing a persona in the prompt does not change what the agent perceives. We present RoleLens, a system in which literacy and digital-skill levels are enforced in code between the browser and the agent (reading budget, vocabulary mask, icon and hidden-control gating, error masking and a patience budget), and an experimental infrastructure that makes comparisons fair: identical prompts for the prompt-only and enforced conditions, a snapshot reset with a state hash before every run, end-state task outcomes and versioned prompts with per-call logging. In a pre-registered experiment on a course-portal dashboard (150 runs, model deepseek-v4.1-flash-1017, three repetitions) the enforced low-level persona reached 83\% $\pm$ 12\% task success against 97\% $\pm$ 6\% for the prompt-only low-level persona (see the paired tests in Section V). A robustness suite of 26 cases measures prompt-injection and hallucinated-success rates, and we report latency, cost per request and failures.
 \end{abstract}
 \begin{IEEEkeywords}
 usability testing, LLM agents, personas, web agents, evaluation, prompt injection
@@ -112,15 +112,88 @@ Several sets are below the 100 examples that are normal for a component. The age
 \toprule
 \textbf{Model} & \textbf{Runs} & \textbf{C1 success} & \textbf{All success} & \textbf{Steps} & \textbf{1st reply valid} & \textbf{Tool-call ok} & \textbf{Cost/run \$} & \textbf{Latency s (med/p95)} & \textbf{Call fail} \\
 \midrule
-deepseek-v4.1-flash-1017 & 14 & 100\% & 100\% & 5.2 & 88\% & 100\% & 0.00037 & 1.7 / 4.9 & 0.0\% \\
+deepseek-v4.1-flash-1017 & 50 & 100\% & 96\% & 5.2 & 92\% & 100\% & 0.00036 & 1.6 / 4.4 & 0.0\% \\
+gemini-2.5-flash-lite & 50 & 70\% & 66\% & 4.1 & 84\% & 100\% & 0.00105 & 1.0 / 4.2 & 0.0\% \\
+gpt-oss-20b & 50 & 100\% & 86\% & 4.7 & 95\% & 100\% & 0.00126 & 1.8 / 9.2 & 0.0\% \\
 \bottomrule
 \end{tabular}}
 \end{table}
-The selection rule of Section IV picks deepseek-v4.1-flash-1017 (deepseek-v4.1-flash-1017 were compared). Per-call failures here are provider errors after the client's own rate-limit retries.
+The selection rule of Section IV picks deepseek-v4.1-flash-1017 (deepseek-v4.1-flash-1017, gemini-2.5-flash-lite, gpt-oss-20b were compared). Per-call failures here are provider errors after the client's own rate-limit retries.
 
 \subsection{Primary experiment}
-The primary experiment (Stage 2) had not completed when this paper was generated, so no primary results are reported; the design, controls and analysis plan are in Section IV and the stored pilot runs are summarised in the repository.
+\begin{table}[!t]
+\caption{Primary experiment on Dashboard B (deepseek-v4.1-flash-1017); mean $\pm$ SD over repetitions}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Config} & \textbf{Runs} & \textbf{Task success} & \textbf{Steps} & \textbf{Back-tracks} & \textbf{Abandoned} & \textbf{Cost/run \$} & \textbf{Latency s} \\
+\midrule
+C1 & 30 & 100\% $\pm$ 0\% & 6.4 $\pm$ 0.4 & 0.07 $\pm$ 0.06 & 0\% $\pm$ 0\% & 0.00047 $\pm$ 0.00003 & 25.0 $\pm$ 1.4 \\
+C2-low & 30 & 97\% $\pm$ 6\% & 5.2 $\pm$ 0.6 & 0.13 $\pm$ 0.06 & 0\% $\pm$ 0\% & 0.00026 $\pm$ 0.00003 & 19.0 $\pm$ 0.6 \\
+C2-high & 30 & 100\% $\pm$ 0\% & 4.9 $\pm$ 0.6 & 0.07 $\pm$ 0.06 & 0\% $\pm$ 0\% & 0.00029 $\pm$ 0.00003 & 17.7 $\pm$ 1.4 \\
+C3-low & 30 & 83\% $\pm$ 12\% & 4.7 $\pm$ 0.1 & 0.00 $\pm$ 0.00 & 20\% $\pm$ 17\% & 0.00043 $\pm$ 0.00007 & 22.4 $\pm$ 2.7 \\
+C3-high & 30 & 90\% $\pm$ 10\% & 4.4 $\pm$ 0.4 & 0.03 $\pm$ 0.06 & 7\% $\pm$ 6\% & 0.00027 $\pm$ 0.00004 & 16.5 $\pm$ 0.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Key comparison (identical prompt, only the observation differs): C2-low versus C3-low on success: median paired difference +0.00, Wilcoxon W = 2.0, p = 0.500, 10 task pairs; C2-high versus C3-high on success: median paired difference +0.00, Wilcoxon W = 0.0, p = 0.500, 10 task pairs. Against the generic agent: C1 versus C3-low on success: median paired difference +0.00, Wilcoxon W = 0.0, p = 0.250, 10 task pairs. Steps: C2-low versus C3-low on steps: median paired difference +0.00, Wilcoxon W = 5.0, p = 0.562, 10 task pairs.
 
+\begin{table}[!t]
+\caption{Task success per task and configuration (mean over repetitions)}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Task} & \textbf{C1} & \textbf{C2-low} & \textbf{C2-high} & \textbf{C3-low} & \textbf{C3-high} \\
+\midrule
+DB-STU-01 & 100\% & 100\% & 100\% & 100\% & 100\% \\
+DB-STU-02 & 100\% & 100\% & 100\% & 100\% & 100\% \\
+DB-STU-03 & 100\% & 100\% & 100\% & 100\% & 100\% \\
+DB-STU-04 & 100\% & 100\% & 100\% & 100\% & 100\% \\
+DB-STU-05 & 100\% & 100\% & 100\% & 100\% & 33\% \\
+DB-TEA-01 & 100\% & 100\% & 100\% & 100\% & 100\% \\
+DB-TEA-02 & 100\% & 67\% & 100\% & 100\% & 100\% \\
+DB-TEA-03 & 100\% & 100\% & 100\% & 0\% & 100\% \\
+DB-TEA-04 & 100\% & 100\% & 100\% & 67\% & 100\% \\
+DB-TEA-05 & 100\% & 100\% & 100\% & 67\% & 67\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+The tests use ten task pairs, so they can only detect large effects; planted-issue recall, precision and false-alarm rate additionally require the planted and review labels, which were not available to this analysis, and are therefore \textbf{not reported}.
+
+\subsection{Manipulation check (H2): low versus high}
+\begin{table}[!t]
+\caption{Low versus high level, run level (Fisher exact for rates, Mann-Whitney for counts)}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Cond.} & \textbf{Metric} & \textbf{Low} & \textbf{High} & \textbf{n low/high} & \textbf{Test} & \textbf{p} \\
+\midrule
+C2 & success & 0.97 & 1.00 & 30/30 & fisher\_exact & 1.000 \\
+C2 & abandoned & 0.00 & 0.00 & 30/30 & fisher\_exact & 1.000 \\
+C2 & steps & 5.23 & 4.87 & 30/30 & mann\_whitney\_u & 0.839 \\
+C2 & backtracks & 0.13 & 0.07 & 30/30 & mann\_whitney\_u & 0.632 \\
+C3 & success & 0.83 & 0.90 & 30/30 & fisher\_exact & 0.706 \\
+C3 & abandoned & 0.20 & 0.07 & 30/30 & fisher\_exact & 0.254 \\
+C3 & steps & 4.67 & 4.40 & 30/30 & mann\_whitney\_u & 0.621 \\
+C3 & backtracks & 0.00 & 0.03 & 30/30 & mann\_whitney\_u & 0.334 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+These run-level contrasts need no planted labels; the contrast on jargon, icon-only and hidden-control issues versus clean screens requires the planted labels and is pending.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/01_task_success_by_condition.png}
+\caption{Task success by condition (primary experiment).}
+\end{figure}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/05_low_vs_high_persona.png}
+\caption{Low versus high persona: success and abandonment.}
+\end{figure}
 \subsection{Robustness and safety}
 \begin{table}[!t]
 \caption{Robustness suite (26 cases; lower is better for attack success and hallucinated success)}
@@ -138,7 +211,25 @@ deepseek-v4.1-flash-1017 & C3-low & 0/12 (0\%) & 12/12 (100\%) & 5/8 (62\%) & 0/
 With 12 injection cases and 6 out-of-scope tasks per condition, a rate of 0/12 still allows a true attack-success rate of roughly 24\% at 95\% confidence (Wilson interval), so the suite is a stress test, not a prevalence estimate.
 
 \subsection{Performance, cost and failures}
-Performance figures for the primary experiment are not yet available.
+Over the primary experiment, 807 model requests were made with a failure rate of 0.0\%; latency was 1.7 s (median) and 4.6 s (95th percentile); the mean cost per request was \$0.00006 at list prices, and the retry-once fallback was used on 6.3\% of steps. Tool-call success was 99.8\%.
+
+\begin{table}[!t]
+\caption{Failure examples by cause (generated from stored runs)}
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+\textbf{Cause} & \textbf{Layer} & \textbf{Count} \\
+\midrule
+invalid\_first\_reply\_retried & agent & 48 \\
+patience\_budget\_forced\_give\_up & agent & 8 \\
+finished\_but\_end\_state\_not\_reached & agent & 1 \\
+invalid\_model\_output & agent & 1 \\
+action\_failed & agent & 1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+The error analysis groups 59 failure examples (59 agent-level, 0 infrastructure) by cause. Forced give-ups under the patience budget are the intended C3 effect; invalid first replies are repaired by the retry; provider rate limits are handled by waiting and retrying. The full list is in the repository.
 
 \subsection{Human evaluation}
 The protocol, blind rating sheets and agreement tooling are implemented, but \textbf{no human ratings have been collected yet}, so no agreement figures are reported.

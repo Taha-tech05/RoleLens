@@ -1,0 +1,148 @@
+{
+  "git_commit": "153d716a06a8f5e8b2f5551332da85a5e8a28f35",
+  "git_dirty": true,
+  "python": "3.14.3",
+  "packages": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "sqlalchemy": "2.1.9",
+    "playwright": "1.65.2",
+    "pydantic": "2.13.3"
+  },
+  "experiments": {
+    "exp-primary-deepseek-deepseek-v41-flash-1017-s2026-eef77948": {
+      "name": "primary-deepseek-deepseek-v41-flash-1017",
+      "seed": 2026,
+      "pilot": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openai",
+      "persona_config_version": "primary-v1",
+      "config": {
+        "name": "primary-deepseek-deepseek-v41-flash-1017",
+        "seed": 2026,
+        "dashboards": [
+          "dashboard_b"
+        ],
+        "roles": {
+          "dashboard_b": [
+            "student",
+            "teacher"
+          ]
+        },
+        "tasks": {
+          "dashboard_b/student": [
+            "DB-STU-01",
+            "DB-STU-02",
+            "DB-STU-03",
+            "DB-STU-04",
+            "DB-STU-05"
+          ],
+          "dashboard_b/teacher": [
+            "DB-TEA-01",
+            "DB-TEA-02",
+            "DB-TEA-03",
+            "DB-TEA-04",
+            "DB-TEA-05"
+          ]
+        },
+        "configurations": [
+          {
+            "condition": "C1",
+            "level": null
+          },
+          {
+            "condition": "C2",
+            "level": "low"
+          },
+          {
+            "condition": "C2",
+            "level": "high"
+          },
+          {
+            "condition": "C3",
+            "level": "low"
+          },
+          {
+            "condition": "C3",
+            "level": "high"
+          }
+        ],
+        "repetitions": 3,
+        "step_budget": 35,
+        "persona_config_version": "primary-v1",
+        "pilot_limit": null
+      }
+    }
+  },
+  "models_and_prompts": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C1",
+      "prompt_hash": "88b2a61cbf64b242"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C2",
+      "prompt_hash": "15110c02e84ceea0"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C2",
+      "prompt_hash": "910ec0d2b1c4715a"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C2",
+      "prompt_hash": "be22debfcced3860"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C2",
+      "prompt_hash": "e4eb279dc307a1d6"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C3",
+      "prompt_hash": "15110c02e84ceea0"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C3",
+      "prompt_hash": "910ec0d2b1c4715a"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C3",
+      "prompt_hash": "be22debfcced3860"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "prompt_version": "agent-prompt-v1.C3",
+      "prompt_hash": "e4eb279dc307a1d6"
+    }
+  ],
+  "persona_engine": {
+    "version": "primary-v1",
+    "sha256": "4276b306f4532371c7e370809e78d18c5ab7490924c469361a7616819e5fa012",
+    "frozen": true
+  },
+  "warnings": [],
+  "unavailable_metrics": {
+    "efficiency": "navigation graph not supplied (Taha); efficiency not computed, not invented",
+    "recall": "planted-issue labels not supplied (blinded until the parameter freeze)",
+    "precision": "review labels (Hasan) not supplied",
+    "false_alarm_rate": "clean-screen list and/or traces not supplied",
+    "h2_by_issue_group": "needs planted labels + clean screens + traces"
+  },
+  "files_sha256": {
+    "data/exp-primary-deepseek-deepseek-v41-flash-1017-s2026-eef77948/results.csv": "c80bc675ab293d07dc38bea46de42b6af6b5d0684c95da81c5f71472db4911a1",
+    "data/exp-primary-deepseek-deepseek-v41-flash-1017-s2026-eef77948/traces.jsonl": "36a1a5078348201cee4e4534867191ff72ddb3600c0383eddcd2144bc2e469d3",
+    "data/exp-primary-deepseek-deepseek-v41-flash-1017-s2026-eef77948/findings.csv": "279700f32788c0c37e9bcc925be8efaca2f386e2cb59894f62966994b40fa269",
+    "results_all.csv": "c80bc675ab293d07dc38bea46de42b6af6b5d0684c95da81c5f71472db4911a1",
+    "main_results_table.csv": "f98163da34a7aa22fea55ff6ce56418bb4262fe157718cb5a714a91da335be54",
+    "main_results_table.md": "4201f0b574e1fd85d5f37a944073ee7fc358adeb874bfb97ee54b3fbc85cc9a6",
+    "performance.json": "db9b7aaca5a1dc9a7a8ca6b9a3fbc04a9fb7d19296ef2ef822bc9a0b49b1fde3",
+    "error_analysis.md": "b8b33b4ab3a76b74fb20d5a6f9b09c435bd0277d2eb306236384f435413c23a6"
+  }
+}
