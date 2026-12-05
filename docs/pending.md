@@ -233,3 +233,18 @@ Team rules still apply: every model call goes through the shared `LLMClient`, AP
 - [ ] Dashboard A: owner-confirmed patient/doctor personas (Taha), then first C1/C2/C3 low/high experiment on A.
 - [ ] Real judge/UX evaluation sets (current ones are synthetic); agents' test set = planted labels (after freeze).
 - [ ] Supervisor approval evidence, track declaration confirmed by supervisor, deployed app link (H6) - team items for the GCR package.
+
+---
+
+## Assignment 4 (final project): Ali's work, branch `ali/assignment4` (see `docs/assignment4_compliance.md` for the rubric mapping)
+
+- [x] Persona Engine parameters frozen: `primary-v1`, SHA-256 `4276b306…`, base commit `f61f850` (`backend/config/persona_engine/primary-v1.frozen.json`). **Planted labels may now be requested** (Dashboard B's private labels are Hasan's; Dashboard A's are in `data/planted_issues/`).
+- [x] Pre-registered experiment plan and model-selection rule (`docs/experiment_plan.md`); driver `scripts/run_primary_plan.py` (Stage 1 model comparison, then the primary 150-run experiment on Dashboard B).
+- [x] Docker: Dockerfile per service, `docker-compose.yml` (one command), `docs/deployment.md`; CI workflow `.github/workflows/ci.yml`; secret scanner `scripts/scan_secrets.py`.
+- [x] AI observability: prompt hash/version logged per call, `GET /evaluation/llm-calls`; spend cap per experiment; OpenRouter pricing for cheap pinned models.
+- [x] Robustness and safety suite (26 cases) with real-model results in `docs/results/robustness/`; human-evaluation tooling; reproduction script; paper generator (`paper/`); pitch (`docs/pitch/`); demo script and viva notes; AI card and architecture update.
+- [x] Launch a run batch from the Runs page (`POST /experiments/launch`).
+- [ ] **Hasan:** public deployment (H6) using `docs/deployment.md`; share Dashboard B's private planted-issue labels and review labels (CSV format in `docs/reproducibility.md`) so recall, precision and false-alarm rate can be computed.
+- [ ] **Taha:** owner-confirmed patient/doctor personas for Dashboard A (then run the same design on A: `python scripts/run_primary_plan.py --dashboards dashboard_a dashboard_b --model <selected>`); `POST /diff` route for the before/after page; fill the AI card rows for your components (model/version/prompt).
+- [ ] **Everyone:** two independent raters for the human evaluation (`python scripts/human_eval.py make-sheets`); combined AI-tools declaration; supervisor approval of proposal v3; open a PR for `ali/assignment4` and have someone else review it; add the instructor as a repository collaborator.
+- [ ] Verify the full-stack `docker compose up --build` and a green GitHub Actions run once the branch is pushed.
