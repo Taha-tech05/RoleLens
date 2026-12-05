@@ -22,13 +22,15 @@ def to_schema(row: Finding) -> FindingSchema:
 
 
 @router.get("", response_model=list[FindingSchema])
-def list_findings(run_id: str | None = None, source: str | None = None, limit: int = 500,
+def list_findings(run_id: str | None = None, source: str | None = None, dashboard: str | None = None, limit: int = 500,
                   db: Session = Depends(get_db)):
     q = db.query(Finding)
     if run_id:
         q = q.filter(Finding.run_id == run_id)
     if source:
         q = q.filter(Finding.source == source)
+    if dashboard:
+        q = q.filter(Finding.run_id.in_(db.query(Run.run_id).filter(Run.dashboard == dashboard)))
     return [to_schema(r) for r in q.order_by(Finding.created_at, Finding.finding_id).limit(limit).all()]
 
 

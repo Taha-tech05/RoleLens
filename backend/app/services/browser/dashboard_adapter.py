@@ -130,7 +130,7 @@ class ExternalDashboardAdapter(DashboardAdapter):
 
         def submit_form() -> None:
             for sel, val in login["fields"].items():
-                page.fill(f"[name={sel}]", val)
+                page.fill(sel if sel[:1] in "#[.:" else f"[name={sel}]", val)   # CSS selector, or a plain field name
             page.click(login.get("submit", "button[type=submit]"))
 
         try:

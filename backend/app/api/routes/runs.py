@@ -17,13 +17,15 @@ def run_dict(r: Run) -> dict:
 
 
 @router.get("")
-def list_runs(experiment_id: str | None = None, status: str | None = None, limit: int = 200,
+def list_runs(experiment_id: str | None = None, status: str | None = None, dashboard: str | None = None, limit: int = 200,
               db: Session = Depends(get_db)):
     q = db.query(Run)
     if experiment_id:
         q = q.filter(Run.experiment_id == experiment_id)
     if status:
         q = q.filter(Run.status == status)
+    if dashboard:
+        q = q.filter(Run.dashboard == dashboard)
     return [run_dict(r) for r in q.order_by(Run.order_index, Run.run_id).limit(limit).all()]
 
 

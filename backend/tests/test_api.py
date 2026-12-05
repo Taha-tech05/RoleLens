@@ -93,3 +93,15 @@ def test_launch_validates_input_and_creates_the_experiment(client, monkeypatch):
     assert st["run_counts"] == {"pending": 4}
     assert client.post("/experiments/launch", json={**body, "name": "bad name!"}).status_code == 422          # name pattern
     assert client.post("/experiments/launch", json={**body, "pilot_limit": None}).status_code in (200, 400)   # full design needs a frozen config
+
+
+def test_runs_and_findings_can_be_filtered_by_dashboard(client):
+    from app.database.models import Finding
+    with session_scope() as s:
+        for rid, dash in (("ra", "site_a"), ("rb", "site_b")):
+            s.add(Run(run_id=rid, dashboard=dash, role="r", task_id="t", condition="C3", status="completed"))
+        s.flush()
+        for fid, rid in (("fa", "ra"), ("fb", "rb")):
+            s.add(Finding(finding_id=fid, run_id=rid, source="agent", category="usability", evidence={}))
+    assert [r["run_id"] for r in client.get("/runs?dashboard=site_b").json()] == ["rb"]
+    assert [f["finding_id"] for f in client.get("/findings?dashboard=site_a").json()] == ["fa"]

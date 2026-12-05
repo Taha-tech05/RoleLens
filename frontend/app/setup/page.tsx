@@ -1,6 +1,7 @@
 "use client";
 // Setup in three steps: Site, Tasks (with AI autofill), Launch. Personas are created for the owner (a low and a high pair
 // per role, the contrast the experiment needs) and confirmed with one tick; the last step saves everything and starts the run.
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, post } from "@/lib/api";
 import type { Level, PersonaSpec, Task } from "@/lib/types";
@@ -12,12 +13,12 @@ type OutcomeType = "url" | "text" | "db" | "judge";
 // value is plain text for url/text, JSON text for db ({"query_id": ..., "params": {...}}) and the criteria for judge.
 type TaskDraft = { task_id: string; role: string; description: string; type: OutcomeType; value: string; max_steps: number; ai?: boolean };
 type Probe = { ok: boolean; status: string; message: string };
-type NewRole = { role: string; username: string; password: string; login_url: string; start_path: string };
+type NewRole = { role: string; username: string; password: string };
 type Suggest = { tasks: { role: string; description: string; criteria: string }[]; roles_failed: Record<string, string>; model: string };
 type ExpStatus = { status: string; run_counts: Record<string, number>; cost_so_far: number | null };
 
 const NEW = "__new__";
-const emptyNewRole = (role = ""): NewRole => ({ role, username: "", password: "", login_url: "/login", start_path: "/" });
+const emptyNewRole = (role = ""): NewRole => ({ role, username: "", password: "" });
 
 function toTask(d: TaskDraft, dashboard: string): Task {
   let value: unknown = d.value;
@@ -61,6 +62,7 @@ function Seg<T extends string>({ label, value, options, onChange, names }: { lab
 }
 
 export default function Setup() {
+  const router = useRouter();
   const [step, setStep] = useState(0);
   const [dashes, setDashes] = useState<Dash[] | null>(null);
   const [loadErr, setLoadErr] = useState("");
@@ -78,12 +80,10 @@ export default function Setup() {
   const [status, setStatus] = useState<ExpStatus | null>(null);
 
   // register-new form
-  const [nName, setNName] = useState("");
   const [nUrl, setNUrl] = useState("http://localhost:");
-  const [nReset, setNReset] = useState("");
-  const [nRoles, setNRoles] = useState<NewRole[]>([emptyNewRole("user"), emptyNewRole("admin")]);
+  const [nRoles, setNRoles] = useState<NewRole[]>([emptyNewRole("member")]);
   const [regMsg, setRegMsg] = useState("");
-  const [fixReset, setFixReset] = useState("");
+  const [connecting, setConnecting] = useState(false);
   const [fixMsg, setFixMsg] = useState("");
   const taskSeq = useRef(0);
 
@@ -112,6 +112,11 @@ export default function Setup() {
     const t = setInterval(poll, 3000);
     return () => clearInterval(t);
   }, [eid]);
+
+  // A site without a reset setting simply runs without a data reset (labelled as such in results); the owner is not asked.
+  useEffect(() => {
+    if (dash && !dash.can_reset) api(`/dashboards/${dash.name}`, { method: "PATCH", body: JSON.stringify({ no_reset: true }) }).then(() => reload(dash.name)).catch(() => undefined);
+  }, [dash, reload]);
 
   const templates = existing.filter(t => t.dashboard === selected);
   const newId = () => {
@@ -174,27 +179,30 @@ export default function Setup() {
         dashboards: [selected], name: `setup-${selected}-${Date.now().toString(36)}`.replace(/[^A-Za-z0-9._-]/g, "-").slice(0, 60),
         repetitions: 1, pilot_limit: 30 });
       setEid({ id: r.experiment_id, planned: r.planned_runs }); setStatus(null);
+      router.push(`/dashboards?site=${encodeURIComponent(selected)}&exp=${encodeURIComponent(r.experiment_id)}`);
     } catch (e) { setLaunchErr(String(e)); }
     finally { setLaunching(false); }
   };
 
-  const patchDash = async (body: { reset_url?: string; base_url?: string; no_reset?: boolean }) => {
+  const patchDash = async (body: { base_url?: string }) => {
     setFixMsg("");
-    try { await api(`/dashboards/${selected}`, { method: "PATCH", body: JSON.stringify(body) }); setFixReset(""); await reload(selected); setFixMsg("Saved."); }
+    try { await api(`/dashboards/${selected}`, { method: "PATCH", body: JSON.stringify(body) }); await reload(selected); setFixMsg("Saved."); }
     catch (e) { setFixMsg(String(e)); }
   };
-  const register = async () => {
-    setRegMsg("");
+  // The owner gives an address and test logins; the server finds the login form, signs in and names the site.
+  const connect = async () => {
+    setRegMsg(""); setConnecting(true);
     try {
-      await post("/dashboards", { name: nName.trim(), base_url: nUrl.trim(), reset_url: nReset.trim() || null,
-        roles: nRoles.filter(r => r.role.trim()).map(r => ({ ...r, role: r.role.trim(), username_field: "username", password_field: "password" })) });
-      await reload(nName.trim());
-    } catch (e) { setRegMsg(String(e)); }
+      const r = await post<Dash>("/dashboards/connect", { address: nUrl.trim(),
+        roles: nRoles.filter(r => r.role.trim()).map(r => ({ role: r.role.trim(), username: r.username.trim(), password: r.password })) });
+      await reload(r.name);
+    } catch (e) { setRegMsg(String(e).replace(/^Error: \d+ /, "")); }
+    finally { setConnecting(false); }
   };
   const setNRole = (i: number, patch: Partial<NewRole>) => setNRoles(rs => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
 
   const tasksValid = tasks.length > 0 && tasks.every(t => t.description.trim() && t.value.trim() && !jsonError(t) && t.role && t.max_steps >= 5 && t.max_steps <= 35);
-  const regValid = /^[a-z][a-z0-9_]{1,40}$/.test(nName.trim()) && /^https?:\/\/.+/.test(nUrl.trim()) && nRoles.some(r => r.role.trim());
+  const regValid = /^https?:\/\/.+/.test(nUrl.trim()) && nRoles.some(r => r.role.trim()) && nRoles.every(r => !r.role.trim() || (!!r.username.trim() === !!r.password));
   const siteReady = !!dash && dash.can_reset && roleNames.length > 0;
   const stepOk = [siteReady, tasksValid, !!eid];
   const maxOpen = !siteReady ? 0 : !tasksValid ? 1 : 2;
@@ -230,7 +238,7 @@ export default function Setup() {
           {step === 0 && (
             <section className="panel">
               <div className={css.head}><h2>Which site should we test?</h2></div>
-              <p className={css.lede}>Pick a site below, or add yours. Only owned or staging sites, with test accounts and synthetic data. Roles and logins come with the site, so there is nothing else to configure.</p>
+              <p className={css.lede}>Pick a site below, or connect yours with just its address and a test login. We handle the technical details. Only owned or staging sites, with test accounts and synthetic data.</p>
               {loadErr && <p role="alert">Could not reach the backend: {loadErr}</p>}
               <div className={css.grid}>
                 {!dashes && !loadErr && <div className={css.empty}>Loading dashboards…</div>}
@@ -243,7 +251,7 @@ export default function Setup() {
                     </div>
                     <div className={css.chips}>
                       <span className={`${css.chip} ${d.up ? css.ok : css.warn}`}>{d.up ? "Running" : "Not reachable"}</span>
-                      <span className={`${css.chip} ${d.can_reset ? "" : css.warn}`}>{d.reset_mode === "none" ? "No data reset" : d.can_reset ? "Snapshot reset" : "Needs reset setting"}</span>
+                      <span className={css.chip}>{d.reset_mode === "none" || !d.can_reset ? "Fresh browser each run" : "Data reset each run"}</span>
                     </div>
                   </button>
                 ))}
@@ -256,24 +264,14 @@ export default function Setup() {
                 )}
               </div>
 
-              {dash && (!dash.up || !dash.can_reset) && (
+              {dash && !dash.up && (
                 <div className={css.card} style={{ marginTop: 18 }}>
-                  <h3 style={{ margin: 0 }}>Almost ready: {dash.name}</h3>
-                  {!dash.up && <p className="hint" style={{ margin: 0 }}>Nothing answers at <code>{dash.base_url}</code>. Start the site (you need it running to launch), or correct its address.</p>}
-                  {!dash.can_reset && (
-                    <>
-                      <p className="hint" style={{ margin: 0 }}>Runs normally start from restored data. Give the URL that restores it (called with POST), or continue without a reset: each run still gets a fresh browser, but changes made by earlier runs stay in the site, and results are labelled that way.</p>
-                      <div className={css.two} style={{ gridTemplateColumns: "1fr auto auto" }}>
-                        <label className={css.field}><span>Reset URL</span><input value={fixReset} onChange={e => setFixReset(e.target.value)} placeholder={`${dash.base_url}/api/reset`} /></label>
-                        <button type="button" className="secondary" style={{ alignSelf: "end" }} onClick={() => patchDash({ reset_url: fixReset.trim() })} disabled={!/^https?:\/\/.+/.test(fixReset.trim())}>Save reset URL</button>
-                        <button type="button" style={{ alignSelf: "end" }} onClick={() => patchDash({ no_reset: true })}>Continue without reset</button>
-                      </div>
-                    </>
-                  )}
+                  <h3 style={{ margin: 0 }}>{dash.name} is not running</h3>
+                  <p className="hint" style={{ margin: 0 }}>Nothing answers at <code>{dash.base_url}</code>. Start your site, then check again. You need it running to get suggestions and to launch.</p>
                   <div className={css.toolbar} style={{ marginTop: 0 }}>
-                    <label className={css.field} style={{ flex: 1, minWidth: 220 }}><span>Base URL</span>
+                    <label className={css.field} style={{ flex: 1, minWidth: 220 }}><span>Site address</span>
                       <input defaultValue={dash.base_url} key={dash.base_url} onBlur={e => { if (e.target.value.trim() && e.target.value.trim() !== dash.base_url) patchDash({ base_url: e.target.value.trim() }); }} /></label>
-                    <button type="button" className="secondary" style={{ alignSelf: "end" }} onClick={() => reload(selected)}>Re-check</button>
+                    <button type="button" className="secondary" style={{ alignSelf: "end" }} onClick={() => reload(selected)}>Check again</button>
                     {fixMsg && <span className="hint" style={{ margin: 0, alignSelf: "end" }} role="status">{fixMsg}</span>}
                   </div>
                 </div>
@@ -282,32 +280,28 @@ export default function Setup() {
               {registering && (
                 <div className={css.card} style={{ marginTop: 18 }}>
                   <h3 style={{ margin: 0 }}>Add your site</h3>
-                  <div className={css.two} style={{ gridTemplateColumns: "180px 1fr 1fr" }}>
-                    <label className={css.field}><span>Name</span><input value={nName} onChange={e => setNName(e.target.value)} placeholder="gym" /></label>
-                    <label className={css.field}><span>Address</span><input value={nUrl} onChange={e => setNUrl(e.target.value)} /></label>
-                    <label className={css.field}><span>Reset URL (optional)</span><input value={nReset} onChange={e => setNReset(e.target.value)} placeholder="leave empty to run without a data reset" /></label>
-                  </div>
+                  <label className={css.field}><span>Where is your site running?</span>
+                    <input value={nUrl} onChange={e => setNUrl(e.target.value)} placeholder="http://localhost:2099" /></label>
+                  <div className={css.field}><span>Who uses it? Give us a test account for each kind of user</span></div>
                   <div className={css.grid}>
                     {nRoles.map((r, i) => (
                       <div key={i} className={css.card}>
                         <div className={css.cardHead}>
                           <span className={css.avatar} aria-hidden="true">{(r.role || "?")[0]}</span>
-                          <label className={css.field} style={{ flex: 1 }}><span>Role</span><input value={r.role} onChange={e => setNRole(i, { role: e.target.value })} /></label>
+                          <label className={css.field} style={{ flex: 1 }}><span>Kind of user</span><input value={r.role} onChange={e => setNRole(i, { role: e.target.value })} placeholder="member, admin, trainer…" /></label>
                         </div>
-                        <label className={css.field}><span>Test username</span><input value={r.username} onChange={e => setNRole(i, { username: e.target.value })} autoComplete="off" /></label>
+                        <label className={css.field}><span>Test username or email</span><input value={r.username} onChange={e => setNRole(i, { username: e.target.value })} autoComplete="off" /></label>
                         <label className={css.field}><span>Test password</span><input type="password" value={r.password} onChange={e => setNRole(i, { password: e.target.value })} autoComplete="new-password" /></label>
-                        <label className={css.field}><span>Login page</span><input value={r.login_url} onChange={e => setNRole(i, { login_url: e.target.value })} /></label>
-                        <label className={css.field}><span>Start page after login</span><input value={r.start_path} onChange={e => setNRole(i, { start_path: e.target.value })} /></label>
-                        <button type="button" className="secondary" onClick={() => setNRoles(rs => rs.filter((_, j) => j !== i))} disabled={nRoles.length < 2}>Remove role</button>
+                        <button type="button" className="secondary" onClick={() => setNRoles(rs => rs.filter((_, j) => j !== i))} disabled={nRoles.length < 2}>Remove</button>
                       </div>
                     ))}
                   </div>
-                  <p className="hint" style={{ margin: 0 }}>Passwords stay in your local, git-ignored <code>backend/config/dashboards.json</code>.</p>
+                  <p className="hint" style={{ margin: 0 }}>Use accounts made for testing. We find the login page, sign in and name the site ourselves. Passwords stay on this computer only.</p>
                   <div className={css.toolbar}>
-                    <button type="button" className="secondary" onClick={() => setNRoles(rs => [...rs, emptyNewRole()])}>+ Add role</button>
-                    <button type="button" onClick={register} disabled={!regValid}>Add site</button>
+                    <button type="button" className="secondary" onClick={() => setNRoles(rs => [...rs, emptyNewRole()])}>+ Another kind of user</button>
+                    <button type="button" onClick={connect} disabled={!regValid || connecting}>{connecting ? "Signing in to check…" : "Connect my site"}</button>
                   </div>
-                  {!regValid && <p className="hint" style={{ margin: 0 }}>Name: lowercase letters, digits or _. Address must start with http:// or https://.</p>}
+                  {!regValid && <p className="hint" style={{ margin: 0 }}>Give the address and, for each kind of user, a name plus both username and password (or neither for a public page).</p>}
                   {regMsg && <p role="alert" style={{ margin: 0 }}>{regMsg}</p>}
                 </div>
               )}
@@ -411,7 +405,7 @@ export default function Setup() {
           {step === 2 && dash && (
             <section className="panel">
               <div className={css.head}><h2>Confirm and launch</h2></div>
-              <p className={css.lede}>For every role we test two kinds of user, the pair the study compares. Confirm they fairly describe who you mean, then launch. Tasks and personas are saved and the run starts in one click.</p>
+              <p className={css.lede}>For every role we test two kinds of user, the pair the study compares. Confirm they fairly describe who you mean, then launch. Tasks and personas are saved, the run starts, and you land on your site\u2019s dashboard to watch it.</p>
               <div className={css.grid}>
                 {(["low", "high"] as const).map(level => (
                   <div key={level} className={css.card}>
@@ -432,7 +426,7 @@ export default function Setup() {
                 <h3 style={{ margin: 0 }}>Ready check</h3>
                 <div className={css.chips}>
                   <span className={`${css.chip} ${dash.up ? css.ok : css.bad}`}>{dash.up ? "Site is running" : "Site is not running: start it"}</span>
-                  <span className={`${css.chip} ${dash.can_reset ? css.ok : css.bad}`}>{dash.reset_mode === "none" ? "Runs without data reset" : dash.can_reset ? "Data reset configured" : "Reset not set"}</span>
+                  <span className={`${css.chip} ${dash.can_reset ? css.ok : css.bad}`}>{dash.reset_mode === "none" ? "Fresh browser each run" : "Data reset configured"}</span>
                   <span className={`${css.chip} ${tasksValid ? css.ok : css.bad}`}>{tasks.length} task{tasks.length === 1 ? "" : "s"}{tasksByRole.length ? ` (${tasksByRole.map(([r, n]) => `${r} ${n}`).join(", ")})` : ""}</span>
                   <span className={`${css.chip} ${confirmed ? css.ok : css.warn}`}>{confirmed ? "Personas confirmed" : "Personas not confirmed"}</span>
                 </div>

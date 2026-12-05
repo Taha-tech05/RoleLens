@@ -318,3 +318,124 @@ def suggest_tasks(name: str, req: SuggestRequest):
     tasks = [t.model_dump() for t in parsed.tasks if t.role in readable][: req.per_role * len(readable)]
     return {"tasks": tasks, "roles_read": sorted(readable), "roles_failed": {r: p["error"] for r, p in pages.items() if "error" in p},
             "model": getattr(client, "model", "")}
+
+
+# ------------------------------------------------- connect: the owner gives an address and logins, the rest is detected ---
+_LOGIN_PATHS = ("", "/login", "/signin", "/sign-in", "/auth/login", "/account/login", "/user/login")
+_FIND_FORM_JS = """() => {
+  const pw = document.querySelector('input[type=password]');
+  if (!pw) return null;
+  const sel = (el) => el.name ? `[name="${el.name}"]` : el.id ? `#${CSS.escape(el.id)}` : null;
+  const form = pw.closest('form') || document;
+  const skip = ['hidden','password','checkbox','radio','submit','button','file','image'];
+  const inputs = [...form.querySelectorAll('input')].filter(i => !skip.includes((i.type || 'text').toLowerCase()) && i.offsetParent !== null);
+  const before = inputs.filter(i => i.compareDocumentPosition(pw) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const user = (before.length ? before[before.length - 1] : inputs[0]) || null;
+  const btn = form.querySelector('button[type=submit], input[type=submit]') || form.querySelector('button');
+  const bsel = btn ? (btn.id ? `#${CSS.escape(btn.id)}` : (btn.getAttribute('type') === 'submit' ? 'form button[type=submit], form input[type=submit]' : 'form button')) : 'button[type=submit]';
+  return {user: user ? sel(user) : null, password: sel(pw), submit: bsel, path: location.pathname};
+}"""
+
+
+class ConnectRole(BaseModel):
+    role: str = Field(min_length=1, max_length=40)
+    username: str = ""
+    password: str = ""
+
+
+class ConnectRequest(BaseModel):
+    address: str
+    roles: list[ConnectRole] = Field(min_length=1, max_length=8)
+    name: str | None = None
+
+
+def _slug(text: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+    return (s if s[:1].isalpha() else f"site_{s}")[:30] or "site"
+
+
+def _probe_login(browser, base: str, username: str, password: str) -> dict:
+    """Find the login form, sign in with the given test account and report where it lands. Deterministic, no model."""
+    ctx = browser.new_context()
+    try:
+        page = ctx.new_page()
+        form = None
+        for path in _LOGIN_PATHS:
+            try:
+                page.goto(base + path, wait_until="domcontentloaded", timeout=15000)
+            except Exception:
+                continue
+            form = page.evaluate(_FIND_FORM_JS)
+            if form and form.get("user") and form.get("password"):
+                break
+            form = None
+        if not form:
+            return {"ok": False, "message": "I could not find a login form on this site."}
+        page.fill(form["user"], username)
+        page.fill(form["password"], password)
+        login_path = form["path"]
+        page.click(form["submit"])
+        try:
+            page.wait_for_load_state("networkidle", timeout=8000)
+        except Exception:
+            pass
+        page.wait_for_timeout(500)
+        still_login = page.query_selector("input[type=password]") is not None   # a login form after submitting means it was rejected
+        if still_login:
+            return {"ok": False, "message": "The site rejected this username and password (the login form is still showing)."}
+        return {"ok": True, "message": f"Signed in and landed on {urlparse(page.url).path or '/'}", "login_url": login_path or "/",
+                "fields": {form["user"]: username, form["password"]: password}, "submit": form["submit"],
+                "start_path": urlparse(page.url).path or "/"}
+    finally:
+        ctx.close()
+
+
+@router.post("/connect")
+def connect(req: ConnectRequest):
+    """The simple way to add a site: an address and a test login per role. The login page, field names, submit button
+    and post-login start page are detected by loading the site and signing in; the name comes from the page title."""
+    base = _validate_url(req.address, "address")
+    roles = [r.role.strip() for r in req.roles]
+    if len(set(roles)) != len(roles) or not all(roles):
+        raise HTTPException(422, "each role needs a unique name")
+    if not _is_up(base):
+        raise HTTPException(409, f"Nothing answers at {base}. Start the site first, then try again.")
+    from playwright.sync_api import sync_playwright
+    results: dict[str, dict] = {}
+    title = ""
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            try:
+                probe = browser.new_page()
+                probe.goto(base, wait_until="domcontentloaded", timeout=15000)
+                title = probe.title()
+                probe.close()
+                for r in req.roles:
+                    if r.username and r.password:
+                        results[r.role.strip()] = _probe_login(browser, base, r.username, r.password)
+                    else:
+                        results[r.role.strip()] = {"ok": True, "message": "No login given: the role starts at the home page.", "start_path": "/"}
+            finally:
+                browser.close()
+    except Exception as exc:
+        raise HTTPException(502, f"Could not open the site: {type(exc).__name__}: {exc}"[:300]) from exc
+    failed = {r: v["message"] for r, v in results.items() if not v["ok"]}
+    if failed:
+        raise HTTPException(422, "Could not sign in: " + " | ".join(f"{r}: {m}" for r, m in failed.items()))
+    cfg = _read_config()
+    names = {d["name"] for d in cfg["dashboards"]}
+    base_name = _NAME.match(req.name or "") and req.name or _slug(title or urlparse(base).hostname or "site")
+    name, n = base_name, 2
+    while name in names:
+        name, n = f"{base_name}_{n}", n + 1
+    entry: dict = {"name": name, "base_url": base, "snapshot_label": "no data reset (fresh browser per run)", "no_reset": True,
+                   "logins": {}, "start_paths": {}}
+    for role, v in results.items():
+        entry["start_paths"][role] = v["start_path"]
+        if v.get("fields"):
+            entry["logins"][role] = {"url": v["login_url"], "fields": v["fields"], "submit": v["submit"]}
+    cfg["dashboards"].append(entry)
+    _write_config(cfg)
+    register_dashboard(ExternalDashboardAdapter(entry))
+    return {**_public(entry, True), "title": title, "results": {r: {"ok": v["ok"], "message": v["message"]} for r, v in results.items()}}
