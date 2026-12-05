@@ -220,7 +220,7 @@ export default function Setup() {
   const setNRole = (i: number, patch: Partial<NewRole>) => setNRoles(rs => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
 
   const tasksValid = tasks.length > 0 && tasks.every(t => t.description.trim() && t.value.trim() && !jsonError(t) && t.role && t.max_steps >= 5 && t.max_steps <= 35);
-  const regValid = /^https?:\/\/.+/.test(nUrl.trim()) && nRoles.some(r => r.role.trim()) && nRoles.every(r => !r.role.trim() || (!!r.username.trim() === !!r.password));
+  const regValid = /^(https?:\/\/)?[\w.-]+\.?[\w-]*(:\d+)?(\/.*)?$/.test(nUrl.trim()) && nUrl.trim().length > 3 && nRoles.some(r => r.role.trim()) && nRoles.every(r => !r.role.trim() || (!!r.username.trim() === !!r.password));
   const siteReady = !!dash && dash.can_reset && roleNames.length > 0;
   const stepOk = [siteReady, tasksValid, !!eid];
   const maxOpen = !siteReady ? 0 : !tasksValid ? 1 : 2;
@@ -322,8 +322,8 @@ export default function Setup() {
                     <button type="button" className="secondary" onClick={() => setManual(m => !m)}>{manual ? "Hide" : "My site is not listed"}</button>
                   </div>
                   {manual && (
-                    <label className={css.field}><span>Type the address of your site (as you would in a browser)</span>
-                      <input value={nUrl} onChange={e => { setNUrl(e.target.value); setPick(p => p ?? { address: e.target.value, port: 0, name: "", description: "", has_login: true, roles: [] }); }} placeholder="http://localhost:2099" /></label>
+                    <label className={css.field}><span>Type the address of your site, just as you would in a browser</span>
+                      <input value={nUrl} onChange={e => { setNUrl(e.target.value); setPick(p => p ?? { address: e.target.value, port: 0, name: "", description: "", has_login: true, roles: [] }); }} placeholder="www.mysite.com or localhost:2099" /></label>
                   )}
                   {pick && (
                     <>

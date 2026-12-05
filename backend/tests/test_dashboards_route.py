@@ -175,3 +175,10 @@ def test_discover_falls_back_to_titles_when_the_model_fails(client, monkeypatch)
     monkeypatch.setattr(route, "_discover_client", lambda: _FakeClient(["not json"]))
     out = client.get("/dashboards/discover").json()
     assert out["ai"] is False and out["sites"][0]["name"] == "Iron Gym"
+
+
+@pytest.mark.parametrize("typed,expected", [("www.example.com", "https://www.example.com"), ("example.com/", "https://example.com"),
+                                            ("localhost:2099", "http://localhost:2099"), ("192.168.1.5:3000", "http://192.168.1.5:3000"),
+                                            ("https://a.b", "https://a.b")])
+def test_addresses_without_a_scheme_are_completed(typed, expected):
+    assert route._validate_url(typed, "address") == expected

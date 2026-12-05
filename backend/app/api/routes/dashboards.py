@@ -92,10 +92,27 @@ def _public(cfg: dict, up: bool) -> dict:
     }
 
 
+def _normalize_address(url: str) -> str:
+    """People type "www.example.com" or "localhost:2099": add the scheme (http for local addresses, https otherwise)."""
+    url = url.strip()
+    head = re.match(r"^([a-z][a-z0-9+.-]*):(?!//)", url, re.I)
+    if head and "." not in head.group(1) and head.group(1).lower() != "localhost":   # javascript:, mailto: ... are not web addresses
+        return url
+    if url and "://" not in url:
+        host = url.split("/")[0].split(":")[0].lower()
+        local = host in ("localhost", "127.0.0.1", "0.0.0.0") or re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", host) is not None
+        url = ("http://" if local else "https://") + url
+    return url
+
+
 def _validate_url(url: str, what: str) -> str:
+    url = _normalize_address(url)
     u = urlparse(url)
     if u.scheme not in ("http", "https") or not u.netloc:
         raise HTTPException(422, f"{what} must be an http(s) URL, e.g. http://127.0.0.1:5002")
+    host = (u.hostname or "")
+    if "." not in host and host != "localhost" and not u.port:
+        raise HTTPException(422, f"{what} does not look like a web address (try www.example.com or localhost:2099)")
     return url.rstrip("/")
 
 
