@@ -1,11 +1,11 @@
-# Research backend: FastAPI + Playwright (browser agents run inside this container)
-FROM mcr.microsoft.com/playwright/python:v1.49.0-jammy
+# Research backend: FastAPI + Playwright (browser agents run inside this container). Python 3.11 matches CI and the docs.
+FROM python:3.11-slim
 
 WORKDIR /app
 COPY requirements.txt .
 # flask: Dashboard B's seed.py (its reset command) runs inside this container against the bind-mounted site.
 RUN pip install --no-cache-dir -r requirements.txt "flask==3.1.3" \
- && python -m playwright install --with-deps chromium   # browser build matching the pip-installed Playwright
+ && python -m playwright install --with-deps chromium
 COPY . .
 ENV PYTHONUNBUFFERED=1 HEADLESS=true
 EXPOSE 8000

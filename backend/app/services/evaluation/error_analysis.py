@@ -112,6 +112,9 @@ def to_markdown(rep: dict) -> str:
            f"Required minimum: {rep['min_required']} -> {'met' if rep['meets_min_examples'] else 'NOT met'}.", ""]
     for g in rep["causes"]:
         out += [f"## {g['cause']} ({g['layer']}, n={g['count']})", f"**What will be done:** {g['planned_action']}", ""]
-        out += [f"- run `{e['run_id']}` {e['condition']}{('-' + e['level']) if e['level'] else ''} {e['task_id']}"
-                f"{f' step {e['step']}' if e['step'] else ''}: {e['evidence']}" for e in g["examples"]] + [""]
+        for e in g["examples"]:
+            cond = e["condition"] + ("-" + e["level"] if e["level"] else "")
+            step = " step " + str(e["step"]) if e["step"] else ""
+            out.append("- run `" + e["run_id"] + "` " + cond + " " + e["task_id"] + step + ": " + e["evidence"])
+        out.append("")
     return "\n".join(out)
