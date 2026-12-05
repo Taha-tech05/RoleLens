@@ -97,6 +97,8 @@ class ExternalDashboardAdapter(DashboardAdapter):
             if r.status_code >= 300:
                 raise RuntimeError(f"snapshot restore failed for {self.name}: HTTP {r.status_code} {r.text[-300:]}")
             return
+        if self.cfg.get("no_reset"):   # owner chose "no reset": fresh browser per run, site data is not restored (labelled in results)
+            return
         cmd = self.cfg.get("reset_command")
         if not cmd:
             raise RuntimeError(f"dashboard {self.name!r} has no reset_command or reset_url configured (needs the real seed script)")
