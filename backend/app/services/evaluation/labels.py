@@ -150,3 +150,24 @@ def annotation_template(items: list[dict], path: str | Path, show_cols: list[str
             row = {"item_id": it["item_id"], "label": "", "note": "", "annotator": annotator}
             row.update({c: json.dumps(it[c]) if isinstance(it[c], (dict, list)) else it[c] for c in show_cols})
             w.writerow(row)
+
+
+def weighted_kappa(a: list[int], b: list[int], categories: list[int], weights: str = "quadratic") -> dict:
+    """Weighted Cohen's kappa for ordinal ratings (e.g. rubric scores 1-3). weights: 'quadratic' or 'linear'."""
+    if len(a) != len(b) or not a:
+        raise ValueError("need two equal-length, non-empty rating lists")
+    k, n = len(categories), len(a)
+    idx = {c: i for i, c in enumerate(categories)}
+    obs = [[0.0] * k for _ in range(k)]
+    for x, y in zip(a, b):
+        obs[idx[x]][idx[y]] += 1 / n
+    ra = [sum(obs[i]) for i in range(k)]
+    rb = [sum(obs[i][j] for i in range(k)) for j in range(k)]
+
+    def w(i, j):
+        d = abs(i - j) / (k - 1) if k > 1 else 0.0
+        return d * d if weights == "quadratic" else d
+    num = sum(w(i, j) * obs[i][j] for i in range(k) for j in range(k))
+    den = sum(w(i, j) * ra[i] * rb[j] for i in range(k) for j in range(k))
+    kappa = 1.0 if den == 0 and num == 0 else (float("nan") if den == 0 else 1 - num / den)
+    return {"n": n, "weights": weights, "kappa": kappa, "exact_agreement": sum(x == y for x, y in zip(a, b)) / n}
