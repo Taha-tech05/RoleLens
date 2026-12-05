@@ -16,6 +16,9 @@ from app.schemas.observation import ConstrainedObservation
 from app.schemas.persona import PersonaSpec
 from app.schemas.task import Task
 
+# Bump when BASE_SYSTEM or persona_text() changes; logged with every agent call (tests/test_prompt_versioning.py guards it).
+AGENT_PROMPT_VERSION = "agent-prompt-v1"
+
 BASE_SYSTEM = """You are an autonomous agent operating a web browser to complete one task.
 At every step you receive the current page observation and must choose exactly ONE action.
 

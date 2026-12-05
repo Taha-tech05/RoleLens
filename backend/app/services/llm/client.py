@@ -5,6 +5,7 @@ flagged estimate), cost, latency, timestamp, run id, component, status and error
 """
 from __future__ import annotations
 
+import hashlib
 import time
 from dataclasses import dataclass
 
@@ -80,6 +81,7 @@ class LLMClient:
 
     def complete(self, *, system: str, messages: list[dict], component: str, run_id: str | None = None,
                  attempt: int = 1, images: list[bytes] | None = None, max_tokens: int | None = None,
+                 prompt_version: str | None = None,
                  temperature: float | None = None) -> LLMResponse:
         temp = self.settings.llm_temperature if temperature is None else temperature
         max_out = max_tokens or self.settings.llm_max_output_tokens
@@ -114,7 +116,9 @@ class LLMClient:
         cost, basis = self.cost.estimate(self.model, in_tok, out_tok)
 
         row = LLMCall(run_id=run_id, attempt=attempt, component=component, provider=self.provider.name,
-                      model=self.model, model_version=version, input_tokens=in_tok, output_tokens=out_tok,
+                      model=self.model, model_version=version,
+                      prompt_hash=hashlib.sha256(system.encode()).hexdigest()[:16], prompt_version=prompt_version,
+                      input_tokens=in_tok, output_tokens=out_tok,
                       tokens_source=source, cost_usd=cost, cost_basis=basis, latency_ms=latency_ms,
                       status=status, error=error)
         with session_scope() as s:

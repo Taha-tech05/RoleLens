@@ -24,7 +24,7 @@ from app.schemas.task import Task
 from app.services.llm.client import LLMClient
 from app.services.persona_agents import action_executor as ax
 from app.services.persona_agents.observation_builder import resolve_element
-from app.services.persona_agents.prompts import build_system_prompt, build_user_message
+from app.services.persona_agents.prompts import AGENT_PROMPT_VERSION, build_system_prompt, build_user_message
 from app.services.persona_agents.trace_recorder import TraceRecorder
 from app.services.persona_engine.engine import ObservationProvider
 
@@ -80,7 +80,7 @@ class PersonaAgent:
         for attempt_no in (1, 2):
             val["attempts"] = attempt_no
             r = self.llm.complete(system=self.system, messages=messages, component=f"persona_agent.{self.condition}",
-                                  run_id=run_id, attempt=attempt)
+                                  run_id=run_id, attempt=attempt, prompt_version=f"{AGENT_PROMPT_VERSION}.{self.condition}")
             tally["tokens"] += r.input_tokens + r.output_tokens
             tally["cost"] = None if (r.cost_usd is None or tally["cost"] is None) else tally["cost"] + r.cost_usd
             tally["latency"] += r.latency_ms / 1000

@@ -7,7 +7,7 @@ from fastapi.responses import PlainTextResponse
 
 from app.core.config import get_settings
 from app.database.connection import session_scope
-from app.database.models import EvaluationItem, Run
+from app.database.models import EvaluationItem, LLMCall, Run
 from app.services.evaluation.error_analysis import error_analysis, to_markdown
 from app.services.evaluation.performance import performance_report
 from app.services.llm.cost_tracker import CostTracker
@@ -79,3 +79,20 @@ def summary(experiment_id: str | None = None):
 @router.get("/error-analysis.md", response_class=PlainTextResponse)
 def error_analysis_markdown(experiment_id: str | None = None):
     return to_markdown(error_analysis(experiment_id))
+
+
+@router.get("/llm-calls")
+def llm_calls(limit: int = 50, component: str | None = None, status: str | None = None):
+    """AI observability view: recent model calls with model, prompt version/hash, tokens, latency, cost and errors."""
+    with session_scope() as db:
+        q = db.query(LLMCall).order_by(LLMCall.created_at.desc())
+        if component:
+            q = q.filter(LLMCall.component == component)
+        if status:
+            q = q.filter(LLMCall.status == status)
+        rows = q.limit(min(limit, 500)).all()
+        return [{"call_id": c.call_id, "run_id": c.run_id, "component": c.component, "provider": c.provider, "model": c.model,
+                 "model_version": c.model_version, "prompt_version": c.prompt_version, "prompt_hash": c.prompt_hash,
+                 "input_tokens": c.input_tokens, "output_tokens": c.output_tokens, "tokens_source": c.tokens_source,
+                 "latency_ms": c.latency_ms, "cost_usd": c.cost_usd, "status": c.status,
+                 "error": (c.error or "")[:200] or None, "created_at": c.created_at.isoformat()} for c in rows]

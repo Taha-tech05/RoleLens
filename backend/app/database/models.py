@@ -188,6 +188,8 @@ class LLMCall(Base):
     provider: Mapped[str] = mapped_column(String(32))
     model: Mapped[str] = mapped_column(String(128))
     model_version: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    prompt_hash: Mapped[str | None] = mapped_column(String(16), nullable=True)      # sha256[:16] of the system prompt actually sent
+    prompt_version: Mapped[str | None] = mapped_column(String(64), nullable=True)   # human label, bumped when the prompt text changes
     input_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
     output_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
     tokens_source: Mapped[str] = mapped_column(String(16), default="provider")  # provider | estimated
