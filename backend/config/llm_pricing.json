@@ -1,6 +1,27 @@
 {
-  "_note": "USD per 1M tokens. Unknown model => cost recorded as NULL (never guessed). Groq entries copied from GroqDocs model pages (console.groq.com/docs/model/openai/gpt-oss-20b and .../gpt-oss-120b); those pages looked old, so CONFIRM current prices at console.groq.com/docs/models before reporting costs. Uncached input rate is used (cached input is cheaper), so costs are a conservative upper bound.",
-  "mock-model": {"input_per_mtok": 0.0, "output_per_mtok": 0.0},
-  "openai/gpt-oss-20b": {"input_per_mtok": 0.075, "output_per_mtok": 0.30},
-  "openai/gpt-oss-120b": {"input_per_mtok": 0.15, "output_per_mtok": 0.60}
+  "_note": "USD per 1M tokens. Source: OpenRouter models API, fetched 2026-12-05. Dated model ids are used on purpose (no '-latest' aliases) so the exact model is pinned. OpenRouter may route to providers with different prices; confirm on the OpenRouter activity page. Unknown model => cost NULL (never guessed).",
+  "mock-model": {
+    "input_per_mtok": 0.0,
+    "output_per_mtok": 0.0
+  },
+  "openai/gpt-oss-20b": {
+    "input_per_mtok": 0.17,
+    "output_per_mtok": 0.36
+  },
+  "openai/gpt-oss-120b": {
+    "input_per_mtok": 0.09,
+    "output_per_mtok": 0.36
+  },
+  "deepseek/deepseek-v4.1-flash-1017": {
+    "input_per_mtok": 0.02,
+    "output_per_mtok": 0.2
+  },
+  "qwen/qwen3.7-flash": {
+    "input_per_mtok": 0.03,
+    "output_per_mtok": 0.13
+  },
+  "google/gemini-2.5-flash-lite": {
+    "input_per_mtok": 0.1,
+    "output_per_mtok": 0.4
+  }
 }

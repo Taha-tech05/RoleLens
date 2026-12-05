@@ -147,3 +147,26 @@ def test_failed_run_is_retried_then_marked_failed_and_never_completed(rig):
         r = s.query(Run).filter_by(experiment_id=eid).first()
         assert r.status == "failed" and r.attempts == 2 and r.success is None and "dashboard down" in r.error
     assert results_rows(eid) == []                                            # incomplete runs never exported
+
+
+def test_cost_cap_stops_the_experiment_cleanly_and_it_stays_resumable(db, tmp_path, monkeypatch):
+    """Spend guard: with a small prepaid credit the runner must stop before starting another run."""
+    from app.core.config import reset_settings_cache
+    from app.database.models import LLMCall
+    monkeypatch.setenv("EXPERIMENT_COST_CAP_USD", "0.5")
+    reset_settings_cache()
+    try:
+        eid = scheduler.create_experiment(fixture_matrix(repetitions=1), pilot=True, limit=3)
+        with session_scope() as s:
+            first = s.query(Run).filter_by(experiment_id=eid).first().run_id
+            s.add(LLMCall(run_id=first, component="persona_agent", provider="openai", model="m", status="ok", cost_usd=0.75))
+        runner = ExperimentRunner(pw=None, llm=None, allow_unfrozen_config=True, config_dir=tmp_path)
+        summary = runner.run(eid)
+        assert summary["executed"] == 0 and summary["stopped_by_cost_cap"] is True and summary["spent_usd"] == 0.75
+        assert summary["counts"] == {"pending": 3}                      # nothing started, still resumable
+        with session_scope() as s:
+            from app.database.models import Experiment
+            assert s.get(Experiment, eid).status == "partial"
+    finally:
+        monkeypatch.delenv("EXPERIMENT_COST_CAP_USD", raising=False)
+        reset_settings_cache()

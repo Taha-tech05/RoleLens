@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     # --- Experimental controls (identical for every condition) ---------------
     step_budget: int = Field(default=35, alias="STEP_BUDGET")
     run_token_budget: int = Field(default=400_000, alias="RUN_TOKEN_BUDGET")
+    # Spend guard per experiment (USD of priced model calls). 0 disables. Protects a small prepaid credit.
+    experiment_cost_cap_usd: float = Field(default=2.0, alias="EXPERIMENT_COST_CAP_USD")
 
     # --- Paths ----------------------------------------------------------------
     artifacts_dir: str = Field(default=str(REPO_DIR / "artifacts"), alias="ARTIFACTS_DIR")

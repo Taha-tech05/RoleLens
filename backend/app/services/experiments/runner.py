@@ -94,7 +94,13 @@ class ExperimentRunner:
             e = s.get(Experiment, experiment_id)
             e.status = "running"
         done = 0
+        cap = get_settings().experiment_cost_cap_usd
+        stopped_by_cap = False
         while limit is None or done < limit:
+            if cap and self.spent_usd(experiment_id) >= cap:    # spend guard: stop cleanly, the run list stays resumable
+                stopped_by_cap = True
+                log.warning("cost_cap_reached", extra={"experiment_id": experiment_id, "cap_usd": cap})
+                break
             with session_scope() as s:
                 nxt = scheduler.next_pending(s, experiment_id)
                 run_id = nxt.run_id if nxt else None
@@ -106,7 +112,16 @@ class ExperimentRunner:
         with session_scope() as s:
             e = s.get(Experiment, experiment_id)
             e.status = "completed" if not (c.get("pending") or c.get("running")) else "partial"
-        return {"experiment_id": experiment_id, "executed": done, "recovered_running": recovered, "counts": c}
+        return {"experiment_id": experiment_id, "executed": done, "recovered_running": recovered, "counts": c,
+                "stopped_by_cost_cap": stopped_by_cap, "spent_usd": round(self.spent_usd(experiment_id), 5)}
+
+    @staticmethod
+    def spent_usd(experiment_id: str) -> float:
+        """Model spend so far for this experiment (all attempts, priced calls only)."""
+        with session_scope() as s:
+            v = (s.query(func.sum(LLMCall.cost_usd)).join(Run, Run.run_id == LLMCall.run_id)
+                 .filter(Run.experiment_id == experiment_id).scalar())
+        return float(v or 0.0)
 
     def _execute(self, run_id: str) -> None:
         attempt = scheduler.claim(run_id)
