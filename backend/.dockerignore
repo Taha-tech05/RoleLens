@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.db
+*.sqlite
+.env
+config/dashboards.json
+config/persona_engine/*.json
+tests/

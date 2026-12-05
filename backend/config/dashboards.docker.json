@@ -1,0 +1,51 @@
+{
+  "_note": "Used inside docker compose (DASHBOARDS_CONFIG). Service hostnames replace localhost. Dashboard B's code and database are bind-mounted at /srv/b in BOTH the dashboard-b and backend containers so the seed command resets the same file the site reads.",
+  "dashboards": [
+    {
+      "name": "dashboard_b",
+      "base_url": "http://dashboard-b:5002",
+      "snapshot_label": "CourseHub fixed seed (seed.py)",
+      "reset_command": "python seed.py",
+      "reset_cwd": "/srv/b",
+      "reset_env": {"COURSEHUB_FLAGS": ""},
+      "db_url": "sqlite:////srv/b/coursehub.db",
+      "hash_tables": ["users", "courses", "enrollments", "assignments", "submissions", "announcements"],
+      "volatile_columns": [],
+      "session_tables": [],
+      "logins": {
+        "student": {"url": "/login", "fields": {"username": "s.ahmed", "password": "password123"}, "submit": "button[type=submit]"},
+        "teacher": {"url": "/login", "fields": {"username": "t.khan", "password": "password123"}, "submit": "button[type=submit]"}
+      },
+      "start_paths": {"student": "/student", "teacher": "/teacher"},
+      "verification_queries": {
+        "submission": "SELECT 1 FROM submissions WHERE assignment_id = :assignment_id AND student_id = :student_id",
+        "enrollment": "SELECT 1 FROM enrollments WHERE student_id = :student_id AND course_id = :course_id",
+        "graded": "SELECT 1 FROM submissions WHERE id = :submission_id AND grade IS NOT NULL",
+        "announcement": "SELECT 1 FROM announcements WHERE course_id = :course_id",
+        "due_date": "SELECT 1 FROM assignments WHERE id = :assignment_id AND due_date = :due_date",
+        "new_assignment": "SELECT 1 FROM assignments WHERE course_id = :course_id AND id > :last_seed_id"
+      }
+    },
+    {
+      "name": "dashboard_a",
+      "base_url": "http://dashboard-a:3001",
+      "snapshot_label": "Clinic Portal seed data (lib/data.ts)",
+      "reset_url": "http://dashboard-a:3001/api/reset",
+      "logins": {
+        "patient": {"url": "/login", "fields": {"email": "sara@example.com", "password": "patient123"}, "submit": "button[type=submit]"},
+        "doctor": {"url": "/login", "fields": {"email": "lina@clinic.example", "password": "doctor123"}, "submit": "button[type=submit]"}
+      },
+      "start_paths": {"patient": "/patient", "doctor": "/doctor"},
+      "state_url": "/api/state",
+      "state_tables": {
+        "appointments": ["id", "patient_id", "doctor_id", "date", "time", "reason", "status"],
+        "records": ["id", "patient_id", "date", "type", "diagnosis", "status"]
+      },
+      "hash_tables": ["appointments", "records"],
+      "verification_queries": {
+        "appointments": "SELECT id FROM appointments WHERE patient_id = :patient_id AND doctor_id = :doctor_id AND status = :status",
+        "records": "SELECT patient_id FROM records WHERE patient_id = :patient_id GROUP BY patient_id HAVING COUNT(*) = :count"
+      }
+    }
+  ]
+}

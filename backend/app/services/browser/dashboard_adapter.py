@@ -90,9 +90,16 @@ class ExternalDashboardAdapter(DashboardAdapter):
         self._engine = create_engine(cfg["db_url"]) if cfg.get("db_url") else None
 
     def restore_snapshot(self) -> None:
+        url = self.cfg.get("reset_url")
+        if url:   # HTTP reset (e.g. Dashboard A's POST /api/reset): no local toolchain needed, works across containers
+            import httpx
+            r = httpx.post(url, timeout=60)
+            if r.status_code >= 300:
+                raise RuntimeError(f"snapshot restore failed for {self.name}: HTTP {r.status_code} {r.text[-300:]}")
+            return
         cmd = self.cfg.get("reset_command")
         if not cmd:
-            raise RuntimeError(f"dashboard {self.name!r} has no reset_command configured (needs the real seed script)")
+            raise RuntimeError(f"dashboard {self.name!r} has no reset_command or reset_url configured (needs the real seed script)")
         env = {**os.environ, **{k: str(v) for k, v in self.cfg.get("reset_env", {}).items()}}
         r = subprocess.run(shlex.split(cmd), cwd=self.cfg.get("reset_cwd"), env=env, capture_output=True, text=True,
                            timeout=300)

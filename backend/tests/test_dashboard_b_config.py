@@ -58,3 +58,22 @@ def test_relative_paths_resolve_from_backend_not_the_current_directory(tmp_path,
     a = ExternalDashboardAdapter(cfg)
     assert Path(a.cfg["reset_cwd"]) == DASH
     assert Path(a.db_engine().url.database) == DASH / "coursehub.db"
+
+
+def test_http_reset_url_is_used_instead_of_a_local_command(monkeypatch):
+    """Containers reset Dashboard A through POST /api/reset (no Node toolchain in the backend image)."""
+    from app.services.browser.dashboard_adapter import ExternalDashboardAdapter
+    calls = []
+
+    class R:
+        status_code = 200
+        text = "ok"
+
+    import httpx
+    monkeypatch.setattr(httpx, "post", lambda url, timeout=0: calls.append(url) or R())
+    ExternalDashboardAdapter({"name": "x", "base_url": "http://x", "reset_url": "http://x/api/reset"}).restore_snapshot()
+    assert calls == ["http://x/api/reset"]
+    R.status_code = 500
+    import pytest
+    with pytest.raises(RuntimeError, match="HTTP 500"):
+        ExternalDashboardAdapter({"name": "x", "base_url": "http://x", "reset_url": "http://x/api/reset"}).restore_snapshot()
