@@ -8,11 +8,12 @@ import type { Level, PersonaSpec, Task } from "@/lib/types";
 import css from "./setup.module.css";
 
 type DashRole = { role: string; has_login: boolean; username: string; start_path: string };
-type Dash = { name: string; base_url: string; up: boolean; can_reset: boolean; reset_mode: string; verification_queries: string[]; roles: DashRole[] };
+type Dash = { name: string; label: string; base_url: string; up: boolean; can_reset: boolean; reset_mode: string; verification_queries: string[]; roles: DashRole[] };
 type OutcomeType = "url" | "text" | "db" | "judge";
 // value is plain text for url/text, JSON text for db ({"query_id": ..., "params": {...}}) and the criteria for judge.
 type TaskDraft = { task_id: string; role: string; description: string; type: OutcomeType; value: string; max_steps: number; ai?: boolean };
 type Probe = { ok: boolean; status: string; message: string };
+type Found = { address: string; port: number; name: string; description: string; has_login: boolean; roles: string[] };
 type NewRole = { role: string; username: string; password: string };
 type Suggest = { tasks: { role: string; description: string; criteria: string }[]; roles_failed: Record<string, string>; model: string };
 type ExpStatus = { status: string; run_counts: Record<string, number>; cost_so_far: number | null };
@@ -80,8 +81,12 @@ export default function Setup() {
   const [status, setStatus] = useState<ExpStatus | null>(null);
 
   // register-new form
-  const [nUrl, setNUrl] = useState("http://localhost:");
-  const [nRoles, setNRoles] = useState<NewRole[]>([emptyNewRole("member")]);
+  const [nUrl, setNUrl] = useState("");
+  const [found, setFound] = useState<Found[] | null>(null);
+  const [looking, setLooking] = useState(false);
+  const [pick, setPick] = useState<Found | null>(null);
+  const [manual, setManual] = useState(false);
+  const [nRoles, setNRoles] = useState<NewRole[]>([emptyNewRole("user")]);
   const [regMsg, setRegMsg] = useState("");
   const [connecting, setConnecting] = useState(false);
   const [fixMsg, setFixMsg] = useState("");
@@ -112,6 +117,19 @@ export default function Setup() {
     const t = setInterval(poll, 3000);
     return () => clearInterval(t);
   }, [eid]);
+
+  // Looking for the owner's own site: scan this computer and let AI name what it finds, so no address has to be typed.
+  const look = useCallback(async () => {
+    setLooking(true); setFound(null); setPick(null);
+    try { setFound((await api<{ sites: Found[] }>("/dashboards/discover")).sites); }
+    catch { setFound([]); }
+    finally { setLooking(false); }
+  }, []);
+  useEffect(() => { if (selected === NEW && found === null && !looking) look(); }, [selected, found, looking, look]);
+  const choose = (f: Found) => {
+    setPick(f); setNUrl(f.address); setRegMsg("");
+    setNRoles(f.has_login ? (f.roles.length ? f.roles : ["user"]).map(r => emptyNewRole(r.toLowerCase())) : [emptyNewRole("visitor")]);
+  };
 
   // A site without a reset setting simply runs without a data reset (labelled as such in results); the owner is not asked.
   useEffect(() => {
@@ -193,7 +211,7 @@ export default function Setup() {
   const connect = async () => {
     setRegMsg(""); setConnecting(true);
     try {
-      const r = await post<Dash>("/dashboards/connect", { address: nUrl.trim(),
+      const r = await post<Dash>("/dashboards/connect", { address: nUrl.trim(), display_name: pick?.name || undefined,
         roles: nRoles.filter(r => r.role.trim()).map(r => ({ role: r.role.trim(), username: r.username.trim(), password: r.password })) });
       await reload(r.name);
     } catch (e) { setRegMsg(String(e).replace(/^Error: \d+ /, "")); }
@@ -238,14 +256,14 @@ export default function Setup() {
           {step === 0 && (
             <section className="panel">
               <div className={css.head}><h2>Which site should we test?</h2></div>
-              <p className={css.lede}>Pick a site below, or connect yours with just its address and a test login. We handle the technical details. Only owned or staging sites, with test accounts and synthetic data.</p>
+              <p className={css.lede}>Pick a site below, or let us find yours. You never need to type an address or know any technical details. Only owned or staging sites, with test accounts and synthetic data.</p>
               {loadErr && <p role="alert">Could not reach the backend: {loadErr}</p>}
               <div className={css.grid}>
                 {!dashes && !loadErr && <div className={css.empty}>Loading dashboards…</div>}
                 {dashes?.map(d => (
                   <button key={d.name} type="button" className={`${css.pick} ${selected === d.name ? css.on : ""}`} aria-pressed={selected === d.name} onClick={() => setSelected(d.name)}>
-                    <h3><span className={`${css.status} ${d.up ? css.up : css.down}`} aria-hidden="true" />{d.name}</h3>
-                    <span className={css.url}>{d.base_url}</span>
+                    <h3><span className={`${css.status} ${d.up ? css.up : css.down}`} aria-hidden="true" />{d.label}</h3>
+                    
                     <div className={css.chips}>
                       {d.roles.map(r => <span key={r.role} className={`${css.chip} ${r.has_login ? css.gold : css.warn}`}>{r.role}</span>)}
                     </div>
@@ -258,50 +276,83 @@ export default function Setup() {
                 {dashes && (
                   <button type="button" className={`${css.pick} ${css.add} ${registering ? css.on : ""}`} onClick={() => setSelected(NEW)}>
                     <span className={css.plus} aria-hidden="true">+</span>
-                    <strong>Add your own site</strong>
-                    <span className="hint" style={{ margin: 0 }}>Any owned or staging site</span>
+                    <strong>Add my own site</strong>
+                    <span className="hint" style={{ margin: 0 }}>We will find it for you</span>
                   </button>
                 )}
               </div>
 
               {dash && !dash.up && (
                 <div className={css.card} style={{ marginTop: 18 }}>
-                  <h3 style={{ margin: 0 }}>{dash.name} is not running</h3>
-                  <p className="hint" style={{ margin: 0 }}>Nothing answers at <code>{dash.base_url}</code>. Start your site, then check again. You need it running to get suggestions and to launch.</p>
+                  <h3 style={{ margin: 0 }}>{dash.label} is not running right now</h3>
+                  <p className="hint" style={{ margin: 0 }}>Start it the way you normally do, then press Check again. You need it running to get suggestions and to launch.</p>
                   <div className={css.toolbar} style={{ marginTop: 0 }}>
-                    <label className={css.field} style={{ flex: 1, minWidth: 220 }}><span>Site address</span>
-                      <input defaultValue={dash.base_url} key={dash.base_url} onBlur={e => { if (e.target.value.trim() && e.target.value.trim() !== dash.base_url) patchDash({ base_url: e.target.value.trim() }); }} /></label>
-                    <button type="button" className="secondary" style={{ alignSelf: "end" }} onClick={() => reload(selected)}>Check again</button>
-                    {fixMsg && <span className="hint" style={{ margin: 0, alignSelf: "end" }} role="status">{fixMsg}</span>}
+                    <button type="button" onClick={() => reload(selected)}>Check again</button>
+                    {fixMsg && <span className="hint" style={{ margin: 0 }} role="status">{fixMsg}</span>}
                   </div>
+                  <details>
+                    <summary className="hint">Technical details</summary>
+                    <label className={css.field} style={{ marginTop: 8 }}><span>Address</span>
+                      <input defaultValue={dash.base_url} key={dash.base_url} onBlur={e => { if (e.target.value.trim() && e.target.value.trim() !== dash.base_url) patchDash({ base_url: e.target.value.trim() }); }} /></label>
+                  </details>
                 </div>
               )}
 
               {registering && (
                 <div className={css.card} style={{ marginTop: 18 }}>
-                  <h3 style={{ margin: 0 }}>Add your site</h3>
-                  <label className={css.field}><span>Where is your site running?</span>
-                    <input value={nUrl} onChange={e => setNUrl(e.target.value)} placeholder="http://localhost:2099" /></label>
-                  <div className={css.field}><span>Who uses it? Give us a test account for each kind of user</span></div>
-                  <div className={css.grid}>
-                    {nRoles.map((r, i) => (
-                      <div key={i} className={css.card}>
-                        <div className={css.cardHead}>
-                          <span className={css.avatar} aria-hidden="true">{(r.role || "?")[0]}</span>
-                          <label className={css.field} style={{ flex: 1 }}><span>Kind of user</span><input value={r.role} onChange={e => setNRole(i, { role: e.target.value })} placeholder="member, admin, trainer…" /></label>
-                        </div>
-                        <label className={css.field}><span>Test username or email</span><input value={r.username} onChange={e => setNRole(i, { username: e.target.value })} autoComplete="off" /></label>
-                        <label className={css.field}><span>Test password</span><input type="password" value={r.password} onChange={e => setNRole(i, { password: e.target.value })} autoComplete="new-password" /></label>
-                        <button type="button" className="secondary" onClick={() => setNRoles(rs => rs.filter((_, j) => j !== i))} disabled={nRoles.length < 2}>Remove</button>
+                  <h3 style={{ margin: 0 }}>Find your site</h3>
+                  {looking && <p className="hint" style={{ margin: 0 }} role="status">Looking for sites running on your computer…</p>}
+                  {found && found.length > 0 && !pick && <p className="hint" style={{ margin: 0 }}>We found these. Pick yours:</p>}
+                  {found && found.length > 0 && (
+                    <div className={css.grid}>
+                      {found.map(f => (
+                        <button key={f.address} type="button" className={`${css.pick} ${pick?.address === f.address ? css.on : ""}`} aria-pressed={pick?.address === f.address} onClick={() => choose(f)}>
+                          <h3>{f.name}</h3>
+                          <span>{f.description}</span>
+                          <div className={css.chips}><span className={`${css.chip} ${f.has_login ? css.gold : ""}`}>{f.has_login ? "Needs a login" : "Open page"}</span></div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {found && found.length === 0 && !looking && (
+                    <p className="hint" style={{ margin: 0 }}>We could not find a site running on this computer. Start your site the way you normally do, then press Look again.</p>
+                  )}
+                  <div className={css.toolbar} style={{ marginTop: 0 }}>
+                    <button type="button" className="secondary" onClick={look} disabled={looking}>{looking ? "Looking…" : "Look again"}</button>
+                    <button type="button" className="secondary" onClick={() => setManual(m => !m)}>{manual ? "Hide" : "My site is not listed"}</button>
+                  </div>
+                  {manual && (
+                    <label className={css.field}><span>Type the address of your site (as you would in a browser)</span>
+                      <input value={nUrl} onChange={e => { setNUrl(e.target.value); setPick(p => p ?? { address: e.target.value, port: 0, name: "", description: "", has_login: true, roles: [] }); }} placeholder="http://localhost:2099" /></label>
+                  )}
+                  {pick && (
+                    <>
+                      <div className={css.field}><span>{pick.has_login || manual ? `Give us a test account for each kind of user of ${pick.name || "your site"}` : "This page is open to everyone, so no login is needed."}</span></div>
+                      <div className={css.grid}>
+                        {nRoles.map((r, i) => (
+                          <div key={i} className={css.card}>
+                            <div className={css.cardHead}>
+                              <span className={css.avatar} aria-hidden="true">{(r.role || "?")[0]}</span>
+                              <label className={css.field} style={{ flex: 1 }}><span>Kind of user</span><input value={r.role} onChange={e => setNRole(i, { role: e.target.value })} /></label>
+                            </div>
+                            {(pick.has_login || manual) && (
+                              <>
+                                <label className={css.field}><span>Test username or email</span><input value={r.username} onChange={e => setNRole(i, { username: e.target.value })} autoComplete="off" /></label>
+                                <label className={css.field}><span>Test password</span><input type="password" value={r.password} onChange={e => setNRole(i, { password: e.target.value })} autoComplete="new-password" /></label>
+                              </>
+                            )}
+                            <button type="button" className="secondary" onClick={() => setNRoles(rs => rs.filter((_, j) => j !== i))} disabled={nRoles.length < 2}>Remove</button>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                  <p className="hint" style={{ margin: 0 }}>Use accounts made for testing. We find the login page, sign in and name the site ourselves. Passwords stay on this computer only.</p>
-                  <div className={css.toolbar}>
-                    <button type="button" className="secondary" onClick={() => setNRoles(rs => [...rs, emptyNewRole()])}>+ Another kind of user</button>
-                    <button type="button" onClick={connect} disabled={!regValid || connecting}>{connecting ? "Signing in to check…" : "Connect my site"}</button>
-                  </div>
-                  {!regValid && <p className="hint" style={{ margin: 0 }}>Give the address and, for each kind of user, a name plus both username and password (or neither for a public page).</p>}
+                      <p className="hint" style={{ margin: 0 }}>Use accounts made for testing. We find the login page, sign in and set everything else up ourselves. Passwords stay on this computer only.</p>
+                      <div className={css.toolbar}>
+                        <button type="button" className="secondary" onClick={() => setNRoles(rs => [...rs, emptyNewRole()])}>+ Another kind of user</button>
+                        <button type="button" onClick={connect} disabled={!regValid || connecting}>{connecting ? "Signing in to check…" : "Connect my site"}</button>
+                      </div>
+                      {!regValid && <p className="hint" style={{ margin: 0 }}>Give each kind of user a name, plus both username and password (or neither for an open page).</p>}
+                    </>
+                  )}
                   {regMsg && <p role="alert" style={{ margin: 0 }}>{regMsg}</p>}
                 </div>
               )}
@@ -462,8 +513,8 @@ export default function Setup() {
 
         <aside className={css.rail} aria-label="Setup summary">
           <h3>Mission</h3>
-          <div className={css.name}>{dash?.name ?? (registering ? "New site" : "No site yet")}</div>
-          {dash && <div className={css.sub}>{dash.base_url}</div>}
+          <div className={css.name}>{dash?.label ?? (registering ? "New site" : "No site yet")}</div>
+          
           <ul className={css.check}>
             <li className={dash?.up ? css.ok : ""}><span className={css.tick}>{dash?.up ? "✓" : ""}</span>{dash ? (dash.up ? "Site running" : "Site not running") : "No site chosen"}</li>
             <li className={dash?.can_reset ? css.ok : ""}><span className={css.tick}>{dash?.can_reset ? "✓" : ""}</span>{roleNames.length} role{roleNames.length === 1 ? "" : "s"}, {dash?.can_reset ? "reset set" : "reset needed"}</li>

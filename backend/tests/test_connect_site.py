@@ -81,3 +81,9 @@ def test_connect_site_down_and_bad_input(client):
     assert client.post("/dashboards/connect", json={"address": "http://127.0.0.1:9", "roles": [{"role": "a"}]}).status_code == 409
     assert client.post("/dashboards/connect", json={"address": "nope", "roles": [{"role": "a"}]}).status_code == 422
     assert client.post("/dashboards/connect", json={"address": "http://x", "roles": [{"role": "a"}, {"role": "a"}]}).status_code == 422
+
+
+def test_connect_uses_the_friendly_name(client, site):
+    r = client.post("/dashboards/connect", json={"address": site, "display_name": "Iron Gym",
+                                                 "roles": [{"role": "member", "username": "a@b.c", "password": "secret"}]}).json()
+    assert r["name"] == "iron_gym" and r["label"] == "Iron Gym"

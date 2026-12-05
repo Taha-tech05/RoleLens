@@ -6,7 +6,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import { API, api, post } from "@/lib/api";
 import type { Finding, Run } from "@/lib/types";
 
-type Dash = { name: string; base_url: string; up: boolean; roles: { role: string; has_login: boolean; username: string }[] };
+type Dash = { name: string; label: string; base_url: string; up: boolean; roles: { role: string; has_login: boolean; username: string }[] };
 type Exp = { status: string; run_counts: Record<string, number>; cost_so_far: number | null };
 type Tab = "live" | "runs" | "report";
 
@@ -82,12 +82,12 @@ function Workspace() {
   return (
     <>
       <div className="eyebrow">Your Site</div>
-      <h1>{site || "Dashboard"}</h1>
+      <h1>{dash?.label ?? (site || "Dashboard")}</h1>
       {err && <p role="alert">Could not reach the backend ({API}): {err}</p>}
       <div className="buttons" role="tablist" aria-label="Workspace">
         {dashes && dashes.length > 1 && (
           <select aria-label="Site" value={site} onChange={e => { setFindings([]); go(e.target.value); }} style={{ maxWidth: 240 }}>
-            {dashes.map(d => <option key={d.name} value={d.name}>{d.up ? "● " : "○ "}{d.name}</option>)}
+            {dashes.map(d => <option key={d.name} value={d.name}>{d.up ? "● " : "○ "}{d.label}</option>)}
           </select>
         )}
         {([["live", "Live site"], ["runs", `Runs (${runs.length})`], ["report", "Report"]] as [Tab, string][]).map(([k, l]) => (

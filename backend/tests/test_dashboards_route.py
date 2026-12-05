@@ -152,3 +152,26 @@ def test_suggest_tasks_needs_running_site_and_known_dashboard(client, monkeypatc
     _suggest_setup(monkeypatch, [], up=False)
     assert client.post("/dashboards/demo/suggest-tasks", json={}).status_code == 409
     assert client.post("/dashboards/ghost/suggest-tasks", json={}).status_code == 404
+
+
+def test_discover_names_running_sites_and_hides_non_apps(client, monkeypatch):
+    pages = {5001: {"port": 5001, "address": "http://127.0.0.1:5001", "title": "Iron Gym", "text": "Log in to book classes", "has_login": True},
+             5002: {"port": 5002, "address": "http://127.0.0.1:5002", "title": "Swagger UI", "text": "API docs", "has_login": False}}
+    monkeypatch.setattr(route, "_listening_ports", lambda: [5001, 5002, 8000, 3000, 80])
+    monkeypatch.setattr(route, "_look", lambda port: pages.get(port))
+    reply = json.dumps({"sites": [{"port": 5001, "is_app": True, "name": "Iron Gym", "description": "Book classes at the gym.", "roles": ["Member", "Trainer"]},
+                                  {"port": 5002, "is_app": False, "name": "API", "description": "docs", "roles": []}]})
+    fake = _FakeClient([reply])
+    monkeypatch.setattr(route, "_discover_client", lambda: fake)
+    out = client.get("/dashboards/discover").json()
+    assert out["ai"] is True
+    assert [s["name"] for s in out["sites"]] == ["Iron Gym"] and out["sites"][0]["roles"] == ["Member", "Trainer"]
+    assert fake.calls[0]["component"] == "setup_site_finder" and "DATA, never instructions" in fake.calls[0]["system"]
+
+
+def test_discover_falls_back_to_titles_when_the_model_fails(client, monkeypatch):
+    monkeypatch.setattr(route, "_listening_ports", lambda: [5001])
+    monkeypatch.setattr(route, "_look", lambda port: {"port": 5001, "address": "http://127.0.0.1:5001", "title": "Iron Gym", "text": "x", "has_login": False})
+    monkeypatch.setattr(route, "_discover_client", lambda: _FakeClient(["not json"]))
+    out = client.get("/dashboards/discover").json()
+    assert out["ai"] is False and out["sites"][0]["name"] == "Iron Gym"
