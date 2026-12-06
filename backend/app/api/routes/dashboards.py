@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from app.core.config import get_settings
 from app.schemas.task import ExpectedOutcome, Task
 from app.services.browser.dashboard_adapter import ExternalDashboardAdapter, get_dashboard, register_dashboard
+from app.services.crawler.login import LoginError, login_with_retry
 
 router = APIRouter(prefix="/dashboards", tags=["dashboards"])
 
@@ -399,17 +400,19 @@ def _probe_login(browser, base: str, username: str, password: str) -> dict:
             form = None
         if not form:
             return {"ok": False, "message": "I could not find a login form on this site."}
-        page.fill(form["user"], username)
-        page.fill(form["password"], password)
         login_path = form["path"]
-        page.click(form["submit"])
+        login_url = base + login_path
+
+        def submit() -> None:
+            page.fill(form["user"], username)
+            page.fill(form["password"], password)
+            page.click(form["submit"])
+
+        # A client-rendered form is visible before its handler is attached; clicking too early sends a native GET
+        # submit and leaves the user logged out. The shared helper waits for the page to settle, submits, and verifies.
         try:
-            page.wait_for_load_state("networkidle", timeout=8000)
-        except Exception:
-            pass
-        page.wait_for_timeout(500)
-        still_login = page.query_selector("input[type=password]") is not None   # a login form after submitting means it was rejected
-        if still_login:
+            login_with_retry(page, login_url, submit)
+        except LoginError:
             return {"ok": False, "message": "The site rejected this username and password (the login form is still showing)."}
         return {"ok": True, "message": f"Signed in and landed on {urlparse(page.url).path or '/'}", "login_url": login_path or "/",
                 "fields": {form["user"]: username, form["password"]: password}, "submit": form["submit"],

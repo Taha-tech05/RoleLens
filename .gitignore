@@ -32,3 +32,9 @@ eval/results/*
 # planted-issue flags and labels stay out of the repo (blinding rule)
 flags*.json
 dashboards/dashboard_b_course/private/
+
+# stray generated config
+backend/backend/
+.vercel/
+.env*.local
+!.env.example
