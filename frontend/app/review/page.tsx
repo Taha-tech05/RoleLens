@@ -27,6 +27,8 @@ function ReviewInner() {
   const [runs, setRuns] = useState<Run[]>([]);
   const [tasks, setTasks] = useState<Record<string, TaskLite>>({});
   const [filter, setFilter] = useState<Filter>("all");
+  const [site, setSite] = useState(params.get("site") ?? "");
+  const [siteNames, setSiteNames] = useState<Record<string, string>>({});
   const [step, setStep] = useState(0);
   const [reviewer, setReviewer] = useState("");
   const [note, setNote] = useState("");
@@ -37,11 +39,15 @@ function ReviewInner() {
   useEffect(() => {
     api<Finding[]>("/findings").then(setFindings).catch(e => setError(`Could not load findings from ${API}: ${e}`));
     api<Run[]>("/runs?limit=2000").then(setRuns).catch(() => {});
+    api<{ name: string; label?: string }[]>("/dashboards").then(ds => setSiteNames(Object.fromEntries(ds.map(d => [d.name, d.label || d.name])))).catch(() => {});
     api<TaskLite[]>("/tasks").then(ts => setTasks(Object.fromEntries(ts.map(t => [t.task_id, t])))).catch(() => {});
   }, []);
   // Default to a real run: the synthetic SYN-* fixture runs have no screenshots on disk.
   // A review is about one run (one tester doing one task). Real runs first; the synthetic SYN-* fixtures have no screenshots.
-  const real = runs.filter(r => !r.task_id.startsWith("SYN-") && r.status !== "pending");
+  const siteName = (d: string) => siteNames[d] ?? d.replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+  const allReal = runs.filter(r => !r.task_id.startsWith("SYN-") && r.status !== "pending");
+  const sites = [...new Set(allReal.map(r => r.dashboard))];
+  const real = allReal.filter(r => !site || r.dashboard === site);
   const shown = real.filter(r => filter === "all" || (filter === "passed" ? outcomeOf(r).key === "passed" : outcomeOf(r).key !== "passed"));
   const fromFinding = findings?.find(f => f.finding_id === fid)?.run_id ?? "";
   const run = runs.find(r => r.run_id === (rid || fromFinding)) ?? shown[0] ?? real[0];
@@ -93,14 +99,22 @@ function ReviewInner() {
             <button key={k} type="button" className={filter === k ? "" : "secondary"} aria-pressed={filter === k} onClick={() => { setFilter(k); setRid(""); setFid(""); setStep(0); }}>{t}</button>
           ))}
         </div>
+        {sites.length > 1 && (
+          <label>Website
+            <select value={site} onChange={e => { setSite(e.target.value); setRid(""); setFid(""); setStep(0); }}>
+              <option value="">All websites ({allReal.length} tests)</option>
+              {sites.map(d => <option key={d} value={d}>{siteName(d)} ({allReal.filter(r => r.dashboard === d).length} tests)</option>)}
+            </select>
+          </label>
+        )}
         <label>Which test do you want to look at?
           <select value={run.run_id} onChange={e => { setRid(e.target.value); setFid(""); setStep(0); setNote(""); }}>
-            {(shown.some(r => r.run_id === run.run_id) ? shown : [run, ...shown]).map(r => <option key={r.run_id} value={r.run_id}>{runName(r, tasks)}</option>)}
+            {(shown.some(r => r.run_id === run.run_id) ? shown : [run, ...shown]).map(r => <option key={r.run_id} value={r.run_id}>{site ? "" : `${siteName(r.dashboard)} · `}{runName(r, tasks)}</option>)}
           </select>
         </label>
         <div className="result" style={{ marginTop: 12 }} role="status">
           <b>{outcomeIcon(outcome)} {outcome.label}.</b>
-          <span>{whoLabel(run)} tried to: <b>{taskTitle(run.task_id, tasks)}</b>.{" "}
+          <span><span className="tag gold">{siteName(run.dashboard)}</span> {whoLabel(run)} tried to: <b>{taskTitle(run.task_id, tasks)}</b>.{" "}
             {outcome.key === "passed" ? "The goal was reached, so look at the screens to see how smooth it was."
               : outcome.key === "gaveup" ? "The tester ran out of patience before finishing. Look for the screen where it got stuck."
               : outcome.key === "failed" ? "The goal was not reached. Look for the step where it went wrong." : ""}
