@@ -21,6 +21,7 @@ ap.add_argument("--stage2-only", action="store_true")
 ap.add_argument("--dashboards", nargs="+", default=["dashboard_b"])
 ap.add_argument("--reps", type=int, default=3)
 ap.add_argument("--config", default="primary-v1")
+ap.add_argument("--prefix", default="primary", help="experiment name prefix; use another one (e.g. planted) to keep a run out of the paper tables")
 a = ap.parse_args()
 boot()
 
@@ -80,5 +81,5 @@ if a.stage1_only:
     sys.exit(0)
 if not winner:
     sys.exit("no model selected: run stage 1 or pass --model")
-run_experiment(winner, f"primary-{slug(winner)}", 2026, a.reps)
+run_experiment(winner, f"{a.prefix}-{slug(winner)}", 2026, a.reps)
 print(f"\nstage 2 finished with {winner}; regenerate the tables with: python scripts/reproduce_results.py --experiment <id>")

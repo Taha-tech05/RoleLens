@@ -28,7 +28,9 @@ def _extract_json(text: str) -> str:
 def ask_json(model: ModelFn, prompt: str, images: list[bytes], schema: type[T],
              extra_check: Callable[[T], str | None] = lambda _o: None) -> T:
     """`extra_check` returns an error message to send back to the model, or None if the output is fine."""
-    full = f"{prompt}\n\nReply with one JSON object matching this schema and nothing else:\n" \
+    # "fill in the values" stops weaker models from echoing the schema itself back
+    full = f"{prompt}\n\nReply with one JSON object that fills in the values for this schema " \
+           f"(the data itself, not the schema), and nothing else:\n" \
            f"{json.dumps(schema.model_json_schema())}"
     error = ""
     for _ in range(2):
