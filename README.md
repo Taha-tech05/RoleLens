@@ -6,7 +6,7 @@ skill (the **Persona Engine**), instead of only being described in the prompt. T
 **C2** a prompt-only persona and **C3** an enforced persona (same prompt as C2, constrained observation) on end-state task success and on
 the usability problems found.
 
-* Deployed link: **not yet deployed** (task H6, Hasan); see [docs/deployment.md](docs/deployment.md)
+* Deployed: frontend **https://frontend-iota-ecru-97.vercel.app** (Vercel) · backend API **https://rolelens-backend-production.up.railway.app** (Railway, health check at `/health`); see [docs/deployment.md](docs/deployment.md)
 * Architecture: [docs/architecture.md](docs/architecture.md) · AI card: [docs/AI_CARD.md](docs/AI_CARD.md) · Rubric tracking: [docs/assignment4_compliance.md](docs/assignment4_compliance.md) · Tasks: [docs/pending.md](docs/pending.md)
 * AI tools declaration: [docs/ai_tools_declaration.md](docs/ai_tools_declaration.md)
 
