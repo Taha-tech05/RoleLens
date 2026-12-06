@@ -38,3 +38,11 @@ backend/backend/
 .vercel/
 .env*.local
 !.env.example
+
+# paper: generator drafts and LaTeX build files (the source is paper/RoleLens_paper.tex)
+paper/generated/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

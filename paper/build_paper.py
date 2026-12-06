@@ -2,6 +2,11 @@
 
   python paper/build_paper.py            # uses the newest `primary-*` experiment and every `cmp-*` / `robustness-*` experiment
 
+The paper's SOURCE is paper/RoleLens_paper.tex: it was edited by hand after generation, so this script never overwrites it.
+It writes a regenerated draft to paper/generated/ (gitignored); copy refreshed numbers or tables into the .tex by hand.
+Build the real PDF from the .tex, in paper/:
+  pdflatex RoleLens_paper && bibtex RoleLens_paper && pdflatex RoleLens_paper && pdflatex RoleLens_paper
+
 Every number is read from stored runs at build time. Text that depends on evidence that does not exist yet (the primary experiment,
 planted-issue labels, human ratings) says so explicitly, so a build before the experiments finish is clearly marked PRELIMINARY.
 """
@@ -334,26 +339,28 @@ def build(d: dict) -> tuple[dict, list]:
 def main() -> None:
     d = load()
     meta, blocks = build(d)
+    out = HERE / "generated"  # never the hand-edited paper/RoleLens_paper.tex, its PDF or references.bib
+    out.mkdir(exist_ok=True)
     tex, bib = render_tex(meta, blocks, REFS)
-    (HERE / "RoleLens_paper.tex").write_text(tex, encoding="utf-8")
-    (HERE / "references.bib").write_text(bib + "\n", encoding="utf-8")
+    (out / "RoleLens_paper.tex").write_text(tex, encoding="utf-8")
+    (out / "references.bib").write_text(bib + "\n", encoding="utf-8")
     html, order = render_html(meta, blocks, REFS)
-    tmp = HERE / "_paper.html"
+    tmp = out / "_paper.html"
     tmp.write_text(html, encoding="utf-8")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()
         pg.goto(tmp.as_uri())
-        pg.pdf(path=str(HERE / "RoleLens_paper.pdf"), format="Letter", print_background=True, display_header_footer=True, header_template="<span></span>",
+        pg.pdf(path=str(out / "RoleLens_paper.pdf"), format="Letter", print_background=True, display_header_footer=True, header_template="<span></span>",
                footer_template='<div style="font-size:8px;width:100%;text-align:center;color:#444"><span class="pageNumber"></span></div>',
                margin={"top": "0.75in", "bottom": "0.9in", "left": "0.62in", "right": "0.62in"})
         b.close()
     tmp.unlink()
     from pypdf import PdfReader
-    pages = len(PdfReader(str(HERE / "RoleLens_paper.pdf")).pages)
+    pages = len(PdfReader(str(out / "RoleLens_paper.pdf")).pages)
     words = sum(len(str(x).split()) for blk in blocks for x in blk[1:] if isinstance(x, str))
-    print(f"paper built: {pages} pages, about {words} words of body text, {len(order)} references cited; generated {date.today()}")
+    print(f"draft written to {out} (the paper itself is paper/RoleLens_paper.tex): {pages} pages, about {words} words of body text, {len(order)} references cited; generated {date.today()}")
     print("primary experiment:", "present" if d["primary"] else "MISSING (preliminary build)", "| stage-1 models:", len(d["cmp"]), "| robustness models:", len(d["robust"]))
 
 
