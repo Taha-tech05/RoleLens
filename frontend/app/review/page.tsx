@@ -2,7 +2,10 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { API, api, post, screenshotUrl } from "@/lib/api";
-import type { Finding, Recommendation, ReviewLabel, TraceStep, Verdict } from "@/lib/types";
+import type { Finding, Recommendation, ReviewLabel, Run, TraceStep, Verdict } from "@/lib/types";
+import { outcomeIcon, outcomeOf, runName, taskTitle, whoLabel, type TaskLite } from "@/lib/runNames";
+
+type Filter = "all" | "failed" | "passed";
 
 const VERDICTS: [Verdict, string][] = [["valid", "Valid"], ["false_positive", "False positive"], ["resolved", "Resolved"]];
 
@@ -20,6 +23,10 @@ function ReviewInner() {
   const [error, setError] = useState("");
   const [trace, setTrace] = useState<TraceStep[]>([]);
   const [fid, setFid] = useState(params.get("finding") ?? "");
+  const [rid, setRid] = useState(params.get("run") ?? "");
+  const [runs, setRuns] = useState<Run[]>([]);
+  const [tasks, setTasks] = useState<Record<string, TaskLite>>({});
+  const [filter, setFilter] = useState<Filter>("all");
   const [step, setStep] = useState(0);
   const [reviewer, setReviewer] = useState("");
   const [note, setNote] = useState("");
@@ -29,11 +36,18 @@ function ReviewInner() {
 
   useEffect(() => {
     api<Finding[]>("/findings").then(setFindings).catch(e => setError(`Could not load findings from ${API}: ${e}`));
+    api<Run[]>("/runs?limit=2000").then(setRuns).catch(() => {});
+    api<TaskLite[]>("/tasks").then(ts => setTasks(Object.fromEntries(ts.map(t => [t.task_id, t])))).catch(() => {});
   }, []);
   // Default to a real run: the synthetic SYN-* fixture runs have no screenshots on disk.
-  const finding = findings?.find(f => f.finding_id === fid) ?? findings?.find(f => !(f.task_id ?? "").startsWith("SYN-")) ?? findings?.[0];
-  // Page scans (axe, detector) have no steps of their own, even when they carry a run_id.
-  const runId = finding && (finding.source === "agent" || finding.source === "ux_agent") ? finding.run_id : null;
+  // A review is about one run (one tester doing one task). Real runs first; the synthetic SYN-* fixtures have no screenshots.
+  const real = runs.filter(r => !r.task_id.startsWith("SYN-") && r.status !== "pending");
+  const shown = real.filter(r => filter === "all" || (filter === "passed" ? outcomeOf(r).key === "passed" : outcomeOf(r).key !== "passed"));
+  const fromFinding = findings?.find(f => f.finding_id === fid)?.run_id ?? "";
+  const run = runs.find(r => r.run_id === (rid || fromFinding)) ?? shown[0] ?? real[0];
+  const runId = run?.run_id ?? null;
+  const runFindings = (findings ?? []).filter(f => f.run_id === runId);
+  const finding = runFindings.find(f => f.finding_id === fid) ?? runFindings[0];
   useEffect(() => {
     let stale = false;  // a slower reply for a previously selected finding must not overwrite this one
     setTrace([]);
@@ -43,11 +57,14 @@ function ReviewInner() {
 
   if (error) return <><div className="eyebrow">Trace Theatre</div><h1>Review and replay</h1><p role="alert">{error}</p></>;
   if (!findings) return <><div className="eyebrow">Trace Theatre</div><h1>Review and replay</h1><div className="panel"><p className="hint">Loading findings…</p></div></>;
-  if (!finding) return <><div className="eyebrow">Trace Theatre</div><h1>Review and replay</h1><div className="panel"><p className="hint">No findings to review yet.</p></div></>;
+  if (!run) return <><div className="eyebrow">Trace Theatre</div><h1>Review and replay</h1><div className="panel"><p className="hint">No test runs to review yet. Run a test first.</p></div></>;
   const current = trace[Math.min(step, trace.length - 1)];
-  const existing = labels.find(l => l.finding_id === finding.finding_id);
+  const existing = finding ? labels.find(l => l.finding_id === finding.finding_id) : undefined;
+  const outcome = outcomeOf(run);
+  const bad = outcome.key !== "passed";
 
   const mark = async (verdict: Verdict) => {
+    if (!finding) return;
     const label = { finding_id: finding.finding_id, reviewer: reviewer.trim(), verdict, note };
     try {
       await post<ReviewLabel>("/labels", label);
@@ -64,23 +81,43 @@ function ReviewInner() {
       .then(rec => setRecs(r => ({ ...r, [id]: rec })))
       .catch(e => setRecs(r => ({ ...r, [id]: `Could not write a recommendation: ${e}` })));
   };
-  const rec = recs[finding.finding_id];
+  const rec = finding ? recs[finding.finding_id] : undefined;
 
   return (
     <>
       <div className="eyebrow">Trace Theatre</div>
       <h1>Review and replay</h1>
       <div className="panel">
-        <label>Select Finding
-          <select value={finding.finding_id} onChange={e => { setFid(e.target.value); setStep(0); setNote(""); }}>
-            {findings.map(f => <option key={f.finding_id} value={f.finding_id}>{f.finding_id}: {f.issue_type ?? "issue"} ({f.page})</option>)}
+        <div className="buttons" role="group" aria-label="Show">
+          {([["all", `All tests (${real.length})`], ["failed", `Problems (${real.filter(r => outcomeOf(r).key !== "passed").length})`], ["passed", `Passed (${real.filter(r => outcomeOf(r).key === "passed").length})`]] as [Filter, string][]).map(([k, t]) => (
+            <button key={k} type="button" className={filter === k ? "" : "secondary"} aria-pressed={filter === k} onClick={() => { setFilter(k); setRid(""); setFid(""); setStep(0); }}>{t}</button>
+          ))}
+        </div>
+        <label>Which test do you want to look at?
+          <select value={run.run_id} onChange={e => { setRid(e.target.value); setFid(""); setStep(0); setNote(""); }}>
+            {(shown.some(r => r.run_id === run.run_id) ? shown : [run, ...shown]).map(r => <option key={r.run_id} value={r.run_id}>{runName(r, tasks)}</option>)}
           </select>
         </label>
+        <div className="result" style={{ marginTop: 12 }} role="status">
+          <b>{outcomeIcon(outcome)} {outcome.label}.</b>
+          <span>{whoLabel(run)} tried to: <b>{taskTitle(run.task_id, tasks)}</b>.{" "}
+            {outcome.key === "passed" ? "The goal was reached, so look at the screens to see how smooth it was."
+              : outcome.key === "gaveup" ? "The tester ran out of patience before finishing. Look for the screen where it got stuck."
+              : outcome.key === "failed" ? "The goal was not reached. Look for the step where it went wrong." : ""}
+            {run.total_steps != null ? ` (${run.total_steps} steps)` : ""}</span>
+        </div>
+        {runFindings.length > 0 && (
+          <label>Problems found in this test ({runFindings.length})
+            <select value={finding?.finding_id} onChange={e => { setFid(e.target.value); setNote(""); }}>
+              {runFindings.map(f => <option key={f.finding_id} value={f.finding_id}>{f.issue_type ?? "Issue"} on {f.page ?? "a page"}{f.element ? ` (${f.element})` : ""}</option>)}
+            </select>
+          </label>
+        )}
       </div>
 
       <section className="panel">
-        <h2>Replay</h2>
-        {trace.length === 0 ? <p className="hint">This finding comes from a page scan, not an agent run, so there are no steps to replay.</p> : (
+        <h2>Replay {bad ? "of what went wrong" : "of the successful test"}</h2>
+        {trace.length === 0 ? <p className="hint">No steps were recorded for this test.</p> : (
           <>
             <label>Step {current.step} of {trace[trace.length - 1].step}
               <input type="range" min={0} max={trace.length - 1} value={step} onChange={e => setStep(Number(e.target.value))} />
@@ -89,7 +126,7 @@ function ReviewInner() {
               <div className="cinema-bar">
                 <div className="cinema-dots" aria-hidden="true"><span /><span /><span /></div>
                 <span className="mono" style={{ color: "var(--muted-on-dark)" }}>Step {current.step} · {current.action}</span>
-                <span className="tag gold">{finding.role ?? "agent"}</span>
+                <span className="tag gold">{run.role}</span>
               </div>
               <div className="shot" style={{ margin: 0, border: "none", borderRadius: 0 }}>
                 {current.screenshot_path && runId
@@ -106,7 +143,8 @@ function ReviewInner() {
         )}
       </section>
 
-      <div className="cols">
+      {!finding && <section className="panel"><p className="hint">{bad ? "No specific problem was recorded for this test, but it did not reach its goal. The replay above shows why." : "No problems were reported in this test."}</p></section>}
+      {finding && <><div className="cols">
         <section className="panel">
           <h2>Evidence</h2>
           <pre>{JSON.stringify(finding.evidence, null, 1)}</pre>
@@ -137,7 +175,7 @@ function ReviewInner() {
         {!reviewer.trim() && <p className="hint">Enter your name to label findings.</p>}
         {saveError && <p role="alert">{saveError}</p>}
         <p role="status">{labels.length} label(s) saved this session.</p>
-      </section>
+      </section></>}
     </>
   );
 }

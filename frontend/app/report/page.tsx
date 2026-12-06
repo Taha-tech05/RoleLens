@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { API, SEVERITY_RANK, api } from "@/lib/api";
-import type { Finding } from "@/lib/types";
+import type { Finding, Run } from "@/lib/types";
+import { outcomeIcon, outcomeOf, taskTitle, whoLabel, type TaskLite } from "@/lib/runNames";
 
 const SECTIONS: { category: Finding["category"]; title: string; note?: string }[] = [
   { category: "usability", title: "Usability problems" },
@@ -28,6 +29,8 @@ export default async function Report() {
       </>
     );
   }
+  const runs = Object.fromEntries((await api<Run[]>("/runs?limit=2000").catch(() => [] as Run[])).map(r => [r.run_id, r]));
+  const tasks: Record<string, TaskLite> = Object.fromEntries((await api<TaskLite[]>("/tasks").catch(() => [] as TaskLite[])).map(t => [t.task_id, t]));
   const criticalCount = findings.filter(f => rank(f) === 4).length;
   const highCount = findings.filter(f => rank(f) === 3).length;
 
@@ -59,18 +62,22 @@ export default async function Report() {
             {items.length === 0 && <p className="hint">None found.</p>}
             {items.map(f => {
               const r = rank(f);
+              const run = f.run_id ? runs[f.run_id] : undefined;
+              const o = run ? outcomeOf(run) : null;
               return (
                 <article key={f.finding_id} className={`card finding sev-${r}`}>
                   <div className="tags">
                     <span className={`sev s${r}`}>Severity {f.severity ?? "unrated"}</span>
                     <span className="tag">{SOURCE[f.source]}</span>
                     <span className="tag">{f.role ?? "any role"}</span>
+                    {o && <span className={`tag ${o.key === "passed" ? "ok" : "warn"}`}>{outcomeIcon(o)} Test {o.label.toLowerCase()}</span>}
                     {ev(f).needs_review === true && <span className="tag warn">Needs review</span>}
                   </div>
                   <h3>{f.issue_type ?? "Issue"} on {f.page}</h3>
                   <p className="mono" style={{ color: "var(--muted)" }}>{f.element}</p>
-                  <Link href={`/review?finding=${f.finding_id}`} aria-label={`Review and replay ${f.finding_id}`}>
-                    Review and replay →
+                  {run && <p className="hint" style={{ margin: "0 0 6px" }}>Seen while a {whoLabel(run)} tried to: {taskTitle(run.task_id, tasks)}</p>}
+                  <Link href={`/review?${f.run_id ? `run=${f.run_id}&` : ""}finding=${f.finding_id}`} aria-label={`Review and replay: ${f.issue_type ?? "issue"} on ${f.page}`}>
+                    {o && o.key !== "passed" ? "See what went wrong →" : "Review and replay →"}
                   </Link>
                 </article>
               );
